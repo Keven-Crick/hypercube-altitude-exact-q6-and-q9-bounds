@@ -1,0 +1,321 @@
+{
+ "about": "Exact provenance of lean/ relative to the settled Dual-ISA reference archive (1f18157d...). Zero Lean definitions, theorem statements, proofs, imports, or options were modified (edited_lean_code_lines = 0). Three package metadata files (lake-manifest.json, lakefile.toml, lean-toolchain) are 100% byte-identical; 10 Lean source files received strictly 32 comment-only public-hygiene edits (removing pre-publication internal tracking labels from 10 author header comments and correcting stale paper locators, module docstrings, and formal-signature boundary notes). Pre-publication internal tag lines record before_sha256 instead of raw internal text. verify_all.py verifies that every edited line sits strictly inside a Lean comment and checks sha256_without_comments on all 10 edited Lean files. On x86_64 only, compiled kernel declarations were independently confirmed 100% byte-identical before and after all 32 comment edits via leanexport (35,383,483 bytes, 707,539 lines, SHA-256 5b2e4304...) and checked with 0 type errors by the independent Rust kernel nanoda (4,283 declarations, standard axioms only), matching the settled Dual-ISA 293-declaration axiom digest (a6bd31e2...). For release v1.0.0 (DOI 10.5281/zenodo.25772110, Concept DOI 10.5281/zenodo.25772109), README.md and ATTRIBUTION.md were synced for exact 20+12=32 control disclosure, Q_12 phrasing uniformity, and 32-entry bibliography parity, with 0 edits to lean/ or Python verifiers.",
+ "release_v1_0_0_doc_sync": {
+  "version": "1.0.0",
+  "doi": "10.5281/zenodo.25772110",
+  "concept_doi": "10.5281/zenodo.25772109",
+  "lean_files_modified": 0,
+  "python_verifiers_modified": 0,
+  "doc_files_updated": [
+   "README.md",
+   "ATTRIBUTION.md"
+  ]
+ },
+ "reference_archive": {
+  "sha256": "1f18157d480bd08ce438b767fe52527c74d1c04949fd1ddc91ad3243b4bcbe85",
+  "files": 13,
+  "sources_sha256_of_sums_before": "bc52b6e2f523af5743a09a58896a26bdcafa5bfe0fce70b47bf269cd9bfa38d3",
+  "sources_sha256_of_sums_after": "8a58263cca9e4d01cc4910c9dbffadf557aab5a372844a0e2c09f7015c6f50ea"
+ },
+ "edited_lean_code_lines": 0,
+ "edited_lean_comment_lines": 32,
+ "compiled_declaration_equivalence": {
+  "isa": "x86_64",
+  "qualification": "post-comment-scrub x86_64 equivalence check alongside two settled Dual-ISA (x86_64 and aarch64) pre-scrub suites",
+  "exporter": "leanexport (Lean 4.37.0)",
+  "exported_roots": 152,
+  "export_bytes": 35383483,
+  "export_lines": 707539,
+  "export_sha256_before": "5b2e4304be76436793c1e26ce8589b0bb205355a537ef3410d2c5e2034b33cc3",
+  "export_sha256_after": "5b2e4304be76436793c1e26ce8589b0bb205355a537ef3410d2c5e2034b33cc3",
+  "axiom_audit_152_sha256_before": "5fc5960c5f55cbf3c3b2bef000f166d2e05cb6c028fcf0b6eac549c4f3ee68a1",
+  "axiom_audit_152_sha256_after": "5fc5960c5f55cbf3c3b2bef000f166d2e05cb6c028fcf0b6eac549c4f3ee68a1",
+  "all_293_decls_axiom_digest": "a6bd31e2c5de996a7bc88de49a5c9351c1d51769920944528a171f0a0f7657bf",
+  "nanoda_declarations": 4283,
+  "nanoda_type_errors": 0,
+  "nanoda_permitted_axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "unchanged": {
+  "lake-manifest.json": "de86f7bbf0e7139dba41667bb9ca40403a702d3780e252daa07d0b53b95ca685",
+  "lakefile.toml": "d343257e3765ded84d78d6a2a768ccf8a0c690f78f33a573fcac94a383bff713",
+  "lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e"
+ },
+ "edited_comments_only": {
+  "Audit.lean": {
+   "why": "Comment-only public hygiene (removed internal tracking label from author header comment).",
+   "sha256_before": "684feebccb0e5f0ff59a8f232424cf02f9f2e763b8108f5f0c891877a8b1d92f",
+   "sha256_now": "0072509f881bd8a185899ef20279fbd3ef55d0280481c5c9712435e3b8b30847",
+   "sha256_without_comments": "57c806d1cd0be757ef5f29d028d9772bf669924476fcf345af13cae8914951d6",
+   "lines": [
+    {
+     "line": 6,
+     "before_sha256": "8f151c4bd3e9940f8dcfd6c5353ea0e855bf2b71b0f8939881a53dde6950cb34",
+     "now": "Author: Keven Crick",
+     "redacted_reason": "pre-publication internal tracking label removed from author header comment"
+    }
+   ]
+  },
+  "HypercubeAltitude.lean": {
+   "why": "Comment-only public hygiene (removed internal tracking label; scoped Open Problem 2 to Q_6 and separated 2-part class orderings from Open Problem 1).",
+   "sha256_before": "ae0d8790ec9d75a66e2a00cd0e40cbca7e5f7f456389762a542283033db88641",
+   "sha256_now": "b729c864a5a01689b3c49ac98dcd3ac1bff576adeab25cfe154b3931caacfb70",
+   "sha256_without_comments": "35573825a5cd84e79aa4146e56b126ab6bd5a3417ad61a203169f2bb17b555fc",
+   "lines": [
+    {
+     "line": 13,
+     "before_sha256": "8f151c4bd3e9940f8dcfd6c5353ea0e855bf2b71b0f8939881a53dde6950cb34",
+     "now": "Author: Keven Crick",
+     "redacted_reason": "pre-publication internal tracking label removed from author header comment"
+    },
+    {
+     "line": 16,
+     "before": "Umbrella root module re-exporting all verified theorems answering Open Problem 2, Table 1, and",
+     "now": "Umbrella root module re-exporting all verified theorems addressing the Q_6 half of Open Problem 2,",
+     "reason": "scoped Open Problem 2 wording to Q_6 (Q_7 remains open) and removed Open Problem 1 attribution"
+    },
+    {
+     "line": 17,
+     "before": "Open Problem 1 of Shashanka Kulamarva (*Altitude of Hypercubes: A Counterexample to the Conjecture",
+     "now": "Table 1, and 2-part class orderings for Shashanka Kulamarva (*Altitude of Hypercubes: A Counterexample",
+     "reason": "clarified that class_ordering_linear_barrier addresses 2-part class orderings rather than unrestricted Open Problem 1"
+    },
+    {
+     "line": 18,
+     "before": "and an Improved Upper Bound*, `arXiv:2612.43876v1`, 2026-12-27):",
+     "now": "to the Conjecture and an Improved Upper Bound*, `arXiv:2612.43876v1`, 2026-12-27):",
+     "reason": "line-wrap adjustment for comment lines 16-18"
+    }
+   ]
+  },
+  "HypercubeAltitude/Barriers.lean": {
+   "why": "Comment-only public hygiene (removed internal tracking label; aligned flowerWalkNat/isFlowerEdge docstring names; documented informal-corollary boundary of single_trail_wall_k7).",
+   "sha256_before": "02a409dd365fbae0c24fc16b42e5814066cea16143db2f0d8e5a992b8eb61bcc",
+   "sha256_now": "1d1ebb51c97769b88f3632d3779bad9fdc96fd042e1c4c0bff6c6ab07ecef86e",
+   "sha256_without_comments": "ec198dcf946292e9410e6d42ebe0d5d82cccffd3017c7c8023a9394275441e5a",
+   "lines": [
+    {
+     "line": 6,
+     "before_sha256": "8f151c4bd3e9940f8dcfd6c5353ea0e855bf2b71b0f8939881a53dde6950cb34",
+     "now": "Author: Keven Crick",
+     "redacted_reason": "pre-publication internal tracking label removed from author header comment"
+    },
+    {
+     "line": 12,
+     "before": "   For EVERY `m \u2265 1`, there exists an explicit `4 * m`-edge strictly increasing trail `flowerTrail m`",
+     "now": "   For EVERY `m \u2265 1`, `flowerWalkNat m` defines an explicit `4 * m`-edge cube walk",
+     "reason": "aligned docstring identifier with actual definition flowerWalkNat"
+    },
+    {
+     "line": 14,
+     "before": "   edge-set subgraph `flowerGraph m` admits ZERO simple `7`-edge paths (hence ZERO undirected",
+     "now": "   edge-set predicate `isFlowerEdge m` admits ZERO simple `7`-edge paths (hence ZERO undirected",
+     "reason": "aligned docstring identifier with actual predicate isFlowerEdge"
+    },
+    {
+     "line": 145,
+     "before": "/-- Every `Nodup` walk in `flowerGraph m` that avoids the hub vertex `0` has at most `3` vertices! -/",
+     "now": "/-- Every `Nodup` walk in `isFlowerEdge m` that avoids the hub vertex `0` has at most `3` vertices. -/",
+     "reason": "aligned docstring identifier with actual predicate isFlowerEdge"
+    },
+    {
+     "line": 191,
+     "before": "/-- Every `Nodup` walk in `flowerGraph m` has at most `7` vertices (`\u2264 6` edges -> ZERO `7`-paths!!). -/",
+     "now": "/-- Every `Nodup` walk in `isFlowerEdge m` has at most `7` vertices (`\u2264 6` edges, zero `7`-paths). -/",
+     "reason": "aligned docstring identifier with actual predicate isFlowerEdge"
+    },
+    {
+     "line": 242,
+     "before": "3. Every consecutive pair is an edge of `Q_{2 * m}` AND of `isFlowerEdge m`, with all `4 * m`",
+     "now": "3. Every consecutive pair is an edge of `Q_{2 * m}` AND of `isFlowerEdge m` (pairwise edge",
+     "reason": "documented exact mechanization boundary: edge distinctness & ordering extension are informal corollaries outside single_trail_wall_k7"
+    },
+    {
+     "line": 243,
+     "before": "   undirected edges pairwise distinct (forming a valid strictly increasing trail under rank `t \u21a6 t`!),",
+     "now": "   distinctness and ordering extension to `Q_{2 * m}` are immediate informal steps outside this signature),",
+     "reason": "documented exact mechanization boundary for single_trail_wall_k7"
+    }
+   ]
+  },
+  "HypercubeAltitude/ExactQ6.lean": {
+   "why": "Comment-only public hygiene (removed internal tracking label; scoped Open Problem 2 to Q_6; aligned docstring names with actual theorem identifiers).",
+   "sha256_before": "0994dfde88141468b029dbd01034e284fd569b734b051a067a3f7462a46777fc",
+   "sha256_now": "888454e53b1ba4c28824151d64aa30d65d79525ba0d4dfd0b5fe8d6f3b867149",
+   "sha256_without_comments": "8f10c5d929af66d9e76260f9cf429a0da1dc75c19d4d696c98d2030d5bdffaa7",
+   "lines": [
+    {
+     "line": 6,
+     "before_sha256": "8f151c4bd3e9940f8dcfd6c5353ea0e855bf2b71b0f8939881a53dde6950cb34",
+     "now": "Author: Keven Crick",
+     "redacted_reason": "pre-publication internal tracking label removed from author header comment"
+    },
+    {
+     "line": 9,
+     "before": "Proves our **Theorem 1** (resolving Open Problem 2 & Table 1 for `Q_6` of Shashanka Kulamarva,",
+     "now": "Proves our **Theorem 1** (resolving the `Q_6` half of Open Problem 2 & Table 1 of Shashanka Kulamarva,",
+     "reason": "clarified that f(Q_6) = 5 settles the Q_6 half of Section 6 Open Problem 2 while Q_7 remains open"
+    },
+    {
+     "line": 14,
+     "before": "- `bipartite_k23free_trail_len6_rigid`: in EVERY bipartite `K_{2,3}`-free edge-ordered graph `(G, \u03c6)`",
+     "now": "- `bipartite_k23free_trail6_rigid`: in EVERY bipartite `K_{2,3}`-free edge-ordered graph `(G, \u03c6)`",
+     "reason": "aligned docstring identifier with actual theorem name bipartite_k23free_trail6_rigid"
+    },
+    {
+     "line": 17,
+     "before": "- `bipartite_k23free_no_trail_len7`: no `7`-edge increasing trail exists without a `5`-edge simple path.",
+     "now": "- `bipartite_k23free_trail_len_le6`: no `7`-edge increasing trail exists without a `5`-edge simple path.",
+     "reason": "aligned docstring identifier with actual theorem name bipartite_k23free_trail_len_le6"
+    },
+    {
+     "line": 796,
+     "before": "/-- **Corollary (`altitude_q6_ge_5`):** `f(Q_6) \u2265 5` (closes Open Problem 2 of `arXiv:2612.43876v1`!). -/",
+     "now": "/-- **Corollary (`altitude_q6_ge_5`):** `f(Q_6) \u2265 5` (resolves the `Q_6` half of Open Problem 2 of `arXiv:2612.43876v1`; `Q_7` remains open). -/",
+     "reason": "scoped Open Problem 2 wording strictly to Q_6"
+    }
+   ]
+  },
+  "HypercubeAltitude/Graph.lean": {
+   "why": "Comment-only public hygiene (removed internal tracking label from author header comment).",
+   "sha256_before": "fcf0aed729091e4783644d6a711c643d3d6151e55211d230eee8e504df2c0553",
+   "sha256_now": "db510ed8da84f99e25662a691b7fdc4671580282649da99678c78ecb54c2d9ce",
+   "sha256_without_comments": "f4af2e7d4927d590bd8651482c9c3b01971c8c27360fa17bffcb51ce8d06f726",
+   "lines": [
+    {
+     "line": 6,
+     "before_sha256": "8f151c4bd3e9940f8dcfd6c5353ea0e855bf2b71b0f8939881a53dde6950cb34",
+     "now": "Author: Keven Crick",
+     "redacted_reason": "pre-publication internal tracking label removed from author header comment"
+    }
+   ]
+  },
+  "HypercubeAltitude/Harper.lean": {
+   "why": "Comment-only public hygiene (removed internal tracking label from author header comment).",
+   "sha256_before": "140ebbe4bfd4f2110f6f79d9080dcfc69f7638688cfdaa15c2d26a79a0f4e2b8",
+   "sha256_now": "c5a8ede16fe5b99230a8dba1514f01c1c88e04b21fc2e2d8150d605785d6f945",
+   "sha256_without_comments": "92ba3beaf83aad02219a7607a3f9b62606dd095f06c26856e80f14ecec8aa252",
+   "lines": [
+    {
+     "line": 6,
+     "before_sha256": "8f151c4bd3e9940f8dcfd6c5353ea0e855bf2b71b0f8939881a53dde6950cb34",
+     "now": "Author: Keven Crick",
+     "redacted_reason": "pre-publication internal tracking label removed from author header comment"
+    }
+   ]
+  },
+  "HypercubeAltitude/Hypercube.lean": {
+   "why": "Comment-only public hygiene (removed internal tracking label from author header comment).",
+   "sha256_before": "62659686de025f13cef4615e7ce0e9eac9010231c09ceafa8c819f68fe7cb511",
+   "sha256_now": "a4d1519e54da86a1ad2253735d463008b009b84af1e5a075a82e9efc7c30f9da",
+   "sha256_without_comments": "3fa39adaaa26214f71cf47aca864aeff5248b94eb2eaeec5df310f90ef2fe210",
+   "lines": [
+    {
+     "line": 6,
+     "before_sha256": "8f151c4bd3e9940f8dcfd6c5353ea0e855bf2b71b0f8939881a53dde6950cb34",
+     "now": "Author: Keven Crick",
+     "redacted_reason": "pre-publication internal tracking label removed from author header comment"
+    }
+   ]
+  },
+  "HypercubeAltitude/Pedestrian.lean": {
+   "why": "Comment-only public hygiene (removed internal tracking label from author header comment).",
+   "sha256_before": "d62e48d6afc9034e9a0be6876c98375aad365c46cb86c77c52668d1a31c09026",
+   "sha256_now": "ad23d2da65906ebded769d817ca22450ee323948b3059956ae8f4aee06c45a0b",
+   "sha256_without_comments": "c8fe57658475103bef63bdee5a13d2955adcd1733c03641d7c20cb7d07e4ed59",
+   "lines": [
+    {
+     "line": 6,
+     "before_sha256": "8f151c4bd3e9940f8dcfd6c5353ea0e855bf2b71b0f8939881a53dde6950cb34",
+     "now": "Author: Keven Crick",
+     "redacted_reason": "pre-publication internal tracking label removed from author header comment"
+    }
+   ]
+  },
+  "HypercubeAltitude/UpperBounds.lean": {
+   "why": "Comment-only public hygiene (removed internal tracking label; corrected Kulamarva Theorem 4/5 and Table 1 [4,7] locators; aligned docstring identifiers and Q_13..Q_22 bounds).",
+   "sha256_before": "a3673138366316c43998dab47566a406f8077f05d3a851acc852e4b8bf0d366a",
+   "sha256_now": "7dd69c1785bf9532e5de1996e3ed04d81a45de3402fa6237130564dc407e36b2",
+   "sha256_without_comments": "e8609337d6feb388612ccedaaf185955a53318f8326517eb6546e810a30b82f6",
+   "lines": [
+    {
+     "line": 6,
+     "before_sha256": "8f151c4bd3e9940f8dcfd6c5353ea0e855bf2b71b0f8939881a53dde6950cb34",
+     "now": "Author: Keven Crick",
+     "redacted_reason": "pre-publication internal tracking label removed from author header comment"
+    },
+    {
+     "line": 11,
+     "before": "   (Calderbank\u2013Chung\u2013Sturtevant / Kulamarva Theorem 19).",
+     "now": "   (Kulamarva Theorem 4; see Corollary 19 for hypercubes).",
+     "reason": "corrected Cartesian-product subadditivity locator to Kulamarva Theorem 4 (not CCS / Theorem 19)"
+    },
+    {
+     "line": 15,
+     "before": "   by `rfl` (`q4_no_inc_path4_valid`) + 100% pure-`Init` soundness!",
+     "now": "   by `rfl` (`checkQ4SymmProp_valid`, `checkQ4NoPath4_valid`) + 100% pure-`Init` soundness.",
+     "reason": "aligned docstring identifiers with actual theorems checkQ4SymmProp_valid and checkQ4NoPath4_valid"
+    },
+    {
+     "line": 17,
+     "before": "   (Kulamarva Theorem 20).",
+     "now": "   (Kulamarva Theorem 5; see Remark 20 for the general slope bound).",
+     "reason": "corrected ceil(3d/4) upper-bound locator from Theorem 20 to Theorem 5"
+    },
+    {
+     "line": 22,
+     "before": "   strict Table-1 improvements (`f(Q_14) \u2265 7`, `f(Q_20) \u2265 8`, `f(Q_26) \u2265 9`, `f(Q_31) \u2265 10`).",
+     "now": "   exact discrete Harper\u2013Hart bounds (`f(Q_13) \u2265 7`, `f(Q_18) \u2265 8`, `f(Q_19) \u2265 9`, `f(Q_22) \u2265 10`).",
+     "reason": "aligned module docstring dimensions with actual proved theorems altitude_q13_ge_7..altitude_q22_ge_10"
+    },
+    {
+     "line": 101,
+     "before": "/-- **Cartesian-Product Subadditivity (`altitude_cartesian_subadd`, Kulamarva Theorem 19):**",
+     "now": "/-- **Cartesian-Product Subadditivity (`altitude_cartesian_subadd`, Kulamarva Theorem 4):**",
+     "reason": "corrected locator from Kulamarva Theorem 19 to Theorem 4"
+    },
+    {
+     "line": 552,
+     "before": "/-- **Kulamarva's General Upper Bound (`altitude_qd_le_three_quarters`, Theorem 20):**",
+     "now": "/-- **Kulamarva's General Upper Bound (`altitude_qd_le_three_quarters`, Theorem 5):**",
+     "reason": "corrected locator from Theorem 20 to Theorem 5"
+    },
+    {
+     "line": 648,
+     "before": "/-- **Exact Hypercube Altitude `f(Q_6) = 5` (Resolves Open Problem 2 & Table 1 of `arXiv:2612.43876v1`)!** -/",
+     "now": "/-- **Exact Hypercube Altitude `f(Q_6) = 5` (Resolves the `Q_6` half of Open Problem 2 & Table 1 of `arXiv:2612.43876v1`; `Q_7` remains open).** -/",
+     "reason": "scoped Open Problem 2 wording strictly to Q_6"
+    },
+    {
+     "line": 652,
+     "before": "/-- Sharp brackets for `Q_7, Q_8, Q_9` (improving `Q_9` from Kulamarva's `[5, 7]` to `[6, 7]`!). -/",
+     "now": "/-- Sharp brackets for `Q_7, Q_8, Q_9` (improving `Q_9` from Kulamarva Table 1 `[4, 7]` and derived Harper `[5, 7]` to `[6, 7]`). -/",
+     "reason": "corrected Kulamarva Table 1 entry for Q_9 from [5, 7] to [4, 7] and distinguished derived Harper+De Silva Lemma 3 [5, 7]"
+    },
+    {
+     "line": 663,
+     "before": "`f(Q_19) \u2265 9`, `f(Q_22) \u2265 10`, improving every continuous `m log_2 m` row of Kulamarva Table 1!). -/",
+     "now": "`f(Q_19) \u2265 9`, `f(Q_22) \u2265 10`, combining De Silva et al. Lemma 3 with exact Harper\u2013Lindsey\u2013Hart `\u03b6_k`). -/",
+     "reason": "clarified attribution to De Silva et al. Lemma 3 + exact Harper-Lindsey-Hart zeta_k"
+    }
+   ]
+  },
+  "HypercubeAltitude/ZeroSlackQ9.lean": {
+   "why": "Comment-only public hygiene (removed internal tracking label from author header comment).",
+   "sha256_before": "ed4c28ec4d9bd2ce8e2eeccf1c0d683bf59a480f3f3e90639a9f7f8870175058",
+   "sha256_now": "7af286015d227ddbc1f75f3f182214be0cae2e765a1b9928737583d95eac6aa4",
+   "sha256_without_comments": "9d84def26e1e0ffca69a8d1235ed123c160054691a6badd7c14b1bce808aa607",
+   "lines": [
+    {
+     "line": 6,
+     "before_sha256": "8f151c4bd3e9940f8dcfd6c5353ea0e855bf2b71b0f8939881a53dde6950cb34",
+     "now": "Author: Keven Crick",
+     "redacted_reason": "pre-publication internal tracking label removed from author header comment"
+    }
+   ]
+  }
+ }
+}

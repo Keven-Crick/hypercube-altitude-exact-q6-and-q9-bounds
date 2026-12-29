@@ -1,0 +1,1394 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\DisableLigatures{encoding = *, family = tt*}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!45!black,
+  urlcolor=blue!60!black,
+  pdftitle={Exact Altitude of the Six-Dimensional Hypercube, Zero-Slack Pedestrian Breaking for Q9, and Structural Barriers in Pure-Init Lean 4},
+  pdfauthor={Keven Crick}
+]{hyperref}
+
+\providecommand{\doi}[1]{}
+\renewcommand{\doi}[1]{doi:\,\href{https://doi.org/#1}{\nolinkurl{#1}}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+
+\DeclareRobustCommand{\lean}[1]{\ifmmode\text{\upshape\ttfamily #1}\else{\upshape\ttfamily\renewcommand{\_}{\textunderscore\allowbreak}#1}\fi}
+\newcommand{\Q}[1]{Q_{#1}}
+\newcommand{\Zeta}{\zeta}
+\newcommand{\Tinc}{T_{\mathrm{inc}}}
+\newcommand{\BoxProd}{\mathbin{\square}}
+\newcommand{\floor}[1]{\lfloor #1 \rfloor}
+\newcommand{\ceil}[1]{\lceil #1 \rceil}
+
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+
+\title{\textbf{Exact Altitude of the Six-Dimensional Hypercube, Zero-Slack Pedestrian Breaking for \texorpdfstring{$Q_9$}{Q9}, and Structural Barriers in Pure-Init Lean~4}}
+\author{%
+  Keven Crick\\
+  \small Independent Researcher \quad $\cdot$ \quad \texttt{kevencrick@icloud.com} \quad $\cdot$ \quad ORCID: \href{https://orcid.org/0009-0005-1705-5205}{\nolinkurl{0009-0005-1705-5205}}%
+}
+\date{%
+  Version~1.0.0 $\cdot$ December~29, 2026\\
+  \small Version DOI: \href{https://doi.org/10.5281/zenodo.25772110}{\nolinkurl{10.5281/zenodo.25772110}} \quad $\cdot$ \quad Concept DOI: \href{https://doi.org/10.5281/zenodo.25772109}{\nolinkurl{10.5281/zenodo.25772109}}%
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The \emph{altitude} $f(G)$ of a finite simple graph $G$ is the largest integer $k$ such that every bijective edge-ordering of $G$ contains a strictly increasing simple path of $k$ edges. Following the refutation of the hypercube conjecture $f(Q_d) = d$ at $d = 4$ and the general upper bound $f(Q_d) \le \ceil{3d/4}$ of Kulamarva (\texttt{arXiv:2612.43876v1}, 2026), exact values were known only for $0 \le d \le 5$, leaving $f(Q_6) \in \{4,5\}$ and $f(Q_7) \in \{4,5,6\}$ open in Section~6 Open Problem~2 alongside the grouped Table~1 lower bound $f(Q_d) \ge 4$ for $6 \le d \le 16$. This paper establishes five connected theorems together with a complete, zero-dependency, pure-\texttt{Init} Lean~4.37.0 formalization (\texttt{HypercubeAltitude}, $152$ public theorems and $293$ total named declarations, standard axioms only).
+
+First, every nonempty $6$-regular $K_{2,3}$-free bipartite simple graph $G$ satisfies $f(G) \ge 5$, settling the exact altitude $f(Q_6) = 5$ (resolving the $Q_6$ half of Kulamarva Section~6 Open Problem~2 while leaving $f(Q_7) \in \{5,6\}$ open). The proof requires no computer search: it combines a pure structural rigidity theorem for $6$-edge increasing trails with an enhanced double-blocking pedestrian inequality adding $+2B_2$ to the classical Lavrov--Loh and De~Silva et~al.\ pedestrian bound. Second, the same double-blocking mechanism coupled with a $310$-node pure-data direction-slot certificate checked inside the Lean kernel by \texttt{rfl} breaks the second zero-slack Harper--Lindsey--Hart boundary $2\Zeta(6) - 5 = 9$, establishing $f(Q_9) \ge 6$ and $f(Q_d) \ge 6$ for all $d \ge 9$, tightening $Q_9$ from Kulamarva Table~1's $[4,7]$ and from the derived De~Silva Lemma~3 plus Harper baseline $[5,7]$ to $[6,7]$. Third, we formalize Hart's exact discrete superadditivity, the Harper--Lindsey--Hart upper inequality $e(S) \le \Zeta(|S|)$, and the exact discrete pedestrian threshold $2\Zeta(k) - (k-1) < d \implies f(Q_d) \ge k$, yielding $f(Q_{13}) \ge 7$, $f(Q_{18}) \ge 8$, $f(Q_{19}) \ge 9$, and $f(Q_{22}) \ge 10$. Fourth, we mechanize Cartesian-product subadditivity $f(G \BoxProd H) \le f(G) + f(H)$, the $Q_4 = 3$ witness, $f(Q_d) \le \ceil{3d/4}$, and exact values $f(Q_0),\dots,f(Q_6)$. Fifth, we establish two sharp structural barriers delineating both sides of the frontier: an explicit $4m$-edge $4$-cycle flower in $Q_{2m}$ containing no $7$-edge simple path ($\Tinc(7) = \infty$, showing that this single-trail length-cap argument does not settle $Q_{12}$), and a linear floor $\ge \floor{(a+b)/2} + 1$ for every $2$-part class ordering $O(A, B, \prec)$ on $Q_{a+b}$ (tight at $Q_4$, while leaving unrestricted $\Theta(d)$ versus $o(d)$ growth open). Complete Apache-2.0 source code, receipts, and offline verifiers are archived in the public repository \url{https://github.com/Keven-Crick/hypercube-altitude-exact-q6-and-q9-bounds} (Version~1.0.0, \doi{10.5281/zenodo.25772110}; Concept \doi{10.5281/zenodo.25772109}).
+\end{abstract}
+
+\noindent\textbf{Keywords:} hypercube altitude, monotone paths, edge-ordered graphs, Graham--Kleitman pedestrian method, Harper--Lindsey--Hart edge-isoperimetric inequality, structural barriers, Lean~4 formalization.
+
+\medskip
+\noindent\textbf{MSC 2020:} 05C38 (Paths and cycles), 05C35 (Extremal problems), 05C76 (Graph operations), 68V20 (Formalization of mathematics).
+
+% =============================================================================
+\section{Introduction and Main Results}
+\label{sec:intro}
+% =============================================================================
+
+Given a finite simple graph $G = (V, E)$, an \emph{edge-ordering} of $G$ is a bijection $\sigma : E(G) \to \{1, \dots, |E(G)|\}$ (equivalently, any symmetric injective rank assignment on unordered edges). A simple path $v_0, v_1, \dots, v_k$ in $G$ is \emph{strictly increasing} under $\sigma$ if $\sigma(v_0 v_1) < \sigma(v_1 v_2) < \dots < \sigma(v_{k-1} v_k)$; its \emph{length} is its number of edges $k$. The \emph{altitude} of $G$, denoted $f(G)$, is the largest integer $k$ such that every edge-ordering of $G$ admits a strictly increasing simple path of length $k$.
+
+The study of $f(G)$ began with Chv\'atal and Koml\'os~\cite{ChvatalKomlos1971} and Graham and Kleitman~\cite{GrahamKleitman1973}, who carefully distinguished repeated-vertex increasing trails from simple increasing paths and established the averaging bound $f_{\mathrm{trail}}(G) \ge 2|E(G)| / |V(G)|$ together with $f(K_n) \ge \sqrt{n} - O(1)$. Over five decades, monotone path lengths in edge-ordered graphs have been investigated across complete graphs~\cite{CalderbankChungSturtevant1984,Milans2017,Martinsson2019,BucicKwanPokrovskiySudakovTranWagner2020,Graham2026KnAltitude}, sparse and bounded-degree graphs~\cite{BialostockiRoditty1987,RodittyShohamYuster2001,Yuster2001}, high-girth regular graphs~\cite{MynhardtBurgerClarkFalvaiHenderson2005}, algorithmic complexity~\cite{KatrenicSemanisin2010}, and random edge-orderings or random hypercube subgraphs~\cite{LavrovLoh2016,AnastosDiskinElboimKrivelevich2024}. Note in particular that the contemporary preprint of Graham~\cite{Graham2026KnAltitude} addresses edge-ordered complete graphs $K_n$, a setting distinct from the $d$-dimensional hypercube $Q_d$.
+
+For hypercubes $Q_d$, the classical Graham--Kleitman trail argument gives a $d$-edge increasing \emph{trail}, prompting the long-standing question of whether $f(Q_d) = d$. De~Silva, Molla, Pfender, Retter, and Tait~\cite{DeSilvaMollaPfenderRetterTait2016} applied the swap-unless-blocked \emph{pedestrian} variant introduced by Lavrov and Loh~\cite{LavrovLoh2016} (crediting Ehud Friedgut via Winkler~\cite{Winkler2007MindBenders} for the pedestrian formulation of Graham--Kleitman) together with the hypercube edge-isoperimetric theorem of Harper~\cite{Harper1964}, Lindsey~\cite{Lindsey1964}, and Hart~\cite{Hart1976}. Their Lemma~3 yields the exact induced-edge threshold
+\begin{equation}
+  \label{eq:desilva-threshold}
+  2\Zeta(k) - (k - 1) < d \;\implies\; f(Q_d) \ge k,
+\end{equation}
+where $\Zeta(k) = \sum_{i=0}^{k-1} \operatorname{popcount}(i)$ is the maximum number of edges induced by $k$ vertices in $Q_d$, and their Theorem~5 derives the non-asymptotic lower bound $f(Q_d) \ge \ceil{d / \log_2 d}$ for all $d \ge 2$ (asymptotic order $\Omega(d / \log d)$).
+
+Very recently, Kulamarva~\cite{Kulamarva2026HypercubeAltitude} refuted the conjecture $f(Q_d) = d$ at $d = 4$ and established the first sub-unit linear upper bound on $f(Q_d)$. To maintain exact bibliographic precision throughout this paper, we record Kulamarva's exact theorem locators:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item $f(Q_d) = d$ for $1 \le d \le 3$ (\cite[Theorem~3(a)]{Kulamarva2026HypercubeAltitude});
+  \item $f(Q_4) = 3$ via $2$-part class orderings $O(A, B, \prec)$ (\cite[Theorem~3(b), Definition~12, Theorem~15]{Kulamarva2026HypercubeAltitude});
+  \item general Cartesian-product subadditivity $f(G \BoxProd H) \le f(G) + f(H)$ (\cite[Theorem~4]{Kulamarva2026HypercubeAltitude}; \cite[Lemma~18 and Corollary~19]{Kulamarva2026HypercubeAltitude} for $Q_{m+n} \cong Q_m \BoxProd Q_n$);
+  \item the general upper bound $f(Q_d) \le \ceil{3d/4}$ and exact value $f(Q_5) = 4$ (\cite[Theorem~5]{Kulamarva2026HypercubeAltitude}, with the general slope discussion $1 - s/m$ in \cite[Remark~20]{Kulamarva2026HypercubeAltitude}).
+\end{itemize}
+Two further scope distinctions in Kulamarva~\cite{Kulamarva2026HypercubeAltitude} are essential for honest comparison:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Table~1 versus the derived De~Silva--Harper baseline.} Kulamarva's Table~1 groups all dimensions $6 \le d \le 16$ into the single bound $4 \le f(Q_d) \le \ceil{3d/4}$ (because $\ceil{d/\log_2 d} \le 4$ for $d \le 16$). Thus Table~1's own ranges for $Q_9$ and $Q_{10}$ are $[4, 7]$ and $[4, 8]$, respectively. The tighter intermediate baselines come independently from Lemma~3 of De~Silva et~al.~\cite{DeSilvaMollaPfenderRetterTait2016} paired with Kulamarva's $\ceil{3d/4}$ upper bound: substituting exact $\Zeta(5) = 5$ gives $2\cdot 5 - 4 = 6 < 9$ and hence $f(Q_9) \ge 5$ (bracket $[5, 7]$), whereas substituting exact $\Zeta(6) = 7$ gives $2\cdot 7 - 5 = 9 < 10$ and hence $f(Q_{10}) \ge 6$ (bracket $[6, 8]$).
+  \item \textbf{Section~6 Open Problems~1 and~2.} Section~6 Open Problem~2 asks for exact values of \emph{both} $f(Q_6)$ and $f(Q_7)$ (while noting $f(Q_8) \le 6$). Section~6 Open Problem~1 asks whether unrestricted $f(Q_d)$ is $\Theta(d)$ or $o(d)$ (and whether the slope $3/4$ can be improved); it does not restrict attention to $2$-part class orderings $O(A, B, \prec)$.
+\end{enumerate}
+
+At $k = 5$ and $k = 6$, the exact discrete threshold~\eqref{eq:desilva-threshold} stalls at \emph{zero-slack boundaries}: $2\Zeta(5) - 4 = 6$ fails to strictly separate $d = 6$, and $2\Zeta(6) - 5 = 9$ fails to strictly separate $d = 9$. Breaking these zero-slack walls is the central mathematical theme of this paper.
+
+\subsection{Main Theorems}
+
+All five theorems below are fully formalized and machine-checked in pure-\texttt{Init} Lean~4.37.0 (zero Mathlib, zero external packages, standard axioms only). Explicit Lean identifiers are given in monospace; Section~\ref{sec:verification} documents the complete verification receipts and exact mechanization boundaries.
+
+\begin{theorem}[General $6$-Regular $K_{2,3}$-Free Bipartite Lower Bound and Exact $f(Q_6) = 5$]
+\label{thm:exact-q6}
+Every nonempty $6$-regular $K_{2,3}$-free bipartite simple graph $G$ satisfies $f(G) \ge 5$ (\lean{bipartite\_k23free\_6reg\_altitude\_ge\_5}). In particular, $f(Q_6) \ge 5$ (\lean{altitude\_q6\_ge\_5}), $f(Q_d) \ge 5$ for every $d \ge 6$ (\lean{altitude\_qd\_ge\_5\_of\_ge\_6}), and combining with $f(Q_6) \le 5$ yields the exact value
+\[
+  f(Q_6) = 5 \qquad (\lean{altitude\_q6\_exact}).
+\]
+This resolves the $Q_6$ half of Section~6 Open Problem~2 of Kulamarva~\cite{Kulamarva2026HypercubeAltitude}; the companion value $f(Q_7) \in \{5, 6\}$ remains open.
+\end{theorem}
+
+\begin{theorem}[Zero-Slack Pedestrian Breaking for $Q_9$]
+\label{thm:zeroslack-q9}
+Every edge-ordering of $Q_9$ admits a strictly increasing simple path of length $6$, so $f(Q_9) \ge 6$ (\lean{altitude\_q9\_ge\_6}) and $f(Q_d) \ge 6$ for all $d \ge 9$ (\lean{altitude\_qd\_ge\_6\_of\_ge\_9}). Combining with Kulamarva's upper bound $f(Q_9) \le 7$ establishes the tightened bracket
+\[
+  6 \le f(Q_9) \le 7 \qquad (\lean{altitude\_q9\_bracket}),
+\]
+improving $Q_9$ from both Kulamarva Table~1 ($[4, 7]$) and the derived De~Silva Lemma~3 plus Harper baseline ($[5, 7]$). The proof relies on a $310$-node canonical direction-slot certificate \lean{q9CertData} checked inside the Lean kernel by definitional equality (\lean{q9Cert\_valid}) with pure-\lean{Init} soundness proofs (\lean{cube\_trail\_q9\_properties}), keeping the offline certificate generator strictly outside the trusted computing base.
+\end{theorem}
+
+\begin{theorem}[Enhanced Double-Blocking Pedestrian Inequality and Exact All-$d$ Harper--Hart Bounds]
+\label{thm:harper-pedestrian}
+Let $G = (V, E)$ be any finite simple graph and $\varphi$ any edge-ordering of $G$.
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Double-blocking pedestrian inequality} (\lean{pedestrian\_double\_blocked\_ineq}): Running the swap-unless-blocked pedestrian process along all edges of $G$ in increasing $\varphi$-order produces visited sets $\{U_i\}_{i \in V}$ and a count $B_2$ of \emph{double-blocked} edges (where both endpoints have already visited their targets) satisfying
+  \begin{equation}
+    \label{eq:double-blocking-main}
+    2|E(G)| + 2 B_2 \;\le\; \sum_{i \in V(G)} \bigl(2 e(U_i) - (|U_i| - 1)\bigr).
+  \end{equation}
+  Moreover, if at the minimum-rank repeat edge $e_*$ of the Graham--Kleitman always-swap process both runners revisit an earlier vertex, then $B_2 \ge 1$ (\lean{double\_blocked\_at\_mutual\_first\_repeat}).
+  \item \textbf{Exact discrete superadditivity and hypercube edge-isoperimetric upper bound} (\lean{hart\_superadd}, \lean{harper\_edge\_isoperimetric}; Remark~\ref{rem:mech-harper}): With $\Zeta(k) = \sum_{i=0}^{k-1} \operatorname{popcount}(i)$, every $a, b \in \mathbb{N}$ satisfy $\Zeta(a) + \Zeta(b) + \min(a, b) \le \Zeta(a + b)$, and every $d \in \mathbb{N}$ and subset $S \subseteq V(Q_d)$ satisfy $e(S) \le \Zeta(|S|)$.
+  \item \textbf{Exact discrete De~Silva--Harper staircase} (\lean{altitude\_qd\_harper\_lb}): For every $k \ge 1$ and $d \in \mathbb{N}$, $2\Zeta(k) - (k - 1) < d \implies f(Q_d) \ge k$. In particular, $f(Q_{13}) \ge 7$ (\lean{altitude\_q13\_ge\_7}), $f(Q_{18}) \ge 8$ (\lean{altitude\_q18\_ge\_8}), $f(Q_{19}) \ge 9$ (\lean{altitude\_q19\_ge\_9}), and $f(Q_{22}) \ge 10$ (\lean{altitude\_q22\_ge\_10}).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Cartesian-Product Subadditivity, $Q_4$ Counterexample, and Exact Small Values]
+\label{thm:upper-bounds}
+Formalizing the upper-bound framework of Kulamarva~\cite{Kulamarva2026HypercubeAltitude}:
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em,itemsep=2pt]
+  \item For every nonempty simple graph $G$ and every simple graph $H$, $f(G \BoxProd H) \le f(G) + f(H)$ (\lean{altitude\_cartesian\_subadd}, crediting \cite[Theorem~4]{Kulamarva2026HypercubeAltitude}), and consequently $f(Q_{m+n}) \le f(Q_m) + f(Q_n)$ (\lean{altitude\_cube\_subadd}, crediting \cite[Lemma~18 and Corollary~19]{Kulamarva2026HypercubeAltitude}).
+  \item Exhaustive kernel \lean{rfl} checks (\lean{checkQ4SymmProp\_valid}, \lean{checkQ4NoPath4\_valid}) of an $8$-class proper weak ordering on $Q_4$ certify $f(Q_4) \le 3$ (\lean{altitude\_q4\_le\_3}, crediting \cite[Theorem~15]{Kulamarva2026HypercubeAltitude}) and yield $f(Q_d) \le \ceil{3d/4}$ for every $d \in \mathbb{N}$ (\lean{altitude\_qd\_le\_three\_quarters}, crediting \cite[Theorem~5]{Kulamarva2026HypercubeAltitude}).
+  \item Every nonempty $5$-regular bipartite graph satisfies $f(G) \ge 4$ (\lean{bipartite\_5reg\_altitude\_ge\_4}), completing machine-checked exact values $f(Q_0) = 0$, $f(Q_1) = 1$, $f(Q_2) = 2$, $f(Q_3) = 3$, $f(Q_4) = 3$, $f(Q_5) = 4$, and $f(Q_6) = 5$ (\lean{altitude\_q0\_exact} through \lean{altitude\_q6\_exact}), together with open brackets $5 \le f(Q_7), f(Q_8) \le 6$ and $6 \le f(Q_9) \le 7$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Two Sharp Structural Barriers]
+\label{thm:barriers}
+Both sides of the hypercube altitude frontier encounter sharp structural obstructions:
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Single-trail wall $\Tinc(7) = \infty$} (\lean{single\_trail\_wall\_k7}, \lean{flower\_no\_simple\_7path}; Remark~\ref{rem:mech-flower}): For every $m \in \mathbb{N}$, the $4m$-edge $4$-cycle flower walk \lean{flowerWalkNat m} in $Q_{2m}$ traverses $m$ edge-disjoint $4$-cycles meeting only at hub~$0$, yet every simple (\lean{Nodup}) path inside its edge-set predicate \lean{isFlowerEdge m} has at most $7$ vertices ($\le 6$ edges). Thus the single-trail length-cap argument that drove $\Tinc(5) = 6$ on $Q_6$ and $\Tinc(6) = 9$ on $Q_9$ halts sharply at $k = 7$ and does not settle the next zero-slack wall $Q_{12}$ ($2\Zeta(7) - 6 = 12$).
+  \item \textbf{$2$-part class-ordering linear barrier} (\lean{class\_ordering\_linear\_barrier}): For every $a, b \ge 1$, every $2$-part class ordering $O(A, B, \prec)$ of $Q_{a+b}$ (Kulamarva~\cite[Definition~12]{Kulamarva2026HypercubeAltitude}), and every edge-ordering $\varphi$ realizing $O$, $(Q_{a+b}, \varphi)$ contains a strictly increasing simple path of length at least $\floor{(a + b)/2} + 1$. This bound is tight at $Q_4$ ($a = b = 2 \implies 3$) and rules out $2$-part class orderings reaching $\le d/2$ or $o(d)$, while leaving unrestricted asymptotic growth $\Theta(d)$ versus $o(d)$ (Kulamarva Section~6 Open Problem~1) open.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Contribution Classification, Literature Scope, and Altitude Table}
+
+To maintain transparent attribution across new results, formalizations of existing theorems, and independent verification, Table~\ref{tab:contribution-badges} assigns explicit contribution badges to each theorem cluster alongside exact prior-art boundaries. On December~29, 2026 (UTC), a bounded public literature audit was conducted across arXiv, Crossref, Zenodo, and public GitHub repositories; no matching prior proof of Theorem~\ref{thm:exact-q6}, Theorem~\ref{thm:zeroslack-q9}, or Theorem~\ref{thm:barriers} was located among those public sources (paywalled venues and unindexed preprints were not exhaustively audited, so no absolute global priority claim is made).
+
+\begin{table}[htbp]
+\centering
+\caption{Contribution classification, prior-art boundaries, and explicit mechanization scope for all theorem clusters in \lean{HypercubeAltitude} (bounded public literature check dated 2026-12-29 UTC).}
+\label{tab:contribution-badges}
+\scriptsize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Result Cluster} & \textbf{Contribution Badges} & \textbf{Scope, Prior-Art Credit, and Explicit Boundaries} \\
+\midrule
+Theorem~\ref{thm:exact-q6}: $6$-reg.\ $K_{2,3}$-free bipartite $f(G) \ge 5$, exact $f(Q_6) = 5$ & Original Discovery; Formalization & Pure conceptual proof (zero search). Settles the $Q_6$ half of Kulamarva~\cite{Kulamarva2026HypercubeAltitude} \S6 Open Problem~2; $f(Q_7) \in \{5, 6\}$ stays open. \\
+\addlinespace[2pt]
+Theorem~\ref{thm:zeroslack-q9}: zero-slack break $f(Q_9) \ge 6$, $6 \le f(Q_9) \le 7$ & Original Discovery; Formalization & Tightens $Q_9$ from Kulamarva Table~1 $[4, 7]$ and derived De~Silva Lemma~3 + Harper $[5, 7]$ to $[6, 7]$. Kernel-\lean{rfl} $310$-node \lean{q9CertData}; Python DFS generator sits outside TCB. \\
+\addlinespace[2pt]
+Theorem~\ref{thm:harper-pedestrian}: $+2B_2$ double-blocking, Hart/Harper, $Q_{13}, Q_{18}, Q_{19}, Q_{22}$ & Rediscovery + Extension; Formalization & Extends Lavrov--Loh~\cite{LavrovLoh2016} (crediting Friedgut/Winkler~\cite{Winkler2007MindBenders}) and De~Silva et~al.~\cite{DeSilvaMollaPfenderRetterTait2016} Lemma~3 with $+2B_2$; formalizes Harper~\cite{Harper1964}, Lindsey~\cite{Lindsey1964}, Hart~\cite{Hart1976}. \emph{Boundary:} \lean{harper\_edge\_isoperimetric} proves upper bound $e(S) \le \Zeta(|S|)$ only (initial-segment attainment informal). \\
+\addlinespace[2pt]
+Theorem~\ref{thm:upper-bounds}: $G \BoxProd H$, $f(Q_4)=3$, $\ceil{3d/4}$, exact $Q_0..Q_5$ & Formalization; Independent Verification & Mechanizes Kulamarva~\cite{Kulamarva2026HypercubeAltitude} Thm~3(a)/(b), Thm~4 ($G \BoxProd H$, not~\cite{CalderbankChungSturtevant1984}), Lem~18, Cor~19, Thm~5, Thm~15, Rem~20 in pure-\texttt{Init} Lean~4.37.0. \\
+\addlinespace[2pt]
+Theorem~\ref{thm:barriers}: $4$-cycle flower wall $\Tinc(7)=\infty$; $2$-part linear floor & Original Discovery; Formalization & Shows this single-trail length-cap argument does not settle $Q_{12}$; rules out $O(A,B,\prec)$ reaching $\le d/2$ (unrestricted $\Theta(d)$ vs.\ $o(d)$ in \S6 Open Problem~1 stays open). \emph{Boundary:} \lean{single\_trail\_wall\_k7} formalizes length, range, cube/flower steps, and $\le 7$-vertex cap on \lean{isFlowerEdge m} (edge distinctness and $Q_{2m}$ ordering informal). \\
+\addlinespace[2pt]
+Verification receipts: Dual-ISA pre-scrub + \texttt{x86\_64} post-scrub & Independent Verification & Two settled Dual-ISA (\texttt{x86\_64}=\texttt{aarch64}) pre-scrub suites covering all $293$ named decls + \texttt{x86\_64}-only post-comment-scrub \lean{leanexport} byte identity, Rust \lean{nanoda} ($4{,}283$ decls, $0$ errors), and $20$ genuine semantic/source mutants ($0$ signature mismatches). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:altitude-d0-22} (illustrated graphically in Figure~\ref{fig:altitude-table-q9cert}(a)) displays the quantitative progression of hypercube altitude bounds across dimensions $0 \le d \le 22$, cleanly separating Kulamarva Table~1, De~Silva et~al.\ Theorem~5, the derived De~Silva Lemma~3 plus exact Harper--Lindsey--Hart staircase, and the verified bounds proved in \lean{HypercubeAltitude}.
+
+\begin{table}[htbp]
+\centering
+\caption{Hypercube altitude bounds $f(Q_d)$ for $0 \le d \le 22$. Kulamarva~\cite[Table~1]{Kulamarva2026HypercubeAltitude} begins at $d = 1$ ($f(Q_0) = 0$ is noted trivially in prose) and groups $6 \le d \le 16$ into $[4, \ceil{3d/4}]$ (in particular $Q_9$: $[4,7]$ and $Q_{10}$: $[4,8]$); column ``De~Silva Thm~5'' records the non-asymptotic bound $\ceil{d / \log_2 d}$ for $d \ge 2$~\cite{DeSilvaMollaPfenderRetterTait2016} (entries outside the stated domain are marked ---); column ``De~Silva Lem~3 + $\Zeta_k$'' records the derived discrete threshold $2\Zeta(k) - (k-1) < d$ using exact Harper--Lindsey--Hart $\Zeta(k)$.}
+\label{tab:altitude-d0-22}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabularx}{\textwidth}{@{}rcccc>{\raggedright\arraybackslash}X@{}}
+\toprule
+$d$ & Kulamarva T1 & De~Silva Thm~5 & De~Silva Lem~3+$\Zeta_k$ & This Work & Status / Lean Identifier \\
+\midrule
+$0$ & --- & --- & $0$ & 0 & Exact (\lean{altitude\_q0\_exact}) \\
+$1$ & $1$ & --- & $1$ & 1 & Exact (\lean{altitude\_q1\_exact}) \\
+$2$ & $2$ & $2$ & $2$ & 2 & Exact (\lean{altitude\_q2\_exact}) \\
+$3$ & $3$ & $2$ & $3$ & 3 & Exact (\lean{altitude\_q3\_exact}) \\
+$4$ & $3$ & $2$ & $3$ & 3 & Exact (\lean{altitude\_q4\_exact}, \cite[Thm~15]{Kulamarva2026HypercubeAltitude}) \\
+$5$ & $4$ & $3$ & $3$ & 4 & Exact (\lean{altitude\_q5\_exact}, \cite[Thm~5]{Kulamarva2026HypercubeAltitude}) \\
+$6$ & $[4, 5]$ & $3$ & $4$ & \textbf{5} & \textbf{Exact (Thm~\ref{thm:exact-q6}; \S6 Open Prob.~2 $Q_6$ half)} \\
+$7$ & $[4, 6]$ & $3$ & $5$ & [5, 6] & Open (\lean{altitude\_q7\_bracket}; $Q_7$ half of \S6 Open Prob.~2) \\
+$8$ & $[4, 6]$ & $3$ & $5$ & [5, 6] & Open (\lean{altitude\_q8\_bracket}) \\
+$9$ & $[4, 7]$ & $3$ & $5$ & \textbf{[6, 7]} & \textbf{Tightened (Thm~\ref{thm:zeroslack-q9}; zero slack $k{=}6$)} \\
+$10$ & $[4, 8]$ & $4$ & $6$ & [6, 8] & Open (\lean{altitude\_qd\_ge\_6\_of\_ge\_9}) \\
+$11$ & $[4, 9]$ & $4$ & $6$ & [6, 9] & Open \\
+$12$ & $[4, 9]$ & $4$ & $6$ & [6, 9] & Open (\textbf{next zero-slack wall $k{=}7$; $\Tinc(7)=\infty$}) \\
+$13$ & $[4, 10]$ & $4$ & $7$ & [7, 10] & Open (\lean{altitude\_q13\_ge\_7}) \\
+$14$ & $[4, 11]$ & $4$ & $7$ & [7, 11] & Open \\
+$15$ & $[4, 12]$ & $4$ & $7$ & [7, 12] & Open \\
+$16$ & $[4, 12]$ & $4$ & $7$ & [7, 12] & Open \\
+$17$ & $[5, 13]$ & $5$ & $7$ & [7, 13] & Open (zero slack $k{=}8$) \\
+$18$ & $[5, 14]$ & $5$ & $8$ & [8, 14] & Open (\lean{altitude\_q18\_ge\_8}; zero slack $k{=}9$) \\
+$19$ & $[5, 15]$ & $5$ & $9$ & [9, 15] & Open (\lean{altitude\_q19\_ge\_9}) \\
+$20$ & $[5, 15]$ & $5$ & $9$ & [9, 15] & Open \\
+$21$ & $[5, 16]$ & $5$ & $9$ & [9, 16] & Open (zero slack $k{=}10$) \\
+$22$ & $[5, 17]$ & $5$ & $10$ & [10, 17] & Open (\lean{altitude\_q22\_ge\_10}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =============================================================================
+\section{Preliminaries, Formal Conventions, and Graph Encoding}
+\label{sec:prelim}
+% =============================================================================
+
+We establish notation and verify exact parity between standard graph-theoretic definitions and the pure-\texttt{Init} Lean~4.37.0 encoding in \lean{HypercubeAltitude/\allowbreak Graph.lean} and \lean{HypercubeAltitude/\allowbreak Hypercube.lean}.
+
+\subsection{Graphs, Edge Orderings, Increasing Trails, and Altitude}
+
+In \lean{Graph.lean}, a finite simple undirected graph on vertex set $\mathrm{Fin}\, n = \{0, \dots, n-1\}$ is represented as a structure \lean{SimpleGraph n} carrying a decidable Boolean adjacency function $\mathrm{adj} : \mathrm{Fin}\, n \to \mathrm{Fin}\, n \to \mathrm{Bool}$ that is symmetric ($\mathrm{adj}\, u\, v = \mathrm{adj}\, v\, u$) and irreflexive ($\mathrm{adj}\, v\, v = \mathrm{false}$). Finite sums and counts over $\mathrm{Fin}\, n$ are defined structurally via \lean{sumFin} and \lean{countFin}. Vertex degree $\deg_G(v)$, total undirected edge count $|E(G)|$ (\lean{edgeCount}), and induced edge count $e(S) = |E(G[S])|$ (\lean{inducedEdges}) restrict pairs to $u < v$ so each undirected edge is counted once, satisfying the handshaking lemma $\sum_u \deg_G(u) = 2|E(G)|$ (\lean{SimpleGraph.sum\_deg\_eq\_two\_edgeCount}) and $2|E(G)| = n d$ whenever $G$ is $d$-regular (\lean{SimpleGraph.two\_edgeCount\_of\_regular}).
+
+\begin{definition}[Graph Predicates]
+A \lean{SimpleGraph n} $G$ is:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item \emph{$d$-regular} (\lean{IsRegular G d}) if $\deg_G(v) = d$ for every $v \in \mathrm{Fin}\, n$;
+  \item \emph{bipartite} (\lean{IsBipartite G}) if there exists a $2$-coloring $\mathrm{col} : \mathrm{Fin}\, n \to \mathrm{Bool}$ with $\mathrm{col}(u) \ne \mathrm{col}(v)$ for every edge $uv \in E(G)$;
+  \item \emph{$K_{2,3}$-free} (\lean{IsK23Free G}) if there do not exist distinct $u_1 \ne u_2$ and pairwise distinct $v_1, v_2, v_3$ with all six cross-edges $u_i v_j \in E(G)$. Because $G$ is loopless, $u_i \ne v_j$ is automatic, so \lean{IsK23Free} excludes $K_{2,3}$ as a subgraph (not merely as an induced subgraph).
+\end{itemize}
+\end{definition}
+
+Excluding $K_{2,3}$ as a subgraph places $G$ inside the classical Zarankiewicz / bipartite Tur\'an regime~\cite{KovariSosTuran1954,Furedi1996BipartiteTuran}; for our Theorem~\ref{thm:exact-q6}, only the finite cap on subsets of size $\le 5$ and the prohibition of three common neighbors between two vertices are needed.
+
+\begin{definition}[Edge Orderings, Trails, Paths, and Altitude]
+An \emph{edge-ordering} $\varphi$ of $G$ (\lean{EdgeOrdering G}) is a function $\varphi.\mathrm{rank} : \mathrm{Fin}\, n \to \mathrm{Fin}\, n \to \mathbb{N}$ that is symmetric ($\varphi(u, v) = \varphi(v, u)$) and injective on unordered edges of $G$: if $u_1 v_1, u_2 v_2 \in E(G)$ and $\varphi(u_1, v_1) = \varphi(u_2, v_2)$, then $\{u_1, v_1\} = \{u_2, v_2\}$.
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item A nonempty vertex list $ws = [w_0, \dots, w_k]$ is a \emph{strictly increasing trail} (\lean{IsIncTrail}\,$G\,\varphi\,ws$) if $w_t w_{t+1} \in E(G)$ for all $0 \le t < k$ and $\varphi(w_t, w_{t+1}) < \varphi(w_{t+1}, w_{t+2})$ for all $0 \le t < k - 1$. Symmetry and strict monotonicity automatically force all $k$ edges of an increasing trail to be pairwise distinct, while permitting vertices to repeat.
+  \item $ws$ is a \emph{strictly increasing simple path} (\lean{IsIncPath}\,$G\,\varphi\,ws$) if \lean{IsIncTrail}\,$G\,\varphi\,ws$ and \lean{ws.Nodup}.
+  \item \lean{HasIncPath}\,$G\,\varphi\,k$ asserts the existence of an increasing simple path $ws$ with $ws.\mathrm{length} = k + 1$ (exact length $k$ edges).
+  \item \lean{HasAltitudeGe}\,$G\,k$ holds if for every $\varphi$, \lean{HasIncPath}\,$G\,\varphi\,k$; \lean{HasAltitudeLe}\,$G\,k$ holds if there exists $\varphi$ with $\neg$\,\lean{HasIncPath}\,$G\,\varphi\,(k + 1)$ (excluding all lengths $\ge k + 1$ by prefix truncation \lean{hasIncPath\_mono}); and \lean{HasExactAltitude}\,$G\,k$ is their conjunction.
+\end{itemize}
+\end{definition}
+
+\begin{remark}[Convention Parity and Empty-Graph Guard]
+\label{rem:conventions}
+Order-compressing the finite image of $\varphi.\mathrm{rank}$ on $E(G)$ produces a bijection $\sigma : E(G) \to \{1, \dots, |E(G)|\}$ preserving all strict rank comparisons; conversely, every bijection extends to an \lean{EdgeOrdering G} by assigning rank $0$ to non-edges. Moreover, a path of length $k$ has $k$ edges and $k + 1$ vertices, matching Kulamarva~\cite[p.~1]{Kulamarva2026HypercubeAltitude} and De~Silva et~al.~\cite[p.~1]{DeSilvaMollaPfenderRetterTait2016} with zero off-by-$1$ shift. On the empty vertex set $\mathrm{Fin}\, 0$, even a length-$0$ path $[v]$ fails to exist, so all general lower-bound theorems (\lean{bipartite\_5reg\_altitude\_ge\_4} and \lean{bipartite\_k23free\_6reg\_altitude\_ge\_5}) explicitly assume $0 < n$, while every hypercube $Q_d$ has $2^d > 0$ vertices (\lean{pow2\_pos d}).
+\end{remark}
+
+A key bridge for upper bounds is the tie-breaking lemma for \emph{proper weak orderings} (\lean{altitude\_le\_of\_proper\_weak\_ordering}): if $\rho : V \times V \to \mathbb{N}$ is symmetric, assigns distinct ranks to any two edges sharing an endpoint ($\rho(u, v) \ne \rho(v, w)$ for $u \ne w$), and admits no strictly $\rho$-increasing simple $(k+1)$-path, then breaking ties arbitrarily inside each edge class via $\varphi(u, v) = (|V|^2 + 1)\,\rho(u, v) + \min(u, v) |V| + \max(u, v)$ yields an injective \lean{EdgeOrdering G} with no increasing $(k+1)$-path, certifying $f(G) \le k$. Because two consecutive edges along any path share an endpoint, properness guarantees that strict $\varphi$-increase forces strict $\rho$-increase.
+
+\subsection{Pure-Natural Hypercube Geometry}
+
+In \lean{Hypercube.lean}, all hypercube operations are built directly over $\mathbb{N}$ without bitwise libraries:
+\[
+  \lean{bitAt}(x, i) \coloneqq \bigl((x / 2^i) \bmod 2 = 1\bigr),
+  \qquad
+  \lean{flipBit}(x, i) \coloneqq
+  \begin{cases}
+    x - 2^i & \text{if } \lean{bitAt}(x, i), \\
+    x + 2^i & \text{otherwise.}
+  \end{cases}
+\]
+The Hamming weight \lean{popcount n} is defined by structural recursion with fuel $n$, satisfying \lean{popcount\_two\_mul} ($\operatorname{popcount}(2m) = \operatorname{popcount}(m)$), \lean{popcount\_two\_mul\_add\_one} ($\operatorname{popcount}(2m+1) = \operatorname{popcount}(m) + 1$), and parity flip under every single-bit toggle (\lean{popcount\_flipBit\_parity}). The $d$-dimensional hypercube \lean{cubeGraph d} on $\mathrm{Fin}(2^d)$ connects $x$ and $y$ iff $\exists i < d,\; y = \lean{flipBit}(x, i)$ (\lean{cubeGraph\_adj\_iff}). From these arithmetic identities, \lean{Hypercube.lean} formally certifies:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item $d$-regularity (\lean{cubeGraph\_regular d}) and bipartiteness via $\operatorname{popcount}(x) \bmod 2$ (\lean{cubeGraph\_bipartite d});
+  \item the unique $4$-cycle property (\lean{cubeGraph\_unique\_4cycle d}): two distinct vertices with a common neighbor differ in exactly two coordinates and therefore share at most two common neighbors, implying $K_{2,3}$-freeness (\lean{cubeGraph\_k23free d});
+  \item canonical subgraph embeddings $Q_d \hookrightarrow Q_{d+1}$ (\lean{cubeGraph\_embed\_succ d}), giving monotonicity $d_1 \le d_2 \implies f(Q_{d_1}) \le f(Q_{d_2})$ (\lean{altitude\_cube\_mono});
+  \item explicit graph isomorphism $Q_{m+n} \cong Q_m \BoxProd Q_n$ (\lean{cubeGraph\_cartesian\_iso m n}) via quotient/remainder packing $x \mapsto (x \bmod 2^m, \floor{x / 2^m})$ and low/high bit-flip identities (\lean{flipBit\_low}, \lean{flipBit\_high}).
+\end{itemize}
+
+% =============================================================================
+\section{Harper--Lindsey--Hart Isoperimetry and the Enhanced Double-Blocking Pedestrian Inequality}
+\label{sec:harper-pedestrian}
+% =============================================================================
+
+This section establishes Theorem~\ref{thm:harper-pedestrian}: the exact all-$d$ hypercube edge-isoperimetric upper bound via Hart's discrete superadditivity (\lean{Harper.lean}), the enhanced double-blocking pedestrian inequality with $+2B_2$ excess (\lean{Pedestrian.lean}), and its exact prefix coupling to the Graham--Kleitman always-swap process.
+
+\subsection{Hart Superadditivity and the Harper--Lindsey--Hart Upper Bound}
+
+The hypercube edge-isoperimetric theorem rests on three separate foundational papers: Harper~\cite{Harper1964} introduced the optimal vertex-assignment problem, Lindsey~\cite{Lindsey1964} generalized it to products of chains (see also Bernstein~\cite{Bernstein1967}), and Sergiu Hart~\cite{Hart1976} (sole author) gave a concise inductive proof based on exact discrete superadditivity of the binary Hamming-weight prefix sum; see Bollob\'as and Leader~\cite{BollobasLeader1991Grid}, Leader~\cite{Leader1991Isoperimetric}, and Harper~\cite{Harper2004Isoperimetric} for modern expositions.
+
+Define $\Zeta : \mathbb{N} \to \mathbb{N}$ (\lean{harperZeta}) by $\Zeta(0) = 0$ and $\Zeta(n+1) = \Zeta(n) + \operatorname{popcount}(n)$, so $\Zeta(n) = \sum_{i=0}^{n-1} \operatorname{popcount}(i)$. Pairing even and odd indices via $\operatorname{popcount}(2j) = \operatorname{popcount}(j)$ and $\operatorname{popcount}(2j+1) = \operatorname{popcount}(j) + 1$ immediately yields the two binary recurrences (\lean{harperZeta\_two\_mul}, \lean{harperZeta\_two\_mul\_add\_one}):
+\begin{equation}
+  \label{eq:zeta-rec}
+  \Zeta(2m) = 2\Zeta(m) + m,
+  \qquad
+  \Zeta(2m+1) = \Zeta(m) + \Zeta(m+1) + m.
+\end{equation}
+
+\begin{lemma}[Hart's Discrete Superadditivity~\cite{Hart1976}, \lean{hart\_superadd}]
+\label{lem:hart}
+For all $a, b \in \mathbb{N}$,
+\[
+  \Zeta(a) + \Zeta(b) + \min(a, b) \le \Zeta(a + b).
+\]
+\end{lemma}
+
+\begin{proof}
+By symmetry, assume $a \le b$ so $\min(a, b) = a$. We induct strongly on $s = a + b$. If $a = 0$, both sides equal $\Zeta(b)$. Otherwise $a \ge 1$ and we split into four parity cases using~\eqref{eq:zeta-rec}:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item $(a, b) = (2p, 2q)$ with $p \le q$: $\Zeta(2p) + \Zeta(2q) + 2p = 2(\Zeta(p) + \Zeta(q) + p) + p + q \le 2\Zeta(p+q) + (p+q) = \Zeta(2(p+q))$ by the induction hypothesis on $p + q < 2p + 2q$.
+  \item $(a, b) = (2p, 2q + 1)$ with $p \le q$: summing the induction hypotheses for $(p, q)$ and $(p, q + 1)$ yields $\Zeta(2p) + \Zeta(2q + 1) + 2p = \bigl(\Zeta(p) + \Zeta(q) + p\bigr) + \bigl(\Zeta(p) + \Zeta(q+1) + p\bigr) + p + q \le \Zeta(p+q) + \Zeta(p+q+1) + (p+q) = \Zeta(2(p+q) + 1)$.
+  \item $(a, b) = (2p + 1, 2q)$ with $p + 1 \le q$: summing the induction hypotheses for $(p, q)$ and $(p + 1, q)$ gives $\Zeta(2p+1) + \Zeta(2q) + (2p + 1) = \bigl(\Zeta(p) + \Zeta(q) + p\bigr) + \bigl(\Zeta(p+1) + \Zeta(q) + (p+1)\bigr) + p + q \le \Zeta(p+q) + \Zeta(p+q+1) + (p+q) = \Zeta(2(p+q) + 1)$.
+  \item $(a, b) = (2p + 1, 2q + 1)$ with $p \le q$: if $p = q$, then $\Zeta(2q+1) + \Zeta(2q+1) + (2q+1) = 2\Zeta(q) + 2\Zeta(q+1) + 4q + 1 = 2\Zeta(2q+1) + (2q+1) = \Zeta(4q+2)$ holds with exact equality. If $p < q$, then $p + 1 \le q$, so summing the induction hypotheses for $(p, q+1)$ and $(p+1, q)$ yields $\Zeta(2p+1) + \Zeta(2q+1) + (2p+1) = \bigl(\Zeta(p) + \Zeta(q+1) + p\bigr) + \bigl(\Zeta(p+1) + \Zeta(q) + (p+1)\bigr) + (p+q) \le 2\Zeta(p+q+1) + (p+q) < 2\Zeta(p+q+1) + (p+q+1) = \Zeta(2(p+q+1))$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proposition}[Harper--Lindsey--Hart Upper Inequality, \lean{harper\_edge\_isoperimetric}]
+\label{prop:harper}
+For every $d \in \mathbb{N}$ and every vertex subset $S \subseteq V(Q_d)$,
+\[
+  e(S) \le \Zeta(|S|).
+\]
+\end{proposition}
+
+\begin{proof}
+We induct on $d$. For $d = 0$, $Q_0$ has $0$ edges and $0 \le \Zeta(|S|)$. For $d + 1$, partition $V(Q_{d+1}) = [0, 2^d) \sqcup [2^d, 2^{d+1})$ into two isomorphic copies of $Q_d$, letting $S_0 = S \cap [0, 2^d)$ and $S_1 = \{x - 2^d : x \in S \cap [2^d, 2^{d+1})\}$. Then $|S| = |S_0| + |S_1|$, and every edge of $Q_{d+1}[S]$ lies either inside $Q_d[S_0]$, inside $Q_d[S_1]$, or crosses bit~$d$ between $u \in S_0$ and $u + 2^d$ with $u \in S_1$. Thus the number of crossing edges equals $|S_0 \cap S_1| \le \min(|S_0|, |S_1|)$. Applying the induction hypothesis to $S_0$ and $S_1$ and invoking Lemma~\ref{lem:hart} gives
+\[
+  e(S) = e(S_0) + e(S_1) + |S_0 \cap S_1| \le \Zeta(|S_0|) + \Zeta(|S_1|) + \min(|S_0|, |S_1|) \le \Zeta(|S_0| + |S_1|) = \Zeta(|S|). \qedhere
+\]
+\end{proof}
+
+\begin{remark}[Mechanization Boundary~1]
+\label{rem:mech-harper}
+In \lean{Harper.lean}, \lean{harper\_edge\_isoperimetric} formally proves the upper inequality $e(S) \le \Zeta(|S|)$ for all $d$ and $S$. Equality attainment by the lexicographic initial segment $\{0, \dots, k - 1\}$ (each $i \in \{0, \dots, k-1\}$ has exactly $\operatorname{popcount}(i)$ neighbors $< i$, obtained by clearing one set bit) is an immediate informal corollary outside the formal Lean signature, and only the upper inequality is required for altitude lower bounds.
+\end{remark}
+
+Because $\operatorname{popcount}(k) \ge 1$ for every $k \ge 1$ (\lean{popcount\_pos}), the step difference of $2\Zeta(k) - (k - 1)$ satisfies
+\[
+  \bigl(2\Zeta(k+1) - k\bigr) - \bigl(2\Zeta(k) - (k - 1)\bigr) = 2\operatorname{popcount}(k) - 1 \ge 1,
+\]
+so $m \mapsto 2\Zeta(m) - (m - 1)$ is monotone increasing on $m \ge 1$ (\lean{two\_harperZeta\_sub\_mono}) and satisfies $m - 1 \le 2\Zeta(m)$ (\lean{two\_harperZeta\_ge\_pred}), guaranteeing that natural-number subtraction never underflows.
+
+\subsection{The Enhanced Double-Blocking Pedestrian Inequality and Prefix Coupling}
+
+Given $(G, \varphi)$, let $\lean{sortedEdges}(G, \varphi) = (e_1, \dots, e_{|E|})$ be the list of all undirected edges of $G$ sorted in strictly increasing $\varphi$-rank order (\lean{sortedEdges\_isSortedByRank}). We track two parallel processes over $\mathrm{Fin}\, n$ initialized with one agent (runner or pedestrian) $r$ placed at its home vertex $r$:
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Graham--Kleitman always-swap process} (\lean{gkRun}, \cite{GrahamKleitman1973}): When edge $e = \{u, v\}$ arrives with runner $p = \mathrm{atVert}(u)$ at $u$ and $q = \mathrm{atVert}(v)$ at $v$, always swap $p$ and $q$, prepending $v$ to $p$'s reversed trail and $u$ to $q$'s reversed trail. By induction (\lean{gkRun\_inv}), $\mathrm{atVert}$ and $\mathrm{loc}$ remain inverse bijections, each runner's forward trail is strictly increasing (\lean{isIncTrail\_reverse\_of\_isRevIncTrail}), and the sum of trail lengths satisfies $\sum_{r \in V} (|\mathrm{revTrail}(r)| - 1) = 2|E(G)|$.
+  \item \textbf{Swap-unless-blocked pedestrian process} (\lean{pedRun}, Lavrov--Loh~\cite{LavrovLoh2016}, De~Silva et~al.~\cite{DeSilvaMollaPfenderRetterTait2016}): Maintain for each pedestrian $r \in V$ its visited vertex indicator $U_r = \mathrm{visited}(r)$, its reversed simple path $\mathrm{revPath}(r)$, its list of blocked incident edges $\mathrm{blkEdges}(r)$, and its total used-edge list $\mathrm{usedEdges}(r) \subseteq E(G[U_r])$, together with global edge counters $S$ (\lean{swapped}), $B_1$ (\lean{singleBlk}), and $B_2$ (\lean{doubleBlk}). When edge $e = \{u, v\}$ arrives with $p = \mathrm{atVert}(u)$ and $q = \mathrm{atVert}(v)$:
+  \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+    \item If $v \notin U_p$ and $u \notin U_q$, \emph{swap} $p$ and $q$: increment $S$, add $v$ to $U_p$ and $u$ to $U_q$, extend both simple paths, and append $e$ to $\mathrm{usedEdges}(p)$ and $\mathrm{usedEdges}(q)$.
+    \item Otherwise, \emph{do not swap}: if \emph{both} $v \in U_p$ and $u \in U_q$, increment $B_2$ and append $e$ to $\mathrm{blkEdges}$ and $\mathrm{usedEdges}$ of both $p$ and $q$; if exactly one endpoint is already visited, increment $B_1$ and append $e$ to $\mathrm{blkEdges}$ and $\mathrm{usedEdges}$ of the blocked pedestrian alone.
+  \end{itemize}
+\end{enumerate}
+
+\begin{proof}[Proof of Theorem~\ref{thm:harper-pedestrian}(a)--(c)]
+\emph{Part~(a).} Every edge in $\lean{sortedEdges}(G, \varphi)$ arrives at a strictly larger rank than all previously processed edges, so every edge appended to $\mathrm{usedEdges}(r)$ is fresh (\lean{used\_nodup}) and connects two vertices already in $U_r$ (\lean{used\_induced}). Induction over $\lean{sortedEdges}(G, \varphi)$ (\lean{pedRun\_inv}) maintains four exact accounting identities:
+\begin{align*}
+  S + B_1 + B_2 &= |E(G)|, &
+  \sum_{i \in V} (|U_i| - 1) &= 2 S, \\
+  \sum_{i \in V} |\mathrm{blkEdges}(i)| &= B_1 + 2 B_2, &
+  (|U_i| - 1) + |\mathrm{blkEdges}(i)| &= |\mathrm{usedEdges}(i)| \le e(U_i) \quad (\forall i \in V).
+\end{align*}
+For every $i \in V$, since $|U_i| - 1 \le e(U_i)$, natural-number arithmetic gives
+\[
+  (|U_i| - 1) + 2|\mathrm{blkEdges}(i)| \le 2 e(U_i) - (|U_i| - 1).
+\]
+Summing over all $i \in V$ immediately yields~\eqref{eq:double-blocking-main} (\lean{pedestrian\_double\_blocked\_ineq}):
+\[
+  2|E(G)| + 2 B_2 = 2S + 2(B_1 + 2B_2) = \sum_{i \in V} \bigl((|U_i| - 1) + 2|\mathrm{blkEdges}(i)|\bigr) \le \sum_{i \in V} \bigl(2 e(U_i) - (|U_i| - 1)\bigr).
+\]
+
+For prefix coupling, suppose $\lean{sortedEdges}(G, \varphi) = \mathrm{pre} \mathbin{+\!+} (e_* :: \mathrm{post})$ and every Graham--Kleitman runner's trail on $\mathrm{pre}$ is \lean{Nodup}. Then along $\mathrm{pre}$ no runner ever attempts to visit a vertex already in its trail, so every edge of $\mathrm{pre}$ swaps in both processes; induction on $\mathrm{pre}$ (\lean{pedRun\_eq\_gkRun\_of\_nodup}) shows that $\lean{pedRun}(\mathrm{pre})$ and $\lean{gkRun}(\mathrm{pre})$ have identical $\mathrm{atVert}$, $\mathrm{loc}$, and $\mathrm{revPath} = \mathrm{revTrail}$. Consequently, if at $e_* = \{u, v\}$ both runners $p = \mathrm{atVert}(u)$ and $q = \mathrm{atVert}(v)$ have already visited their respective destinations ($v \in \mathrm{revTrail}(p)$ and $u \in \mathrm{revTrail}(q)$), then $e_*$ increments $B_2$ by $1$ in $\lean{pedStep}$, and monotonicity of $B_2$ across $\mathrm{post}$ (\lean{pedRun\_foldl\_doubleBlk\_mono}) gives $B_2 \ge 1$ at termination (\lean{double\_blocked\_at\_mutual\_first\_repeat}).
+
+\emph{Part~(b)} was established in Lemma~\ref{lem:hart} and Proposition~\ref{prop:harper}.
+
+\emph{Part~(c).} Suppose $(Q_d, \varphi)$ has no increasing simple $k$-path ($k \ge 1$). Then every pedestrian's simple path has at most $k - 1$ edges, so $1 \le |U_i| \le k$ for every $i \in V(Q_d)$ (\lean{pedRun\_visited\_bounds\_of\_no\_incPath}). Combining~\eqref{eq:double-blocking-main}, Proposition~\ref{prop:harper}, and monotonicity of $2\Zeta(m) - (m - 1)$ gives
+\begin{equation}
+  \label{eq:qd-zero-slack}
+  2^d \cdot d + 2 B_2 = 2|E(Q_d)| + 2 B_2 \;\le\; \sum_{i \in V(Q_d)} \bigl(2\Zeta(|U_i|) - (|U_i| - 1)\bigr) \;\le\; 2^d \bigl(2\Zeta(k) - (k - 1)\bigr).
+\end{equation}
+If $2\Zeta(k) - (k - 1) < d$, then $2^d d \le 2^d (2\Zeta(k) - (k - 1))$ is immediately contradictory (\lean{altitude\_qd\_harper\_lb}), recovering De~Silva et~al.~\cite[Lemma~3]{DeSilvaMollaPfenderRetterTait2016} with exact $\Zeta(k)$. Moreover, if $2\Zeta(k) - (k - 1) \le d$ and $B_2 \ge 1$, then~\eqref{eq:qd-zero-slack} yields $2^d d + 2 \le 2^d d$, a contradiction (\lean{zero\_slack\_double\_blocked\_contradiction}). Evaluating $2\Zeta(k) - (k - 1)$ at $k \in \{7, 8, 9, 10\}$ gives $12, 17, 18, 21$ (Table~\ref{tab:zero-slack-walls}), certifying \lean{altitude\_q13\_ge\_7}, \lean{altitude\_q18\_ge\_8}, \lean{altitude\_q19\_ge\_9}, and \lean{altitude\_q22\_ge\_10}.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact values of $\Zeta(k) = \sum_{i=0}^{k-1} \operatorname{popcount}(i)$ and the zero-slack pedestrian threshold $2\Zeta(k) - (k - 1)$ for $1 \le k \le 12$. Strictly exceeding the threshold gives $f(Q_d) \ge k$ via De~Silva et~al.~\cite[Lemma~3]{DeSilvaMollaPfenderRetterTait2016}; equality marks a zero-slack boundary where a single double-blocked edge ($B_2 \ge 1$) forces $f(Q_d) \ge k$.}
+\label{tab:zero-slack-walls}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{@{}rrr>{\raggedright\arraybackslash}p{5.1cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+$k$ & $\Zeta(k)$ & $2\Zeta(k) - (k-1)$ & De~Silva--Harper Threshold & Zero-Slack Boundary Status \\
+\midrule
+$1$ & $0$ & $0$ & $f(Q_1) \ge 1$ & $Q_0$: trivial ($f(Q_0) = 0$) \\
+$2$ & $1$ & $1$ & $f(Q_2) \ge 2$ & $Q_1$: $f(Q_1) = 1 < 2$ \\
+$3$ & $2$ & $2$ & $f(Q_3) \ge 3$ & $Q_2$: $f(Q_2) = 2 < 3$ \\
+$4$ & $4$ & $5$ & $f(Q_6) \ge 4$ & $Q_5$: exact $f(Q_5) = 4$ (Thm~\ref{thm:upper-bounds}(c)) \\
+$5$ & $5$ & $6$ & $f(Q_7) \ge 5$ & \textbf{$Q_6$: broken by Thm~\ref{thm:exact-q6} ($f(Q_6) = 5$ exact)} \\
+$6$ & $7$ & $9$ & $f(Q_{10}) \ge 6$ & \textbf{$Q_9$: broken by Thm~\ref{thm:zeroslack-q9} ($6 \le f(Q_9) \le 7$)} \\
+$7$ & $9$ & $12$ & $f(Q_{13}) \ge 7$ (\lean{altitude\_q13\_ge\_7}) & \textbf{$Q_{12}$: open (single-trail wall $\Tinc(7) = \infty$, Thm~\ref{thm:barriers}(a))} \\
+$8$ & $12$ & $17$ & $f(Q_{18}) \ge 8$ (\lean{altitude\_q18\_ge\_8}) & $Q_{17}$: open \\
+$9$ & $13$ & $18$ & $f(Q_{19}) \ge 9$ (\lean{altitude\_q19\_ge\_9}) & $Q_{18}$: open ($f(Q_{18}) \ge 8$ already known) \\
+$10$ & $15$ & $21$ & $f(Q_{22}) \ge 10$ (\lean{altitude\_q22\_ge\_10}) & $Q_{21}$: open \\
+$11$ & $17$ & $24$ & $f(Q_{25}) \ge 11$ & $Q_{24}$: open \\
+$12$ & $20$ & $29$ & $f(Q_{30}) \ge 12$ & $Q_{29}$: open \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =============================================================================
+\section{Exact Altitude of \texorpdfstring{$Q_6$}{Q6} and the General \texorpdfstring{$6$}{6}-Regular \texorpdfstring{$K_{2,3}$}{K2,3}-Free Bipartite Theorem}
+\label{sec:exact-q6}
+% =============================================================================
+
+We now establish Theorem~\ref{thm:exact-q6} (\lean{ExactQ6.lean}). Strikingly, breaking the $d = 6, k = 5$ zero-slack wall does not require hypercube coordinates or computer search: it holds for \emph{every} nonempty $6$-regular $K_{2,3}$-free bipartite simple graph $G$. Throughout this section, fix a nonempty $6$-regular $K_{2,3}$-free bipartite simple graph $G$ with proper $2$-coloring $\mathrm{col} : V(G) \to \mathrm{Bool}$, and assume for contradiction that an edge-ordering $\varphi$ of $G$ admits no strictly increasing simple $5$-path ($\neg\lean{HasIncPath}\;G\;\varphi\;5$).
+
+\begin{lemma}[Bipartite $K_{2,3}$-Free Subset Charge Cap, \lean{bipartite\_k23free\_inducedEdges\_le5}]
+\label{lem:q6-subset-cap}
+Every subset $S \subseteq V(G)$ with $1 \le |S| \le 5$ satisfies $2 e(S) - (|S| - 1) \le 6$.
+\end{lemma}
+
+\begin{proof}
+Partition $S = S_0 \sqcup S_1$ by the $2$-coloring $\mathrm{col}$ with $|S_0| = a$ and $|S_1| = b$, so $a + b = |S| \le 5$. Because every edge in $G[S]$ crosses between $S_0$ and $S_1$ (\lean{inducedEdges\_eq\_bipartite\_cross}), $e(S) \le ab$. Checking all pairs with $1 \le a + b \le 5$:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item If $ab \le 4$ (all cases except $\{a, b\} = \{2, 3\}$), then for $|S| \le 3$ we have $ab \le 2$ and $2e(S) - (|S| - 1) \le 4$; for $|S| = 4$ we have $ab \le 4$ and $2e(S) - 3 \le 5$; for $|S| = 5$ with $ab \le 4$ we have $2e(S) - 4 \le 4$.
+  \item If $(a, b) = (2, 3)$ or $(3, 2)$, then $G[S]$ cannot contain all $6$ cross-edges because $G$ is $K_{2,3}$-free; hence $e(S) \le 5$ and $2e(S) - (5 - 1) \le 10 - 4 = 6$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{lemma}[Bipartite $5$-Trail Repeat and $K_{2,3}$-Free $6$-Trail Rigidity]
+\label{lem:q6-rigidity}
+Under the standing assumption $\neg\lean{HasIncPath}\;G\;\varphi\;5$:
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em,itemsep=2pt]
+  \item (\lean{bipartite\_trail5\_repeat}) Every $5$-edge increasing trail $[w_0, w_1, w_2, w_3, w_4, w_5]$ satisfies $w_0 = w_4$ or $w_1 = w_5$.
+  \item (\lean{bipartite\_k23free\_trail6\_rigid}) Every $6$-edge increasing trail $[w_0, w_1, w_2, w_3, w_4, w_5, w_6]$ satisfies $w_5 = w_1$ and $[w_0, w_1, w_2, w_3, w_4]$ is \lean{Nodup}.
+  \item (\lean{bipartite\_k23free\_trail\_len\_le6}) Every increasing trail in $(G, \varphi)$ has at most $6$ edges (at most $7$ vertices).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Part~(a).} Along $[w_0, \dots, w_5]$, colors alternate so $w_i \ne w_j$ whenever $i \not\equiv j \pmod 2$. At distance $2$, equality $w_i = w_{i+2}$ would force $\varphi(w_i, w_{i+1}) < \varphi(w_{i+1}, w_i)$, contradicting symmetry of $\varphi$. Thus the only pairs of indices that can collide are $(0, 4)$ and $(1, 5)$. If $w_0 \ne w_4$ and $w_1 \ne w_5$, then $[w_0, \dots, w_5]$ is a simple increasing $5$-path, contradicting $\neg\lean{HasIncPath}\;G\;\varphi\;5$.
+
+\emph{Part~(b).} Apply part~(a) to the two $5$-edge windows $[w_0, \dots, w_5]$ and $[w_1, \dots, w_6]$:
+\[
+  (w_0 = w_4 \lor w_1 = w_5) \quad\text{and}\quad (w_1 = w_5 \lor w_2 = w_6).
+\]
+Suppose for contradiction that $w_1 \ne w_5$. Then necessarily $w_0 = w_4$ and $w_2 = w_6$. As in part~(a), distance-$2$ inequalities give $w_0 \ne w_2$, $w_1 \ne w_3$, and $w_3 \ne w_5$, and we assumed $w_1 \ne w_5$. Hence $\{w_0, w_2\}$ and $\{w_1, w_3, w_5\}$ are sets of $2$ and $3$ distinct vertices, respectively, with all six cross-edges present in $G$:
+\[
+  w_0 w_1,\;\; w_0 w_3 = w_4 w_3,\;\; w_0 w_5 = w_4 w_5,\;\; w_2 w_1,\;\; w_2 w_3,\;\; w_2 w_5 = w_6 w_5,
+\]
+forming a $K_{2,3}$ subgraph and contradicting \lean{IsK23Free G} (Figure~\ref{fig:q6-rigidity-double-blocking}(a)). Therefore $w_5 = w_1$.
+
+With $w_5 = w_1$, we cannot also have $w_0 = w_4$, for then $\{w_0, w_1\} = \{w_4, w_5\}$ would imply $\varphi(w_0, w_1) < \varphi(w_4, w_5) = \varphi(w_0, w_1)$, impossible. Combined with bipartiteness and distance-$2$ distinctness, all five vertices $w_0, w_1, w_2, w_3, w_4$ are pairwise distinct.
+
+\emph{Part~(c).} If an increasing trail of length $\ge 7$ existed, its first $8$ vertices $[w_0, \dots, w_7]$ would contain two $6$-edge windows $[w_0, \dots, w_6]$ and $[w_1, \dots, w_7]$. Applying part~(b) to both forces $w_5 = w_1$ and $w_6 = w_2$, whence $\{w_5, w_6\} = \{w_1, w_2\}$, contradicting $\varphi(w_1, w_2) < \varphi(w_5, w_6)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exact-q6}]
+Let $\mathrm{gkF} = \lean{gkRun}(\lean{sortedEdges}(G, \varphi))$ on the $n > 0$ vertices of $G$. By Lemma~\ref{lem:q6-rigidity}(c), every Graham--Kleitman runner $r \in \mathrm{Fin}\, n$ has trail length $\ell_r = |\mathrm{gkF}.\mathrm{revTrail}(r)| - 1 \le 6$. Because $G$ is $6$-regular, $\sum_r \ell_r = 2|E(G)| = 6n$. By exact averaging (\lean{sumFin\_le\_of\_eq\_all}), \emph{every} runner finishes with trail length exactly $6$ ($7$ vertices).
+
+Since $n > 0$, runner $0$ has a $7$-vertex increasing trail $[w_0, \dots, w_6]$, which by Lemma~\ref{lem:q6-rigidity}(b) repeats $w_5 = w_1$ and is therefore not \lean{Nodup}. Consequently, $\lean{sortedEdges}(G, \varphi)$ admits a unique first split $\mathrm{pre} \mathbin{+\!+} (e_* :: \mathrm{post})$ (\lean{exists\_first\_non\_nodup\_split}) such that every GK runner's trail is \lean{Nodup} on $\mathrm{pre}$, while at edge $e_* = \{u, v\}$ at least one of the two runners $p = \mathrm{atVert}(u)$ or $q = \mathrm{atVert}(v)$ revisits a vertex in its $\mathrm{pre}$-trail. Without loss of generality, assume $p$ repeats at $e_*$: $v \in \mathrm{revTrail}_{\mathrm{pre}}(p)$.
+
+We claim that partner $q$ must \emph{also} repeat at $e_*$, i.e., $u \in \mathrm{revTrail}_{\mathrm{pre}}(q)$ (\lean{partner\_must\_also\_repeat\_q6}). Write $p$'s full $7$-vertex increasing trail as $[p_0, p_1, p_2, p_3, p_4, p_5, p_6]$. By Lemma~\ref{lem:q6-rigidity}(b), $[p_0, p_1, p_2, p_3, p_4]$ is \lean{Nodup} and $p_5 = p_1$. Because $e_*$ is $p$'s very first repeat, $p$'s $\mathrm{pre}$-trail must be exactly $[p_0, p_1, p_2, p_3, p_4]$ with $u = p_4$ and $v = p_5 = p_1$. Now inspect $q$'s $\mathrm{pre}$-trail $\mathrm{revTrail}_{\mathrm{pre}}(q)$: it is \lean{Nodup}, so its vertex count $m_q = |\mathrm{revTrail}_{\mathrm{pre}}(q)|$ satisfies $m_q \le 5$ (otherwise $\mathrm{revTrail}_{\mathrm{pre}}(q)$ would already yield a simple $5$-path).
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Case~1 ($m_q \le 4$):} Immediately after $q$ crosses $e_*$ from $v$ to $u = p_4$, $q$ has visited $m_q + 1 \le 5$ vertices, whereas $q$ finishes with $7$ vertices. Thus $q$ takes at least one subsequent edge $\{p_4, w\}$ in $\mathrm{post}$ (\lean{isRevIncTrail\_next\_after\_step}) satisfying
+  \[
+    \varphi(p_3, p_4) < \varphi(p_1, p_4) = \varphi(e_*) < \varphi(p_4, w).
+  \]
+  Hence $[p_0, p_1, p_2, p_3, p_4, w]$ is a $5$-edge increasing trail. Moreover, $w \notin \{p_0, p_2, p_4\}$ by bipartiteness (since $p_0, p_2, p_4$ share a color opposite to $w$), while $w \ne p_1$ since $\varphi(p_1, p_4) < \varphi(p_4, w)$ and $w \ne p_3$ since $\varphi(p_3, p_4) < \varphi(p_4, w)$. Thus $[p_0, p_1, p_2, p_3, p_4, w]$ is a strictly increasing simple $5$-path, contradicting $\neg\lean{HasIncPath}\;G\;\varphi\;5$.
+  \item \textbf{Case~2 ($m_q = 5$):} Write $q$'s full $7$-vertex trail as $[q_0, q_1, q_2, q_3, q_4, q_5, q_6]$. Since $q$ has $5$ vertices before $e_*$, the vertex entered across $e_*$ is $q_5 = u$. Applying Lemma~\ref{lem:q6-rigidity}(b) to $q$'s trail forces $u = q_5 = q_1 \in [q_0, q_1, q_2, q_3, q_4] = \mathrm{revTrail}_{\mathrm{pre}}(q)^{\mathrm{rev}}$, so $u \in \mathrm{revTrail}_{\mathrm{pre}}(q)$.
+\end{itemize}
+Therefore $e_*$ is a mutual first repeat, so Theorem~\ref{thm:harper-pedestrian}(a) (\lean{double\_blocked\_at\_mutual\_first\_repeat}) forces $B_2 \ge 1$ in $\lean{pedRun}(\lean{sortedEdges}(G, \varphi))$. On the other hand, avoiding $5$-paths forces $1 \le |U_i| \le 5$ for every pedestrian $i \in \mathrm{Fin}\, n$, so Lemma~\ref{lem:q6-subset-cap} and~\eqref{eq:double-blocking-main} yield
+\[
+  6n + 2 \le 2|E(G)| + 2B_2 \le \sum_{i \in V(G)} \bigl(2 e(U_i) - (|U_i| - 1)\bigr) \le 6n,
+\]
+a contradiction. Thus $f(G) \ge 5$ (\lean{bipartite\_k23free\_6reg\_altitude\_ge\_5}).
+
+Applying this theorem to $Q_6$ ($2^6 > 0$, $6$-regular, bipartite, and $K_{2,3}$-free) gives $f(Q_6) \ge 5$ (\lean{altitude\_q6\_ge\_5}) and hence $f(Q_d) \ge 5$ for all $d \ge 6$ (\lean{altitude\_qd\_ge\_5\_of\_ge\_6}). Pairing with the matching upper bound $f(Q_6) \le \ceil{18/4} = 5$ from Theorem~\ref{thm:upper-bounds}(b) establishes exact $f(Q_6) = 5$ (\lean{altitude\_q6\_exact}).
+\end{proof}
+
+% Requires in preamble: \usepackage{tikz,amsmath,amssymb}, \usetikzlibrary{arrows.meta}
+\begin{figure}[htbp]
+\centering
+\definecolor{okOrange}{HTML}{E69F00}\definecolor{okSky}{HTML}{56B4E9}\definecolor{okGreen}{HTML}{009E73}\definecolor{okYellow}{HTML}{F0E442}\definecolor{okBlue}{HTML}{0072B2}\definecolor{okRed}{HTML}{D55E00}\definecolor{okPurple}{HTML}{CC79A7}%
+\begin{tikzpicture}[
+  font=\sffamily\fontsize{6.8}{8.2}\selectfont,
+  sm/.style={inner sep=0pt, font=\sffamily\fontsize{6.1}{7.3}\selectfont},
+  ti/.style={inner sep=0pt, font=\sffamily\fontsize{5.4}{6.5}\selectfont},
+  pl/.style={inner sep=0pt, anchor=base west, font=\sffamily\fontsize{7.2}{8.6}\selectfont},
+  arr/.style={-{Stealth[length=3.4pt,width=2.3pt]}},
+  vA/.style={circle, draw=okBlue!90!black, fill=okBlue!18, line width=0.55pt, minimum size=12.5pt, inner sep=0pt, font=\sffamily\fontsize{5.4}{6.2}\selectfont},
+  vB/.style={circle, draw=okRed!90!black, fill=okRed!18, line width=0.55pt, minimum size=12.5pt, inner sep=0pt, font=\sffamily\fontsize{5.4}{6.2}\selectfont},
+  vG/.style={circle, draw=okGreen!85!black, fill=okGreen!18, line width=0.55pt, minimum size=12.5pt, inner sep=0pt, font=\sffamily\fontsize{5.4}{6.2}\selectfont}
+]
+
+% =========================================================================
+% Panel (a): K_{2,3}-free bipartite 6-trail rigidity (0.00 .. 7.72)
+% =========================================================================
+\node[pl] at (0.0, 6.56) {\textbf{(a)}~$K_{2,3}$-free bipartite $6$-trail rigidity (\texttt{ExactQ6})};
+\draw[black!22, rounded corners=2pt, line width=0.4pt] (0.0, 0.0) rectangle (7.72, 6.34);
+
+% Sub-box left: Forbidden w_1 != w_5 -> K_{2,3}
+\fill[okRed!6] (0.20, 3.24) rectangle (3.42, 6.14);
+\draw[okRed!55, rounded corners=1.5pt, line width=0.45pt] (0.20, 3.24) rectangle (3.42, 6.14);
+\node[sm, text=okRed!85!black, anchor=west] at (0.32, 5.92) {\textbf{Ruled out:} $w_1 \ne w_5$};
+\node[ti, text=black!75, anchor=west] at (0.32, 5.64) {$w_0{=}w_4$, $w_2{=}w_6 \Rightarrow K_{2,3}$};
+
+% Left bipartition part {w_0, w_2} and right part {w_1, w_3, w_5}
+\node[vA] (a0) at (0.94, 4.86) {$w_0$};
+\node[vA] (a2) at (0.94, 3.94) {$w_2$};
+\node[vB] (b1) at (2.56, 5.14) {$w_1$};
+\node[vB] (b3) at (2.56, 4.40) {$w_3$};
+\node[vB] (b5) at (2.56, 3.66) {$w_5$};
+\foreach \u in {a0, a2} {
+  \foreach \v in {b1, b3, b5} {
+    \draw[okRed!80!black, line width=0.58pt] (\u) -- (\v);
+  }
+}
+\node[ti, text=okBlue!90!black] at (0.94, 3.42) {$\{w_0,w_2\}$};
+\node[ti, text=okRed!85!black] at (2.56, 3.37) {$\{w_1,w_3,w_5\}$};
+
+% Sub-box right: Forced w_5 = w_1 -> rigid 6-trail
+\fill[okGreen!6] (3.58, 3.24) rectangle (7.52, 6.14);
+\draw[okGreen!60!black, rounded corners=1.5pt, line width=0.45pt] (3.58, 3.24) rectangle (7.52, 6.14);
+\node[sm, text=okGreen!80!black, anchor=west] at (3.70, 5.92) {\textbf{Forced:} $w_5{=}w_1$, $[w_0..w_4]$ \texttt{Nodup}};
+\node[ti, text=black!75, anchor=west] at (3.70, 5.64) {Unique $6$-trail; $7$th edge blocked};
+
+% Rigid trail w0 -> w1 -> w2 -> w3 -> w4 -> w1 -> w6
+\node[vA] (r0) at (4.30, 4.86) {$w_0$};
+\node[vG] (r1) at (5.52, 4.86) {$w_1$};
+\node[vA] (r2) at (6.74, 4.86) {$w_2$};
+\node[vB] (r3) at (6.74, 3.94) {$w_3$};
+\node[vA] (r4) at (5.52, 3.94) {$w_4$};
+\node[vA] (r6) at (4.30, 3.94) {$w_6$};
+
+\draw[arr, okBlue!90!black, line width=0.68pt] (r0) -- node[ti, above=1.5pt] {$r_0$} (r1);
+\draw[arr, okBlue!90!black, line width=0.68pt] (r1) -- node[ti, above=1.5pt] {$r_1$} (r2);
+\draw[arr, okBlue!90!black, line width=0.68pt] (r2) -- node[ti, right=2pt] {$r_2$} (r3);
+\draw[arr, okBlue!90!black, line width=0.68pt] (r3) -- node[ti, below=1.5pt] {$r_3$} (r4);
+\draw[arr, okGreen!80!black, line width=0.82pt] (r4) -- node[ti, right=2pt] {$r_4\,(e_*)$} (r1);
+\draw[arr, okOrange!85!black, line width=0.78pt] (r1) -- node[ti, above left=-1pt] {$r_5$} (r6);
+\node[ti, text=okGreen!80!black] at (5.55, 3.42) {$r_5{=}\{w_5,w_6\}$ reuses $\{w_1,w_2\}{=}r_1$};
+
+% Middle box: Subset charge cap + GK locking
+\fill[okBlue!7] (0.20, 1.94) rectangle (7.52, 3.08);
+\draw[okBlue!55, rounded corners=1.5pt, line width=0.45pt] (0.20, 1.94) rectangle (7.52, 3.08);
+\node[sm, text=okBlue!90!black, anchor=west] at (0.34, 2.88) {\textbf{Bipartite $K_{2,3}$-free subset cap \& GK locking} (no $5$-path):};
+\node[ti, anchor=west] at (0.34, 2.54) {$1 \le |S| \le 5$: $e(S) \le ab$ ($\le 5$ on $(2,3)$) $\Rightarrow 2e(S) - (|S|-1) \le 6$.};
+\node[ti, anchor=west] at (0.34, 2.18) {Every GK runner has $\ell_r \le 6$ and $\sum_r \ell_r = 2|E| = 6n \Rightarrow$ all $\ell_r = 6$.};
+
+% Bottom box: Partner kill at e_*
+\fill[okOrange!9] (0.20, 0.20) rectangle (7.52, 1.78);
+\draw[okOrange!70!black, rounded corners=1.5pt, line width=0.45pt] (0.20, 0.20) rectangle (7.52, 1.78);
+\node[sm, text=okOrange!80!black, anchor=west] at (0.34, 1.56) {\textbf{Partner kill at $e_*=\{u,v\}$} ($p$ repeats: $u{=}p_4,\, v{=}p_5{=}p_1$):};
+\node[ti, anchor=west] at (0.34, 1.22) {\textbf{Case 1} ($m_q \le 4$): $q$ exits $p_4$ via $\{p_4,w\}$ ($r{>}r_4$) $\Rightarrow 5$-path $[p_0..p_4,w]$.};
+\node[ti, anchor=west] at (0.34, 0.86) {\textbf{Case 2} ($m_q = 5$): $q$ repeats ($u{=}q_1$) $\Rightarrow e_*$ \textbf{double-blocked} ($B_2{\ge}1$).};
+\node[ti, text=okBlue!90!black, anchor=west] at (0.34, 0.44) {\textbf{Thm~1:} $6n{+}2 \le 6n$ ($\bot$) $\Rightarrow f(G){\ge}5$; with $f(Q_6){\le}5$, \textbf{$f(Q_6)=5$ exact}.};
+
+% =========================================================================
+% Panel (b): Double-blocking inequality & zero-slack walls (8.00 .. 15.96)
+% =========================================================================
+\node[pl] at (8.00, 6.56) {\textbf{(b)}~Double-blocking inequality \& zero-slack walls (\texttt{Pedestrian})};
+\draw[black!22, rounded corners=2pt, line width=0.4pt] (8.00, 0.0) rectangle (15.96, 6.34);
+
+% Prefix coupling timeline
+\node[sm, anchor=west, text=black!85] at (8.20, 6.02) {\textbf{Exact prefix coupling on} \texttt{sortedEdges(G, $\varphi$)} up to $e_*$:};
+
+\fill[okBlue!14] (8.20, 5.20) rectangle (11.32, 5.74);
+\draw[okBlue!80!black, rounded corners=1.5pt, line width=0.5pt] (8.20, 5.20) rectangle (11.32, 5.74);
+\node[ti, text=okBlue!90!black, align=center] at (9.76, 5.47) {\texttt{pre}: all \texttt{Nodup}\\ \texttt{pedRun pre = gkRun pre}};
+
+\draw[arr, black!70, line width=0.65pt] (11.32, 5.47) -- (11.68, 5.47);
+
+\fill[okRed!18] (11.68, 5.20) rectangle (14.08, 5.74);
+\draw[okRed!85!black, rounded corners=1.5pt, line width=0.65pt] (11.68, 5.20) rectangle (14.08, 5.74);
+\node[ti, text=okRed!85!black, align=center] at (12.88, 5.47) {$e_* = \{u,v\}$\\ \textbf{mutual repeat} ($B_2{\ge}1$)};
+
+\draw[arr, black!70, line width=0.65pt] (14.08, 5.47) -- (14.42, 5.47);
+
+\fill[black!7] (14.42, 5.20) rectangle (15.76, 5.74);
+\draw[black!45, rounded corners=1.5pt, line width=0.45pt] (14.42, 5.20) rectangle (15.76, 5.74);
+\node[ti, text=black!75, align=center] at (15.09, 5.47) {\texttt{post}\\ ($B_2$ mon.)};
+
+% Boxed Double-Blocking Inequality (text-style \sum -> zero vertical collision!)
+\fill[okBlue!8] (8.20, 3.74) rectangle (15.76, 5.02);
+\draw[okBlue!75!black, rounded corners=1.5pt, line width=0.6pt] (8.20, 3.74) rectangle (15.76, 5.02);
+\node[sm, text=okBlue!90!black] at (11.98, 4.78) {\textbf{Enhanced Double-Blocking Pedestrian Inequality}};
+\node[font=\sffamily\fontsize{7.1}{8.4}\selectfont] at (11.98, 4.38) {$2|E(G)| + \textcolor{okRed!85!black}{\mathbf{2\,B_2}} \;\le\; \sum_{i \in V(G)} \bigl(2\,e(U_i) - (|U_i| - 1)\bigr)$};
+\node[ti, text=black!75] at (11.98, 3.96) {$S + B_1 + B_2 = |E|$, \quad $\sum(|U_i|-1) = 2S$, \quad $\sum|\mathrm{blk}_i| = B_1 + 2B_2$};
+
+% Zero-slack wall cards
+\node[sm, anchor=west, text=black!85] at (8.20, 3.44) {\textbf{Zero-slack walls} ($2\zeta(k)-(k-1)=d$, where $B_2{\ge}1 \Rightarrow d|V|{+}2 \le d|V|$):};
+
+% Row 1: Q_6
+\fill[okGreen!11] (8.20, 2.40) rectangle (15.76, 3.18);
+\draw[okGreen!70!black, rounded corners=1.5pt, line width=0.5pt] (8.20, 2.40) rectangle (15.76, 3.18);
+\node[sm, text=okGreen!80!black, anchor=west] at (8.34, 2.94) {\textbf{Wall 1: $d = 6,\; k = 5$} ($\zeta_5 = 5$,\; $2\zeta_5 - 4 = 6$)};
+\node[ti, anchor=west] at (8.34, 2.60) {De Silva--Harper gives $Q_7{\ge}5$; rigidity $+$ $B_2{\ge}1$ breaks $Q_6$: \textbf{$f(Q_6)=5$}.};
+
+% Row 2: Q_9
+\fill[okBlue!10] (8.20, 1.44) rectangle (15.76, 2.22);
+\draw[okBlue!70!black, rounded corners=1.5pt, line width=0.5pt] (8.20, 1.44) rectangle (15.76, 2.22);
+\node[sm, text=okBlue!90!black, anchor=west] at (8.34, 1.98) {\textbf{Wall 2: $d = 9,\; k = 6$} ($\zeta_6 = 7$,\; $2\zeta_6 - 5 = 9$)};
+\node[ti, anchor=west] at (8.34, 1.64) {De Silva--Harper gives $Q_{10}{\ge}6$; \texttt{q9CertData} $+$ $B_2{\ge}1$ gives \textbf{$6\le f(Q_9)\le 7$}.};
+
+% Row 3: Q_12
+\fill[okOrange!11] (8.20, 0.20) rectangle (15.76, 1.26);
+\draw[okOrange!75!black, rounded corners=1.5pt, line width=0.5pt] (8.20, 0.20) rectangle (15.76, 1.26);
+\node[sm, text=okOrange!80!black, anchor=west] at (8.34, 1.02) {\textbf{Wall 3: $d = 12,\; k = 7$} ($\zeta_7 = 9$,\; $2\zeta_7 - 6 = 12$) \;[Boundary]};
+\node[ti, anchor=west] at (8.34, 0.70) {De Silva--Harper gives $f(Q_{13}){\ge}7$; $T_{\mathrm{inc}}(7)=\infty$ ($4$-cycle flower), so};
+\node[ti, anchor=west] at (8.34, 0.40) {this single-trail length-cap argument does not settle $Q_{12}$.};
+
+\end{tikzpicture}
+\caption{Unified proof mechanism behind Theorems~1 and~2. \textbf{(a)}~In any $K_{2,3}$-free bipartite edge-ordered graph $(G,\varphi)$ avoiding $5$-edge simple paths, a $6$-edge increasing trail $[w_0,\dots,w_6]$ with $w_1 \ne w_5$ forces $w_0 = w_4$ and $w_2 = w_6$, forming a forbidden $K_{2,3}$ on $\{w_0,w_2\}\times\{w_1,w_3,w_5\}$; hence $w_5 = w_1$ and $[w_0,\dots,w_4]$ is \texttt{Nodup}, excluding all $7$-edge trails. On a $6$-regular graph, zero slack locks every Graham--Kleitman runner to length~$6$, and at the minimum-rank repeat edge $e_*$ the partner runner is forced either to extend $[p_0,\dots,p_4]$ to a $5$-path or to repeat simultaneously. \textbf{(b)}~Before~$e_*$, the always-swap (\texttt{gkRun}) and swap-unless-blocked (\texttt{pedRun}) processes coincide identically, so a mutual first repeat triggers $B_2 \ge 1$ in the enhanced double-blocking inequality $2|E(G)| + 2B_2 \le \sum_i (2e(U_i) - (|U_i|-1))$, breaking the zero-slack Harper--Hart walls at $Q_6$ ($k=5$) and $Q_9$ ($k=6$) while this single-trail length-cap argument does not settle $Q_{12}$ ($k=7$), where $T_{\mathrm{inc}}(7) = \infty$.}
+\label{fig:q6-rigidity-double-blocking}
+\end{figure}
+
+% =============================================================================
+\section{Zero-Slack Pedestrian Breaking for \texorpdfstring{$Q_9$}{Q9}}
+\label{sec:zeroslack-q9}
+% =============================================================================
+
+At $k = 6$, exact Harper--Lindsey--Hart gives $\Zeta(6) = 7$ and $2\Zeta(6) - (6 - 1) = 9$, so De~Silva et~al.'s Lemma~3 yields $f(Q_{10}) \ge 6$ ($2\cdot 7 - 5 = 9 < 10$) and stalls at zero slack on $Q_9$ (where $\Zeta(5) = 5$ gives $2\cdot 5 - 4 = 6 < 9$, yielding only $f(Q_9) \ge 5$). We now establish Theorem~\ref{thm:zeroslack-q9} (\lean{ZeroSlackQ9.lean}), breaking the $d = 9, k = 6$ zero-slack wall by upgrading the $6$-trail rigidity of Section~\ref{sec:exact-q6} to a canonical direction-slot certificate over all increasing trails in any cube ordering avoiding increasing simple $6$-paths.
+
+\subsection{Canonical Direction-Slot Map and Kernel-\texttt{rfl} Certificate Tree}
+
+Every increasing trail starting at $w_0 \in V(Q_d)$ flips a sequence of coordinate directions in $\{0, \dots, d - 1\}$. Assigning each newly encountered coordinate direction the next consecutive slot index $0, 1, 2, \dots$ compresses the trail into a canonical trace over bitmasks $m \in \mathbb{N}$ independent of $d$. Formally, given a start vertex $w_0 \in \mathbb{N}$ and a \lean{Nodup} list of distinct coordinate directions $\mathrm{slots} = [s_0, \dots, s_{r-1}]$, define \lean{evalMask} by
+\[
+  \lean{evalMask}(w_0, \mathrm{slots}, m) \coloneqq w_0 \oplus \bigoplus_{\substack{0 \le j < r \\ \lean{bitAt}(m, j) = \mathrm{true}}} 2^{s_j},
+\]
+implemented in pure $\mathbb{N}$ recursion via \lean{flipBit}. The module \lean{ZeroSlackQ9.lean} proves that \lean{evalMask} maps bitmasks $m < 2^r$ injectively into $V(Q_d)$ (\lean{evalMask\_inj}), preserves all coordinates outside $\mathrm{slots}$ (\lean{bitAt\_evalMask\_not\_mem}), commutes with flipping an existing slot bit $j < r$ (\lean{evalMask\_flipBit\_in}) or appending a fresh direction at slot $r$ (\lean{evalMask\_flipBit\_fresh}), and depends only on $\mathrm{slots}.\mathrm{take}\, k$ whenever $m < 2^k$ (\lean{evalMask\_take\_of\_lt}).
+
+A canonical trace $(\mathrm{edges}, \mathrm{ranks})$ is \emph{realized} by $(w_0, \mathrm{slots})$ in $(Q_d, \varphi)$ (\lean{TraceRealized}) when $\mathrm{slots}$ is \lean{Nodup} with all entries $< d$, every canonical edge $(a, b) \in \mathrm{edges}$ has $a, b < 2^{|\mathrm{slots}|}$ and corresponds to an adjacent pair in $Q_d$ under \lean{evalMask}, the associated list $\mathrm{ranks}$ records $\varphi(\lean{evalMask}(a), \lean{evalMask}(b))$ at each timestamp, and $\mathrm{ranks}$ is strictly increasing.
+
+To certify that, in any edge-ordering $(Q_d, \varphi)$ avoiding increasing simple $6$-paths, no strictly increasing trail exceeds $9$ edges---and that every length-$9$ increasing trail excludes all $3$-edge increasing trails starting from $w_{s-1}$ whose first edge ranks strictly above the repeat edge $e_* = \{w_{s-1}, w_s\}$---we define the pure-data inductive certificate type
+\[
+  \lean{Q9Cert} \;\;::=\;\;
+  \lean{K}\;(\mathrm{vs}, \mathrm{ts})
+  \;\mid\;
+  \lean{L9}\;(s, \mathrm{nsPref}, \mathrm{fut}, \mathrm{ext})
+  \;\mid\;
+  \lean{B}\;(\mathrm{cs}),
+\]
+with three executable Boolean checkers inside Lean's kernel:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \lean{checkKill numSlots edges vs ts}: verifies that $\mathrm{vs} = [v_0, \dots, v_6]$ consists of $7$ distinct bitmasks $< 2^{\mathrm{numSlots}}$, that $\mathrm{ts} = [t_0, \dots, t_5]$ is strictly increasing with $t_5 < |\mathrm{edges}|$, and that each $(v_j, v_{j+1})$ matches undirected edge $\mathrm{edges}[t_j]$. By \lean{evalMask\_inj} and strict monotonicity of $\mathrm{ranks}$, \lean{checkKill\_sound} extracts a genuine $6$-edge strictly increasing simple path in $(Q_d, \varphi)$.
+  \item \lean{checkFutCert fuel cur numSlots edges cert}: explores every canonical continuation of length $\le \mathrm{fuel} - 1$ starting from mask $\mathrm{cur}$ along unused edges (testing all existing slots $0 \le c < \mathrm{numSlots}$ plus one fresh slot $c = \mathrm{numSlots}$), certifying that every branch terminates at a valid kill leaf \lean{K}. By induction on $\mathrm{fuel}$, \lean{checkFutCert\_sound} proves that no $(\mathrm{fuel}-1)$-edge strictly increasing trail from $\lean{evalMask}(w_0, \mathrm{slots}, \mathrm{cur})$ whose first edge ranks strictly above all prefix edge ranks (in particular, above $\varphi(e_*)$) can coexist with a realized prefix unless $(Q_d, \varphi)$ contains an increasing simple $6$-path.
+  \item \lean{checkMainCert fuel verts numSlots edges cert}: traverses the canonical DFS tree from $[0]$ up to length~$9$. At a branch node \lean{B cs}, every unused direction $c \in \{0, \dots, \mathrm{numSlots}\}$ must be covered. At a length-$9$ node \lean{L9 s nsPref fut ext}, the checker verifies $|\mathrm{edges}| = 9$, $|\mathrm{verts}| = 10$, $s \in \{5, 6\}$, $\mathrm{nsPref} \le \mathrm{numSlots}$, that $\mathrm{verts}.\mathrm{take}\, s$ is \lean{Nodup} with $\mathrm{verts}[s] \in \mathrm{verts}.\mathrm{take}\, s$, that every vertex and edge of the first $s$ steps lies strictly below $2^{\mathrm{nsPref}}$, that \lean{checkFutCert 4 u nsPref (edges.take s) fut = true} holds at $u = \mathrm{verts}[s - 1]$, and that every length-$10$ extension in \lean{ext} is killed.
+\end{enumerate}
+
+A subtle and vital soundness detail appears in the \lean{L9} check: restricting the realized prefix to $\mathrm{slots}.\mathrm{take}\,\mathrm{nsPref}$ (via \lean{evalMask\_take\_of\_lt}) guarantees that strictly later increasing trails starting from $u = w_{s-1}$ (first edge ranking strictly above $\varphi(e_*)$) may legally step along coordinate directions that $p$ only introduces \emph{after} step~$s$, treating them as fresh slots beyond $\mathrm{nsPref}$ rather than spuriously forbidding them.
+
+The concrete certificate \lean{q9CertData} contains exactly $310$ AST nodes (Figure~\ref{fig:altitude-table-q9cert}(b)): $258$ main-tree nodes ($181$ \lean{K} kill leaves, $67$ \lean{B} branch nodes, and $10$ \lean{L9} length-$9$ nodes) plus $52$ future-subtree nodes ($35$ \lean{K} kill leaves and $17$ \lean{B} branch nodes), for $216$ explicit $6$-path kill witnesses in total. Its complete validity is certified inside the Lean~4 kernel by definitional reduction alone:
+\[
+  \lean{theorem q9Cert\_valid : checkMainCert 12 [0] 0 [] q9CertData = true := rfl.}
+\]
+Because the offline Python DFS generator merely emitted the data literal \lean{q9CertData} and plays zero role in the proof of \lean{q9Cert\_valid} or its soundness theorems, the generator sits strictly outside the trusted computing base. Table~\ref{tab:l9-trails} lists all $10$ canonical length-$9$ increasing trail-edge patterns in $Q_\infty$ whose own $9$-edge ranked trace avoids an increasing simple $6$-path (a complete superset of every length-$9$ trail realizable in any $6$-path-free $(Q_d, \varphi)$; Theorem~\ref{thm:zeroslack-q9} itself rules out globally $6$-path-free ambient cube orderings for $d \ge 9$). Every pattern repeats first at step $s \in \{5, 6\}$ and admits at most $2 < 3$ edges in any increasing trail from $w_{s-1}$ whose first edge ranks strictly above the repeat edge $e_*$ and is compatible with the $s$-edge prefix \lean{edges.take s}.
+
+\begin{table}[htbp]
+\centering
+\caption{All $10$ canonical length-$9$ increasing trail-edge patterns in $Q_\infty$ avoiding an increasing simple $6$-path within their own ranked $9$-edge trace, certified by the $10$ \lean{L9} nodes of \lean{q9CertData} (\lean{ZeroSlackQ9.lean}); these are trail-edge patterns rather than realizations in globally $6$-path-free ambient cube orderings (which Theorem~\ref{thm:zeroslack-q9} rules out for $d \ge 9$). Every pattern repeats first at step $s \in \{5, 6\}$ inside its $\mathrm{nsPref}$ prefix slots; column ``Max Later Inc.\ Trail'' reports the exact maximum edge length of a strictly later increasing trail from $w_{s-1}$ (first edge ranking strictly above $e_*$) compatible with the $s$-edge prefix \lean{edges.take s} (certified $< 3$ by \lean{checkFutCert 4}).}
+\label{tab:l9-trails}
+\footnotesize
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{}rlccc@{}}
+\toprule
+\# & Canonical Flip-Direction Sequence ($9$ steps) & First Repeat $s$ & \lean{nsPref} & Max Later Inc.\ Trail \\
+\midrule
+$1$ & \lean{[0, 1, 0, 2, 0, 2, 3, 0, 3]} & $6$ & $3$ & $0 < 3$ \\
+$2$ & \lean{[0, 1, 0, 2, 1, 2, 1, 3, 0]} & $6$ & $3$ & $0 < 3$ \\
+$3$ & \lean{[0, 1, 0, 2, 1, 2, 1, 3, 1]} & $6$ & $3$ & $0 < 3$ \\
+$4$ & \lean{[0, 1, 0, 2, 1, 2, 1, 3, 2]} & $6$ & $3$ & $0 < 3$ \\
+$5$ & \lean{[0, 1, 0, 2, 1, 2, 1, 3, 4]} & $6$ & $3$ & $0 < 3$ \\
+$6$ & \lean{[0, 1, 2, 0, 2, 0, 3, 2, 3]} & $6$ & $3$ & $1 < 3$ \\
+$7$ & \lean{[0, 1, 2, 1, 2, 3, 2, 3, 0]} & $5$ & $3$ & $2 < 3$ \\
+$8$ & \lean{[0, 1, 2, 1, 2, 3, 2, 3, 4]} & $5$ & $3$ & $2 < 3$ \\
+$9$ & \lean{[0, 1, 2, 3, 2, 3, 0, 2, 0]} & $6$ & $4$ & $0 < 3$ \\
+$10$ & \lean{[0, 1, 2, 3, 2, 3, 4, 2, 4]} & $6$ & $4$ & $0 < 3$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Soundness Lift and Partner Kill on \texorpdfstring{$Q_9$}{Q9}}
+
+\begin{proposition}[Universal $6$-Path-Free Cube Trail Rigidity, \lean{cube\_trail\_q9\_properties}]
+\label{prop:q9-trail-props}
+For every $d \in \mathbb{N}$ and every edge-ordering $\varphi$ of $Q_d$ with $\neg\lean{HasIncPath}\;(\lean{cubeGraph}\;d)\;\varphi\;6$, every strictly increasing trail $ws$ in $(Q_d, \varphi)$ satisfies:
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=1pt]
+  \item $|ws| \le 10$ (at most $9$ edges); and
+  \item if $|ws| = 10$, then there exists $s \in \{5, 6\}$ such that $ws.\mathrm{take}\, s$ is \lean{Nodup}, $ws[s] \in ws.\mathrm{take}\, s$, and there do not exist $u_1, u_2, u_3 \in V(Q_d)$ forming an increasing $3$-edge trail $[ws[s-1], u_1, u_2, u_3]$ with $\varphi(ws[s-1], ws[s]) < \varphi(ws[s-1], u_1)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Proof sketch (mechanized via \lean{checkMainCert\_walk})]
+Starting from $(w_0 = ws[0], \mathrm{slots} = [], \mathrm{verts} = [0], \mathrm{edges} = [])$, advance step by step along $ws$, maintaining \lean{TraceRealized} by either reusing the slot index of an already seen flip direction (\lean{evalMask\_flipBit\_in}) or appending a fresh direction (\lean{evalMask\_flipBit\_fresh}). Strict monotonicity of $\varphi$ ensures no edge is reused along $ws$, so the next edge is always uncovered by \lean{edgeUsedBool} and must match an entry of \lean{q9CertData} via \lean{q9Cert\_valid}. Hitting any \lean{K} leaf contradicts $\neg\lean{HasIncPath}\;(\lean{cubeGraph}\;d)\;\varphi\;6$ by \lean{checkKill\_sound}. Hence the walk can never reach length $10$ edges (all length-$10$ extensions of every \lean{L9} node terminate in \lean{K}), proving~(i); and if $|ws| = 10$, the walk stops at an \lean{L9 s nsPref fut ext} node whose verified invariants plus \lean{checkFutCert\_sound} (with fuel~$4$) immediately establish~(ii).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:zeroslack-q9}]
+Assume for contradiction that $(Q_9, \varphi)$ avoids simple $6$-paths. By Proposition~\ref{prop:q9-trail-props}(i), every one of the $512 = 2^9$ Graham--Kleitman runners finishes with trail length $\le 9$. Because $2|E(Q_9)| = 9 \cdot 512$, averaging (\lean{sumFin\_le\_of\_eq\_all}) locks all $512$ runners to exact length~$9$ ($10$ vertices). By Proposition~\ref{prop:q9-trail-props}(ii), runner~$0$ repeats a vertex at step $s \in \{5, 6\}$, so $\lean{sortedEdges}(Q_9, \varphi)$ splits as $\mathrm{pre} \mathbin{+\!+} (e_* :: \mathrm{post})$ at the minimum-rank repeat edge $e_* = \{u, v\}$ (\lean{exists\_first\_non\_nodup\_split}), where every runner is \lean{Nodup} on $\mathrm{pre}$ and without loss of generality $p = \mathrm{atVert}_{\mathrm{pre}}(u)$ repeats: $v \in \mathrm{revTrail}_{\mathrm{pre}}(p)$.
+
+We show that partner $q = \mathrm{atVert}_{\mathrm{pre}}(v)$ also repeats at $e_*$ (\lean{partner\_must\_also\_repeat\_q9}). Let $ws_p$ and $ws_q$ be the full $10$-vertex increasing trails of $p$ and $q$, with first repeats at $s_p, s_q \in \{5, 6\}$ given by Proposition~\ref{prop:q9-trail-props}(ii). Because $e_*$ is $p$'s first repeat, $|\mathrm{revTrail}_{\mathrm{pre}}(p)| = s_p$, $u = ws_p[s_p - 1]$, and $v = ws_p[s_p]$. Suppose for contradiction that $u \notin \mathrm{revTrail}_{\mathrm{pre}}(q)$. Then $(u :: \mathrm{revTrail}_{\mathrm{pre}}(q))^{\mathrm{rev}}$ is a \lean{Nodup} prefix of $ws_q$. Since $ws_q[s_q] \in ws_q.\mathrm{take}\, s_q$, no \lean{Nodup} prefix of $ws_q$ can have length $\ge s_q + 1$, forcing
+\[
+  \bigl|(u :: \mathrm{revTrail}_{\mathrm{pre}}(q))^{\mathrm{rev}}\bigr| = |u :: \mathrm{revTrail}_{\mathrm{pre}}(q)| \le s_q \le 6.
+\]
+Because $ws_q$ has $10$ vertices in total, the post-$e_*$ suffix $\mathrm{ex}_q$ appended to $q$ after stepping across $e_*$ to $u$ contains at least $10 - 6 = 4 \ge 3$ vertices. Extracting the first three post-$e_*$ vertices $u_1, u_2, u_3$ yields a $3$-edge strictly increasing trail $[u, u_1, u_2, u_3]$ with $\varphi(u, v) = \varphi(e_*) < \varphi(u, u_1)$, directly contradicting Proposition~\ref{prop:q9-trail-props}(ii) applied to $ws_p$.
+
+Hence $u \in \mathrm{revTrail}_{\mathrm{pre}}(q)$: $e_*$ is a mutual first repeat, so Theorem~\ref{thm:harper-pedestrian}(a) forces $B_2 \ge 1$. Since $2\Zeta(6) - (6 - 1) = 9 \le 9$, equation~\eqref{eq:qd-zero-slack} (\lean{zero\_slack\_double\_blocked\_contradiction}) yields $9 \cdot 512 + 2 \le 9 \cdot 512$, a contradiction. Therefore $f(Q_9) \ge 6$ (\lean{altitude\_q9\_ge\_6}), $f(Q_d) \ge 6$ for all $d \ge 9$ by subgraph monotonicity (\lean{altitude\_qd\_ge\_6\_of\_ge\_9}), and pairing with $f(Q_9) \le \ceil{27/4} = 7$ yields $6 \le f(Q_9) \le 7$ (\lean{altitude\_q9\_bracket}).
+\end{proof}
+
+% Requires in preamble: \usepackage{tikz,amsmath,amssymb}, \usetikzlibrary{arrows.meta}
+\begin{figure}[htbp]
+\centering
+\definecolor{okOrange}{HTML}{E69F00}\definecolor{okSky}{HTML}{56B4E9}\definecolor{okGreen}{HTML}{009E73}\definecolor{okYellow}{HTML}{F0E442}\definecolor{okBlue}{HTML}{0072B2}\definecolor{okRed}{HTML}{D55E00}\definecolor{okPurple}{HTML}{CC79A7}%
+\begin{tikzpicture}[
+  font=\sffamily\fontsize{6.8}{8.2}\selectfont,
+  sm/.style={inner sep=0pt, font=\sffamily\fontsize{6.1}{7.3}\selectfont},
+  ti/.style={inner sep=0pt, font=\sffamily\fontsize{5.4}{6.5}\selectfont},
+  pl/.style={inner sep=0pt, anchor=base west, font=\sffamily\fontsize{7.2}{8.6}\selectfont},
+  arr/.style={-{Stealth[length=3.4pt,width=2.3pt]}}
+]
+
+% =========================================================================
+% Panel (a): Hypercube altitude brackets f(Q_d) for d = 0..22 (0.00 .. 8.20)
+% =========================================================================
+\node[pl] at (0.0, 6.56) {\textbf{(a)}~Hypercube altitude brackets $f(Q_d)$ for $0 \le d \le 22$};
+\draw[black!22, rounded corners=2pt, line width=0.4pt] (0.0, 0.0) rectangle (8.20, 6.34);
+
+% Origin at (0.86, 0.72); x = 0.86 + 0.315*d (0..22 -> 0.86..7.79); y = 0.72 + 0.30*val (0..17 -> 0.72..5.82)
+\begin{scope}[shift={(0.86, 0.72)}]
+  % Light grid
+  \foreach \yv in {0, 3, 6, 9, 12, 15} {
+    \draw[black!10, line width=0.35pt] (0, 0.30*\yv) -- (6.93, 0.30*\yv);
+  }
+  \foreach \xv in {0, 4, 6, 9, 12, 16, 19, 22} {
+    \draw[black!10, line width=0.35pt] (0.315*\xv, 0) -- (0.315*\xv, 5.10);
+  }
+
+  % Shaded open bracket band (our_lb .. ub) for d = 6..22
+  \fill[okSky!18]
+    (0.315*6, 0.30*5) -- (0.315*7, 0.30*5) -- (0.315*8, 0.30*5) -- (0.315*9, 0.30*6) --
+    (0.315*10, 0.30*6) -- (0.315*11, 0.30*6) -- (0.315*12, 0.30*6) -- (0.315*13, 0.30*7) --
+    (0.315*14, 0.30*7) -- (0.315*15, 0.30*7) -- (0.315*16, 0.30*7) -- (0.315*17, 0.30*7) --
+    (0.315*18, 0.30*8) -- (0.315*19, 0.30*9) -- (0.315*20, 0.30*9) -- (0.315*21, 0.30*9) --
+    (0.315*22, 0.30*10) --
+    (0.315*22, 0.30*17) -- (0.315*21, 0.30*16) -- (0.315*20, 0.30*15) -- (0.315*19, 0.30*15) --
+    (0.315*18, 0.30*14) -- (0.315*17, 0.30*13) -- (0.315*16, 0.30*12) -- (0.315*15, 0.30*12) --
+    (0.315*14, 0.30*11) -- (0.315*13, 0.30*10) -- (0.315*12, 0.30*9) -- (0.315*11, 0.30*9) --
+    (0.315*10, 0.30*8) -- (0.315*9, 0.30*7) -- (0.315*8, 0.30*6) -- (0.315*7, 0.30*6) --
+    (0.315*6, 0.30*5) -- cycle;
+
+  % Vertical zero-slack jump bars at d=6 and d=9
+  \draw[okGreen!85!black, line width=1.1pt] (0.315*6, 0.30*4) -- (0.315*6, 0.30*5);
+  \draw[okBlue!90!black, line width=1.1pt] (0.315*9, 0.30*5) -- (0.315*9, 0.30*6);
+
+  % Axes
+  \draw[black!75, line width=0.55pt] (0, 0) -- (7.05, 0);
+  \draw[black!75, line width=0.55pt] (0, 0) -- (0, 5.20);
+
+  % Ticks & labels
+  \foreach \xv in {0, 4, 6, 9, 12, 16, 19, 22} {
+    \draw[black!70, line width=0.45pt] (0.315*\xv, 0) -- (0.315*\xv, -0.09);
+    \node[ti, anchor=north] at (0.315*\xv, -0.14) {$\xv$};
+  }
+  \foreach \yv in {0, 3, 6, 9, 12, 15} {
+    \draw[black!70, line width=0.45pt] (0, 0.30*\yv) -- (-0.09, 0.30*\yv);
+    \node[ti, anchor=east] at (-0.14, 0.30*\yv) {$\yv$};
+  }
+  \node[sm] at (3.46, -0.48) {Hypercube dimension $d$};
+  \node[sm, rotate=90] at (-0.58, 2.55) {Altitude $f(Q_d)$};
+
+  % 1. Kulamarva upper bound ceil(3d/4) (Thm 5)
+  \draw[okRed!85!black, line width=0.95pt, densely dashed]
+    (0.315*0, 0.30*0) -- (0.315*1, 0.30*1) -- (0.315*2, 0.30*2) -- (0.315*3, 0.30*3) --
+    (0.315*4, 0.30*3) -- (0.315*5, 0.30*4) -- (0.315*6, 0.30*5) -- (0.315*7, 0.30*6) --
+    (0.315*8, 0.30*6) -- (0.315*9, 0.30*7) -- (0.315*10, 0.30*8) -- (0.315*11, 0.30*9) --
+    (0.315*12, 0.30*9) -- (0.315*13, 0.30*10) -- (0.315*14, 0.30*11) -- (0.315*15, 0.30*12) --
+    (0.315*16, 0.30*12) -- (0.315*17, 0.30*13) -- (0.315*18, 0.30*14) -- (0.315*19, 0.30*15) --
+    (0.315*20, 0.30*15) -- (0.315*21, 0.30*16) -- (0.315*22, 0.30*17);
+
+  % 2. Kulamarva Table 1 lower bound (4 on 6..16; ceil(d/log2 d) = 5 on 17..22)
+  \draw[okOrange!85!black, line width=0.9pt, dotted]
+    (0.315*5, 0.30*4) -- (0.315*16, 0.30*4) -- (0.315*17, 0.30*5) -- (0.315*22, 0.30*5);
+
+  % 3. Exact discrete Harper-Hart + De Silva Lemma 3 lower bound
+  \draw[okSky!90!black, line width=0.9pt]
+    (0.315*5, 0.30*3) -- (0.315*6, 0.30*4) -- (0.315*7, 0.30*5) -- (0.315*9, 0.30*5) --
+    (0.315*10, 0.30*6) -- (0.315*12, 0.30*6) -- (0.315*13, 0.30*7) -- (0.315*17, 0.30*7) --
+    (0.315*18, 0.30*8) -- (0.315*19, 0.30*9) -- (0.315*21, 0.30*9) -- (0.315*22, 0.30*10);
+
+  % 4. Our lower bound
+  \draw[okBlue!90!black, line width=1.05pt]
+    (0.315*5, 0.30*4) -- (0.315*6, 0.30*5) -- (0.315*8, 0.30*5) -- (0.315*9, 0.30*6) --
+    (0.315*12, 0.30*6) -- (0.315*13, 0.30*7) -- (0.315*17, 0.30*7) -- (0.315*18, 0.30*8) --
+    (0.315*19, 0.30*9) -- (0.315*21, 0.30*9) -- (0.315*22, 0.30*10);
+
+  % Exact value dots d = 0..6
+  \foreach \xd/\yv in {0/0, 1/1, 2/2, 3/3, 4/3, 5/4} {
+    \fill[okGreen!85!black] (0.315*\xd, 0.30*\yv) circle (1.7pt);
+  }
+  \fill[okGreen!85!black] (0.315*6, 0.30*5) circle (2.5pt);
+  \draw[white, line width=0.5pt] (0.315*6, 0.30*5) circle (2.5pt);
+
+  \fill[okBlue!90!black] (0.315*9, 0.30*6) circle (2.3pt);
+  \draw[okRed!85!black, fill=white, line width=0.7pt] (0.315*9, 0.30*7) circle (1.8pt);
+
+  % Callouts placed strictly in open whitespace
+  \draw[arr, okGreen!80!black, line width=0.55pt] (0.315*5.3, 0.30*8.4) -- (0.315*6, 0.30*5.4);
+  \node[ti, text=okGreen!80!black, fill=white, inner sep=1pt, anchor=south] at (0.315*5.1, 0.30*8.45) {\textbf{$Q_6 = 5$} exact};
+
+  \draw[arr, okBlue!90!black, line width=0.55pt] (0.315*8.85, 0.30*10.25) -- (0.315*8.98, 0.30*7.55);
+  \node[ti, text=okBlue!90!black, fill=white, inner sep=1pt, anchor=south] at (0.315*8.85, 0.30*10.30) {\textbf{$Q_9 \in [6,7]$}};
+
+  \draw[arr, okOrange!85!black, line width=0.55pt] (0.315*12.0, 0.30*2.45) -- (0.315*12.0, 0.30*5.65);
+  \node[ti, text=okOrange!85!black, fill=white, inner sep=1pt, anchor=north, align=center] at (0.315*12.0, 0.30*2.40) {$Q_{12}$: next\\ zero-slack wall};
+
+  \node[ti, text=okRed!85!black, anchor=west] at (0.315*15.2, 0.30*15.8) {$\lceil 3d/4 \rceil$};
+  \node[ti, text=okOrange!85!black, anchor=west] at (0.315*16.2, 0.30*3.2) {Kulamarva T1};
+  \node[ti, text=okBlue!90!black, fill=white, fill opacity=0.92, text opacity=1, inner sep=1pt, anchor=east, align=right] at (0.315*21.9, 0.30*6.20) {$Q_{13}{\ge}7,\; Q_{18}{\ge}8$\\ $Q_{19}{\ge}9,\; Q_{22}{\ge}10$};
+
+  % Legend box in empty upper-left region
+  \fill[white, fill opacity=0.93] (0.14, 3.68) rectangle (3.76, 5.14);
+  \draw[black!25, rounded corners=1.5pt, line width=0.35pt] (0.14, 3.68) rectangle (3.76, 5.14);
+  \draw[okRed!85!black, densely dashed, line width=0.9pt] (0.28, 4.92) -- (0.70, 4.92);
+  \node[ti, anchor=west] at (0.80, 4.92) {Kulamarva Thm~5 UB $\lceil 3d/4 \rceil$};
+  \draw[okBlue!90!black, line width=1.05pt] (0.28, 4.58) -- (0.70, 4.58);
+  \node[ti, anchor=west] at (0.80, 4.58) {This work LB ($Q_6{=}5$, $Q_9{\ge}6$)};
+  \draw[okSky!90!black, line width=0.9pt] (0.28, 4.24) -- (0.70, 4.24);
+  \node[ti, anchor=west] at (0.80, 4.24) {De Silva Lem~3 + Harper $\zeta_k$};
+  \draw[okOrange!85!black, dotted, line width=0.95pt] (0.28, 3.90) -- (0.70, 3.90);
+  \node[ti, anchor=west] at (0.80, 3.90) {Kulamarva Table~1 ($4$ on $6..16$)};
+\end{scope}
+
+% =========================================================================
+% Panel (b): 310-node q9CertData kernel-rfl certificate (8.46 .. 15.96)
+% =========================================================================
+\node[pl] at (8.46, 6.56) {\textbf{(b)}~Kernel-\texttt{rfl} $310$-node \texttt{q9CertData} (\texttt{ZeroSlackQ9})};
+\draw[black!22, rounded corners=2pt, line width=0.4pt] (8.46, 0.0) rectangle (15.96, 6.34);
+
+% Top: Untrusted Python generator -> Kernel rfl verifier
+\fill[black!5] (8.68, 5.48) rectangle (11.96, 6.12);
+\draw[black!50, densely dashed, rounded corners=1.5pt, line width=0.5pt] (8.68, 5.48) rectangle (11.96, 6.12);
+\node[ti, text=black!80, align=center] at (10.32, 5.80) {\textbf{Python DFS Generator}\\ (strictly \emph{outside} TCB)};
+
+\draw[arr, okBlue!90!black, line width=0.72pt] (11.96, 5.80) -- (12.40, 5.80);
+
+\fill[okGreen!12] (12.40, 5.48) rectangle (15.74, 6.12);
+\draw[okGreen!70!black, rounded corners=1.5pt, line width=0.6pt] (12.40, 5.48) rectangle (15.74, 6.12);
+\node[ti, text=okGreen!80!black, align=center] at (14.07, 5.80) {\textbf{Lean 4 Kernel \texttt{rfl}}\\ \texttt{q9Cert\_valid} + soundness};
+
+% Stacked bar breakdown of 310 nodes
+\node[sm, anchor=west, text=black!85] at (8.68, 5.14) {\textbf{AST node breakdown:} $310$ total nodes ($216$ kill leaves)};
+
+% Main tree (258 = 181 K + 67 B + 10 L9) across 8.68 .. 15.74 (7.06 cm)
+\node[ti, anchor=west, text=black!80] at (8.68, 4.82) {\textbf{Main tree ($258$ nodes):} $181$ \texttt{K} kill leaves $+$ $67$ \texttt{B} branches $+$ $10$ \texttt{L9}};
+\fill[okBlue!35] (8.68, 4.32) rectangle (12.88, 4.66);
+\draw[okBlue!90!black, line width=0.45pt] (8.68, 4.32) rectangle (12.88, 4.66);
+\node[ti, text=okBlue!95!black] at (10.78, 4.49) {\textbf{$181$ \texttt{K}} ($6$-path kills)};
+
+\fill[okSky!35] (12.88, 4.32) rectangle (14.44, 4.66);
+\draw[okBlue!70!black, line width=0.45pt] (12.88, 4.32) rectangle (14.44, 4.66);
+\node[ti, text=black!85] at (13.66, 4.49) {$67$ \texttt{B}};
+
+\fill[okGreen!40] (14.44, 4.32) rectangle (15.74, 4.66);
+\draw[okGreen!80!black, line width=0.45pt] (14.44, 4.32) rectangle (15.74, 4.66);
+\node[ti, text=okGreen!85!black] at (15.09, 4.49) {$10$ \texttt{L9}};
+
+% Future subtrees (52 = 35 K + 17 B)
+\node[ti, anchor=west, text=black!80] at (8.68, 4.00) {\textbf{Future subtrees ($52$ nodes, inside $10$ \texttt{L9}):} $35$ \texttt{K} $+$ $17$ \texttt{B}};
+\fill[okOrange!35] (8.68, 3.50) rectangle (12.10, 3.84);
+\draw[okOrange!80!black, line width=0.45pt] (8.68, 3.50) rectangle (12.10, 3.84);
+\node[ti, text=okOrange!85!black] at (10.39, 3.67) {\textbf{$35$ \texttt{K}} (post-$e_*$ kills)};
+
+\fill[okPurple!32] (12.10, 3.50) rectangle (13.78, 3.84);
+\draw[okPurple!85!black, line width=0.45pt] (12.10, 3.50) rectangle (13.78, 3.84);
+\node[ti, text=okPurple!85!black] at (12.94, 3.67) {$17$ \texttt{B}};
+
+\node[ti, anchor=west, text=okBlue!90!black] at (13.98, 3.67) {$\Sigma\texttt{K} = 216$};
+
+% Soundness chain box (8.68 .. 15.74)
+\fill[okBlue!7] (8.68, 1.66) rectangle (15.74, 3.28);
+\draw[okBlue!55, rounded corners=1.5pt, line width=0.45pt] (8.68, 1.66) rectangle (15.74, 3.28);
+\node[sm, text=okBlue!90!black, anchor=west] at (8.82, 3.06) {\textbf{Universal properties for all $d$} (\texttt{cube\_trail\_q9\_properties}):};
+\node[ti, anchor=west] at (8.82, 2.74) {1. Slot map \texttt{evalMask} (\texttt{evalMask\_inj}) lifts $Q_\infty$ DFS to every $Q_d$.};
+\node[ti, anchor=west] at (8.82, 2.42) {2. In $6$-path-free $(Q_d,\varphi)$, every inc.\ trail has $\le 9$ edges ($0$ len-$10$).};
+\node[ti, anchor=west] at (8.82, 2.10) {3. Len-$9$ inc.\ trails repeat first at $s \in \{5,6\}$ (\texttt{L9} caps at \texttt{nsPref}).};
+\node[ti, anchor=west] at (8.82, 1.82) {4. Inc.\ trails from $w_{s-1}$ (rank ${>}\varphi(e_*)$) have $\le 2$ edges (\texttt{checkFutCert}).};
+
+% Conclusion box on Q_9 (8.68 .. 15.74)
+\fill[okGreen!10] (8.68, 0.20) rectangle (15.74, 1.48);
+\draw[okGreen!70!black, rounded corners=1.5pt, line width=0.55pt] (8.68, 0.20) rectangle (15.74, 1.48);
+\node[sm, text=okGreen!80!black, anchor=west] at (8.82, 1.26) {\textbf{$Q_9$ break} (\texttt{altitude\_q9\_ge\_6}, \texttt{altitude\_q9\_bracket}):};
+\node[ti, anchor=west] at (8.82, 0.94) {All $512$ GK runners lock to length $9$. If partner $q$ did not repeat at $e_*$,};
+\node[ti, anchor=west] at (8.82, 0.64) {$q$ has a ${\ge}3$-edge inc.\ trail post-$e_*$ (first rank ${>}\varphi(e_*)$), killed by \texttt{fut}.};
+\node[ti, text=okBlue!90!black, anchor=west] at (8.82, 0.36) {$\Rightarrow B_2{\ge}1 \Rightarrow 9{\cdot}512{+}2 \le 9{\cdot}512$ ($\bot$) $\Rightarrow$ \textbf{$6 \le f(Q_9) \le 7$}.};
+
+\end{tikzpicture}
+\caption{Quantitative progression of hypercube altitude bounds and structure of the kernel-checked $Q_9$ certificate. \textbf{(a)}~Altitude brackets $f(Q_d)$ for $0 \le d \le 22$: Kulamarva's upper bound $\lceil 3d/4 \rceil$ (Theorem~5), Kulamarva Table~1's grouped lower bound ($4$ for $6 \le d \le 16$, then $\lceil d / \log_2 d \rceil$), the exact discrete De Silva Lemma~3 + Harper--Lindsey--Hart staircase ($2\zeta_k - (k-1) < d$), and our exact resolution $f(Q_6) = 5$ and zero-slack break $f(Q_9) \ge 6$ (leaving $Q_7, Q_8 \in [5,6]$, $Q_9 \in [6,7]$, $Q_{10} \in [6,8]$, and the next zero-slack wall $Q_{12}$ open). \textbf{(b)}~Architecture of the $310$-node pure-data tree \texttt{q9CertData} ($258$ main nodes $+$ $52$ future nodes, $216$ explicit $6$-path kill leaves) verified by kernel \texttt{rfl} (\texttt{q9Cert\_valid}) with pure-\texttt{Init} soundness proofs, placing the Python DFS generator strictly outside the trusted computing base.}
+\label{fig:altitude-table-q9cert}
+\end{figure}
+
+% =============================================================================
+\section{Cartesian-Product Subadditivity, \texorpdfstring{$Q_4 = 3$}{Q4 = 3}, and Exact Small Values}
+\label{sec:upper-bounds}
+% =============================================================================
+
+This section establishes Theorem~\ref{thm:upper-bounds} (\lean{UpperBounds.lean}), mechanizing the upper-bound framework of Kulamarva~\cite{Kulamarva2026HypercubeAltitude} in pure-\texttt{Init} Lean~4.37.0 and settling all exact altitudes $f(Q_0), \dots, f(Q_6)$.
+
+\subsection{Cartesian-Product Subadditivity and the Trivial Direction Bound}
+
+\begin{proposition}[Cartesian-Product Subadditivity, {\cite[Theorem~4]{Kulamarva2026HypercubeAltitude}}, \lean{altitude\_cartesian\_subadd}]
+\label{prop:cartesian-subadd}
+For every nonempty simple graph $G$ on $\mathrm{Fin}\, m$ ($m > 0$) and every simple graph $H$ on $\mathrm{Fin}\, n$,
+\[
+  f(G \BoxProd H) \le f(G) + f(H).
+\]
+Consequently, $f(Q_{m+n}) \le f(Q_m) + f(Q_n)$ (\lean{altitude\_cube\_subadd}, \cite[Lemma~18 and Corollary~19]{Kulamarva2026HypercubeAltitude}).
+\end{proposition}
+
+\begin{proof}
+Let $\varphi_G$ witness $f(G) \le a$ (no increasing $(a+1)$-path in $G$) and $\varphi_H$ witness $f(H) \le b$ (no increasing $(b+1)$-path in $H$). Let $M = 1 + \sum_{u,v \in V(G)} \varphi_G(u, v)$, and define a symmetric rank function $\rho$ on $G \BoxProd H$ by
+\[
+  \rho\bigl((x_1, y_1), (x_2, y_2)\bigr) \coloneqq
+  \begin{cases}
+    \varphi_G(x_1, x_2) & \text{if } y_1 = y_2 \quad (\text{a } G\text{-fiber edge, rank} < M), \\
+    M + \varphi_H(y_1, y_2) & \text{if } x_1 = x_2 \quad (\text{an } H\text{-fiber edge, rank} \ge M).
+  \end{cases}
+\]
+Because distinct incident edges within the same fiber inherit distinct ranks from $\varphi_G$ or $\varphi_H$ while incident edges from different fibers lie on opposite sides of $M$, $\rho$ is a proper weak ordering on $G \BoxProd H$. Suppose for contradiction that $ws = [w_0, \dots, w_{a+b+1}]$ is a strictly $\rho$-increasing simple $(a+b+1)$-path in $G \BoxProd H$. Inspect the edge $\{w_a, w_{a+1}\}$:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item If $\{w_a, w_{a+1}\}$ is a $G$-fiber edge ($\rho < M$), then strict monotonicity forces every preceding edge $\{w_t, w_{t+1}\}$ ($0 \le t \le a$) to satisfy $\rho < M$ and hence be a $G$-fiber edge. Thus the $H$-coordinate remains constant along $[w_0, \dots, w_{a+1}]$, so projection onto $G$ yields a strictly $\varphi_G$-increasing simple $(a+1)$-path in $G$, contradicting $\neg\lean{HasIncPath}\;G\;\varphi_G\;(a+1)$.
+  \item If $\{w_a, w_{a+1}\}$ is an $H$-fiber edge ($\rho \ge M$), then strict monotonicity forces every subsequent edge $\{w_{a+t}, w_{a+t+1}\}$ ($0 \le t \le b$) to satisfy $\rho \ge M$ and hence be an $H$-fiber edge. Thus the $G$-coordinate remains constant along $[w_a, \dots, w_{a+b+1}]$, so projection onto $H$ yields a strictly $\varphi_H$-increasing simple $(b+1)$-path in $H$, contradicting $\neg\lean{HasIncPath}\;H\;\varphi_H\;(b+1)$.
+\end{itemize}
+By \lean{altitude\_le\_of\_proper\_weak\_ordering}, $f(G \BoxProd H) \le a + b$. Transporting along the explicit isomorphism $Q_{m+n} \cong Q_m \BoxProd Q_n$ (\lean{cubeGraph\_cartesian\_iso}) gives $f(Q_{m+n}) \le f(Q_m) + f(Q_n)$.
+\end{proof}
+
+We emphasize that general Cartesian-product subadditivity is credited to Kulamarva~\cite[Theorem~4]{Kulamarva2026HypercubeAltitude} rather than Calderbank, Chung, and Sturtevant~\cite{CalderbankChungSturtevant1984} (which studies complete graphs $K_n$). In addition, assigning every edge $\{u, v\}$ of $Q_d$ its unique differing coordinate index $\lean{findDiffBit}(d, u, v) \in \{0, \dots, d-1\}$ defines a proper weak ordering whose strictly increasing paths have length at most $d$, certifying the universal trivial bound $f(Q_d) \le d$ (\lean{altitude\_cube\_le\_d}).
+
+\subsection{The \texorpdfstring{$Q_4 = 3$}{Q4 = 3} Witness, \texorpdfstring{$\lceil 3d/4 \rceil$}{ceil(3d/4)}, and Exact Small Altitudes}
+
+To certify $f(Q_4) \le 3$ (\cite[Theorem~3(b), Definition~12, Theorem~15]{Kulamarva2026HypercubeAltitude}), partition the four coordinate directions of $Q_4$ into $A = \{0, 2\}$ and $B = \{1, 3\}$, and define the $Q_2$ parity-quotient state of $x = (b_0, b_1, b_2, b_3)_2 \in \{0, \dots, 15\}$ by
+\[
+  \lean{stateQ4}(x) \coloneqq \bigl((b_0 + b_2) \bmod 2\bigr) + 2\bigl((b_1 + b_3) \bmod 2\bigr) \in \{0, 1, 2, 3\}.
+\]
+Table~\ref{tab:q4-witness} displays the $8$-class proper weak ordering $\lean{rhoQ4Class}(\mathrm{dir}, \mathrm{st}) \in \{0, \dots, 7\}$. Every edge flipping bit $0$ or $2$ toggles bit~$0$ of $\lean{stateQ4}$ ($0 \leftrightarrow 1$ and $2 \leftrightarrow 3$), and every edge flipping bit $1$ or $3$ toggles bit~$1$ of $\lean{stateQ4}$ ($0 \leftrightarrow 2$ and $1 \leftrightarrow 3$), so both endpoints of every edge receive the exact same class rank. Two zero-axiom kernel \lean{rfl} theorems exhaustively verify symmetry and properness across all $16 \times 4 \times 4$ incident pairs (\lean{checkQ4SymmProp\_valid}) and verify that zero strictly $\lean{rhoQ4}$-increasing simple $4$-paths exist across all $16$ starting vertices (\lean{checkQ4NoPath4\_valid}). Applying \lean{altitude\_le\_of\_proper\_weak\_ordering} establishes $f(Q_4) \le 3$ (\lean{altitude\_q4\_le\_3}).
+
+\begin{table}[htbp]
+\centering
+\caption{The $8$-class proper weak ordering \lean{rhoQ4Class} witnessing $f(Q_4) \le 3$ (\lean{altitude\_q4\_le\_3}, isomorphic to Kulamarva~\cite[Theorem~15]{Kulamarva2026HypercubeAltitude}). Each class is a $4$-edge matching of $Q_4$. Symmetry, properness, and $4$-path-freeness are verified by zero-axiom kernel \lean{rfl}.}
+\label{tab:q4-witness}
+\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+Class Rank & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ \\
+\midrule
+$(\mathrm{dir}, \mathrm{stateQ4})$ & $(1, \{0,2\})$ & $(3, \{1,3\})$ & $(0, \{0,1\})$ & $(2, \{2,3\})$ & $(1, \{1,3\})$ & $(3, \{0,2\})$ & $(0, \{2,3\})$ & $(2, \{0,1\})$ \\
+\midrule
+\multicolumn{9}{@{}l@{}}{\emph{Quotient pairing:} $\mathrm{dir} \in \{0,2\} \Rightarrow \{0,1\} \text{ or } \{2,3\}$;\quad $\mathrm{dir} \in \{1,3\} \Rightarrow \{0,2\} \text{ or } \{1,3\}$.} \\
+\multicolumn{9}{@{}l@{}}{\emph{Kernel checks:} \lean{checkQ4SymmProp\_valid} ($0$ axioms), \lean{checkQ4NoPath4\_valid} ($0$ axioms).} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Strong induction on $d$ with base cases $d \in \{0, 1, 2, 3\}$ from \lean{altitude\_cube\_le\_d} and step $d = d' + 4$ via Proposition~\ref{prop:cartesian-subadd} and $f(Q_4) \le 3$ yields
+\[
+  f(Q_d) \le \left\lfloor \frac{3d + 3}{4} \right\rfloor = \ceil{3d/4} \qquad (\lean{altitude\_qd\_le\_three\_quarters}, \;\text{\cite[Theorem~5]{Kulamarva2026HypercubeAltitude}}),
+\]
+reflecting Kulamarva's general slope principle $1 - s/m$ when $f(Q_m) \le m - s$ (\cite[Remark~20]{Kulamarva2026HypercubeAltitude}).
+
+Finally, to settle $f(Q_5) = 4$ cleanly from first principles, \lean{bipartite\_5reg\_altitude\_ge\_4} establishes $f(G) \ge 4$ for every nonempty $5$-regular bipartite graph $G$: Graham--Kleitman averaging gives $\sum_r (|\mathrm{revTrail}(r)| - 1) = 5n > 4n$, so some runner has a $5$-edge increasing trail $[w_0, w_1, w_2, w_3, w_4, w_5]$. By bipartiteness and distance-$2$ rank monotonicity, if $w_0 \ne w_4$ then $[w_0, w_1, w_2, w_3, w_4]$ is a simple $4$-path; if $w_0 = w_4$ then $w_1 \ne w_5$ (otherwise $\{w_0, w_1\} = \{w_4, w_5\}$ contradicts $\varphi(w_0, w_1) < \varphi(w_4, w_5)$), so $[w_1, w_2, w_3, w_4, w_5]$ is a simple $4$-path. Combining Theorem~\ref{thm:harper-pedestrian}(c) (for $Q_1, Q_2, Q_3$), monotonicity ($Q_4 \ge Q_3 = 3$), \lean{bipartite\_5reg\_altitude\_ge\_4} ($Q_5 \ge 4$), Theorem~\ref{thm:exact-q6} ($Q_6 \ge 5$), and \lean{altitude\_qd\_le\_three\_quarters} certifies all seven exact values $f(Q_0) = 0$, $f(Q_1) = 1$, $f(Q_2) = 2$, $f(Q_3) = 3$, $f(Q_4) = 3$, $f(Q_5) = 4$, and $f(Q_6) = 5$ (\lean{altitude\_q0\_exact}--\lean{altitude\_q6\_exact}), plus the open brackets \lean{altitude\_q7\_bracket} ($[5, 6]$), \lean{altitude\_q8\_bracket} ($[5, 6]$), and \lean{altitude\_q9\_bracket} ($[6, 7]$).
+
+% =============================================================================
+\section{Two Sharp Structural Barriers}
+\label{sec:barriers}
+% =============================================================================
+
+Both halves of the hypercube altitude frontier---pushing lower bounds past $Q_9$ to the next zero-slack wall $Q_{12}$ ($k = 7$), and pushing upper bounds below $\ceil{3d/4}$ toward $d/2$ or $o(d)$---hit sharp structural obstructions formalized in \lean{Barriers.lean} (Theorem~\ref{thm:barriers}).
+
+\subsection{Barrier~A: The \texorpdfstring{$4$}{4}-Cycle Flower Single-Trail Wall \texorpdfstring{$\Tinc(7) = \infty$}{Tinc(7) = inf}}
+
+In Sections~\ref{sec:exact-q6} and~\ref{sec:zeroslack-q9}, breaking zero slack at $Q_6$ ($k = 5$) and $Q_9$ ($k = 6$) relied crucially on a \emph{single-trail obstruction bound}: denoting by $\Tinc(k)$ the maximum edge length of a strictly increasing trail in any $Q_d$ whose own ranked trail edges contain no strictly increasing simple $k$-path, Lemma~\ref{lem:q6-rigidity}(c) established $\Tinc(5) \le 6$ (tight) and Proposition~\ref{prop:q9-trail-props}(i) established $\Tinc(6) \le 9$ (tight for canonical trail-edge patterns, since $10$ canonical length-$9$ patterns avoid a $6$-path within their own $9$ ranked trail edges; Table~\ref{tab:l9-trails}). At $k = 7$, this threshold jumps discontinuously to infinity.
+
+For every $m \in \mathbb{N}$, define the $4m$-edge \emph{$4$-cycle flower} in $Q_{2m}$ (\lean{flowerWalkNat m}, \lean{isFlowerEdge m}) as the concatenation of $m$ edge-disjoint $4$-cycles meeting only at the hub vertex~$0$: for each $0 \le j < m$, let $a_j = 2^{2j}$ and $b_j = 2^{2j+1}$, and traverse petal
+\[
+  C_j = (0 \longrightarrow a_j \longrightarrow a_j + b_j \longrightarrow b_j \longrightarrow 0),
+\]
+flipping coordinate sequence $(2j, 2j+1, 2j, 2j+1)$ (Figure~\ref{fig:barriers-and-tcb}(a), top).
+
+\begin{proof}[Proof of Theorem~\ref{thm:barriers}(a)]
+By induction on $m$, \lean{flowerWalkNat m} has length $4m + 1$ ($4m$ edges), all vertices satisfy $x < 2^{2m}$ (since $a_j + b_j = 3 \cdot 2^{2j} < 4 \cdot 2^{2j} = 2^{2j+2} \le 2^{2m}$), and every step flips a single bit $< 2m$ while lying in \lean{isFlowerEdge m}.
+
+Now observe that for every $0 \le j < m$, the three nonzero vertices $\{a_j, a_j + b_j, b_j\}$ of petal $j$ lie strictly inside the dyadic interval $[2^{2j}, 2^{2j+2})$. Because these intervals are pairwise disjoint for distinct indices $j_1 \ne j_2$, distinct petals share no nonzero vertices (\lean{petal\_disjoint}). Consequently, removing hub~$0$ disconnects \lean{isFlowerEdge m} into $m$ pairwise disjoint $3$-vertex paths $P_3$: any \lean{Nodup} walk avoiding~$0$ remains inside a single petal and therefore has at most $3$ vertices (\lean{flower\_nonzero\_path\_len\_le3}). Finally, any \lean{Nodup} walk $ws$ in \lean{isFlowerEdge m} visits vertex~$0$ at most once. If $0 \notin ws$, then $|ws| \le 3 \le 7$; if $ws = \mathrm{pre} \mathbin{+\!+} (0 :: \mathrm{suf})$, then neither $\mathrm{pre}$ nor $\mathrm{suf}$ contains~$0$, giving $|\mathrm{pre}| \le 3$, $|\mathrm{suf}| \le 3$, and $|ws| \le 3 + 1 + 3 = 7$ vertices (at most $6$ edges; \lean{flower\_no\_simple\_7path}). This cap is sharp for $m \ge 2$ via the $7$-vertex simple path $[1, 3, 2, 0, 4, 12, 8]$ in \lean{isFlowerEdge 2}.
+\end{proof}
+
+\begin{remark}[Mechanization Boundary~2 and Methodological Consequence]
+\label{rem:mech-flower}
+In \lean{Barriers.lean}, the formal theorem \lean{single\_trail\_wall\_k7} proves four explicit conjuncts for every $m \in \mathbb{N}$: (1) $(\lean{flowerWalkNat m}).\mathrm{length} = 4m + 1$; (2) every vertex is $< 2^{2m}$; (3) every consecutive pair flips a bit $< 2m$ and satisfies \lean{isFlowerEdge m}; and (4) every \lean{Nodup} walk in \lean{isFlowerEdge m} has $\le 7$ vertices ($\le 6$ edges). Two immediate $2$-line steps sit outside that formal signature: (i) pairwise distinctness of the $4m$ undirected edges (direct from disjoint petal intervals $[2^{2j}, 2^{2j+2})$ and $0 < a_j < b_j < a_j + b_j$); and (ii) extending the increasing edge rank $t \mapsto t$ on the $4m$ flower edges to an \lean{EdgeOrdering (cubeGraph (2*m))} by assigning arbitrary distinct larger ranks to all non-flower edges of $Q_{2m}$. Note also that the $\le 6$-edge cap applies strictly to paths inside the flower edge set \lean{isFlowerEdge m} (yielding $\Tinc(7) = \infty$), not to all paths in $Q_{2m}$. Methodologically, because a single Graham--Kleitman runner can achieve arbitrary length $4m$ without its own edge set containing a $7$-path, this single-trail length-cap argument cannot lock runners to length $12$ and does not settle $Q_{12}$ ($2\Zeta(7) - 6 = 12$); resolving $Q_{12}$ remains open and would require an argument going beyond single-trail length bounds.
+\end{remark}
+
+\subsection{Barrier~B: Linear Floor \texorpdfstring{$\ge \lfloor(a+b)/2\rfloor + 1$}{>= floor((a+b)/2) + 1} for \texorpdfstring{$2$}{2}-Part Class Orderings}
+
+Kulamarva's $Q_4 = 3$ witness~\cite[Definition~12 and Theorem~15]{Kulamarva2026HypercubeAltitude} belongs to the family of \emph{$2$-part class orderings} $O(A, B, \prec)$ on $Q_{a+b}$ ($a, b \ge 1$). After permuting coordinates, assume $A = \{0, \dots, a - 1\}$ and $B = \{a, \dots, a + b - 1\}$, and consider the $Q_2$ parity quotient $(\mathrm{par}_A(x), \mathrm{par}_B(x)) \in \{0, 1\}^2$ defined by $\mathrm{par}_A(x) = \operatorname{popcount}(x \bmod 2^a) \bmod 2$ and $\mathrm{par}_B(x) = \operatorname{popcount}(\floor{x / 2^a}) \bmod 2$. Every edge of $Q_{a+b}$ projects to one of four quotient sides:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item $WX$: $A$-edges with $\mathrm{par}_B = 0$ ($a$ classes, one per direction $i \in A$);
+  \item $ZY$: $A$-edges with $\mathrm{par}_B = 1$ ($a$ classes, one per direction $i \in A$);
+  \item $WZ$: $B$-edges with $\mathrm{par}_A = 0$ ($b$ classes, one per direction $j \in B$);
+  \item $XY$: $B$-edges with $\mathrm{par}_A = 1$ ($b$ classes, one per direction $j \in B$).
+\end{itemize}
+A total ordering of these $2(a + b)$ edge classes (\lean{ClassOrdering2Part a b}) assigns pairwise distinct ranks across the four arrays \lean{rankWX}, \lean{rankZY}, \lean{rankWZ}, and \lean{rankXY}. Because every class consists of edges along a single coordinate direction, every class is a matching, so \lean{classRankOf} is symmetric and proper, ensuring that \lean{RealizesClassOrdering O $\varphi$} is always non-vacuous.
+
+\begin{proof}[Proof of Theorem~\ref{thm:barriers}(b)]
+First, observe that any walk \lean{walkByDirs w0 dirs} starting at $w_0 \in V(Q_{a+b})$ and flipping a \lean{Nodup} list of directions $\mathrm{dirs}$ visits pairwise distinct vertices (\lean{walkByDirs\_nodup}): once coordinate $i$ is flipped at the first step, bit~$i$ never changes again along the remainder of the walk, so $w_0$ cannot be revisited.
+
+Let $\varphi$ realize $O \in \lean{ClassOrdering2Part a b}$ on $Q_{a+b}$ ($a, b \ge 1$). We distinguish three cases (Figure~\ref{fig:barriers-and-tcb}(a), bottom):
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Case~1 ($a > b$):} Starting from vertex $0$ (which has $\mathrm{par}_B(0) = 0$), sort the $a$ directions of $A$ in strictly increasing order of \lean{O.rankWX}. Because low-bit flips preserve $\mathrm{par}_B$ (\lean{flipBit\_low\_parB}), every step uses a $WX$-edge with strictly increasing class rank and hence strictly increasing $\varphi$-rank. By \lean{walkByDirs\_nodup}, this yields a simple increasing path of length $a \ge \floor{(a + b)/2} + 1$.
+  \item \textbf{Case~2 ($b > a$):} Symmetrically, starting from vertex $0$ ($\mathrm{par}_A(0) = 0$) and sorting the $b$ directions of $B$ in increasing order of \lean{O.rankWZ} preserves $\mathrm{par}_A$ (\lean{flipBit\_high\_parA}) and yields a simple increasing path of length $b \ge \floor{(a + b)/2} + 1$.
+  \item \textbf{Case~3 ($a = b$):} Let $c_{\min}$ be the globally smallest class rank among all $4a$ classes across $WX, ZY, WZ, XY$. Choose a starting vertex $w_0$ incident to an edge of class $c_{\min}$ ($w_0 = 0$ if $c_{\min} \in WX \cup WZ$, $w_0 = 2^a$ if $c_{\min} \in ZY$, or $w_0 = 1$ if $c_{\min} \in XY$), and take that single edge $w_0 w_1$ of class $c_{\min}$. Suppose $c_{\min}$ lies on an $A$-side ($WX$ or $ZY$); the $B$-side case is symmetric. Then flipping an $A$-bit reverses $\mathrm{par}_A$ (\lean{popcount\_flipBit\_parity}), so $\mathrm{par}_A(w_0) \ne \mathrm{par}_A(w_1)$. Starting from $w_1$, follow all $b = a$ sorted classes of the adjacent $B$-side determined by $\mathrm{par}_A(w_1)$ (namely $WZ$ if $\mathrm{par}_A(w_1) = 0$, or $XY$ if $\mathrm{par}_A(w_1) = 1$). Every vertex $x$ on that length-$a$ $B$-side path satisfies $\mathrm{par}_A(x) = \mathrm{par}_A(w_1) \ne \mathrm{par}_A(w_0)$, so $w_0$ cannot appear on the $B$-side path, ensuring \lean{Nodup}. Because $c_{\min}$ has strictly smaller class rank than every $B$-side class, prepending $w_0 w_1$ produces a strictly increasing simple $L$-path of length $a + 1 = \floor{(a + b)/2} + 1$ (\lean{class\_ordering\_linear\_barrier}). \qedhere
+\end{itemize}
+\end{proof}
+
+At $Q_4$ ($a = b = 2$), the floor $\floor{4/2} + 1 = 3$ is attained with equality by Kulamarva's witness (Table~\ref{tab:q4-witness}). Crucially, Theorem~\ref{thm:barriers}(b) applies strictly to $2$-part class orderings $O(A, B, \prec)$: it demonstrates that no $2$-part class ordering can achieve an upper bound $\le d/2$ or $o(d)$, while leaving Section~6 Open Problem~1 of Kulamarva~\cite{Kulamarva2026HypercubeAltitude}---whether unrestricted $f(Q_d)$ is $\Theta(d)$ or $o(d)$, or whether higher-order quotients $Q_d \to Q_r$ ($r \ge 3$) beat slope $3/4$---genuinely open.
+
+% Requires in preamble: \usepackage{tikz,amsmath,amssymb}, \usetikzlibrary{arrows.meta}
+\begin{figure}[htbp]
+\centering
+\definecolor{okOrange}{HTML}{E69F00}\definecolor{okSky}{HTML}{56B4E9}\definecolor{okGreen}{HTML}{009E73}\definecolor{okYellow}{HTML}{F0E442}\definecolor{okBlue}{HTML}{0072B2}\definecolor{okRed}{HTML}{D55E00}\definecolor{okPurple}{HTML}{CC79A7}%
+\begin{tikzpicture}[
+  font=\sffamily\fontsize{6.8}{8.2}\selectfont,
+  sm/.style={inner sep=0pt, font=\sffamily\fontsize{6.1}{7.3}\selectfont},
+  ti/.style={inner sep=0pt, font=\sffamily\fontsize{5.4}{6.5}\selectfont},
+  pl/.style={inner sep=0pt, anchor=base west, font=\sffamily\fontsize{7.2}{8.6}\selectfont},
+  arr/.style={-{Stealth[length=3.3pt,width=2.2pt]}},
+  nd/.style={circle, draw=black!75, fill=white, line width=0.5pt, minimum size=10.5pt, inner sep=0pt, font=\sffamily\fontsize{5.0}{5.8}\selectfont},
+  mod/.style={rectangle, rounded corners=1.5pt, draw=okBlue!70!black, fill=okBlue!10, line width=0.45pt, minimum height=14pt, inner xsep=3pt, font=\sffamily\fontsize{5.4}{6.5}\selectfont}
+]
+
+% =========================================================================
+% Panel (a): Two sharp structural barriers (0.00 .. 7.78)
+% =========================================================================
+\node[pl] at (0.0, 6.56) {\textbf{(a)}~Two sharp structural barriers (\texttt{Barriers})};
+\draw[black!22, rounded corners=2pt, line width=0.4pt] (0.0, 0.0) rectangle (7.78, 6.34);
+
+% Top half: Barrier A (4-cycle flower, T_inc(7) = inf)
+\fill[okOrange!6] (0.20, 3.26) rectangle (7.58, 6.14);
+\draw[okOrange!65!black, rounded corners=1.5pt, line width=0.45pt] (0.20, 3.26) rectangle (7.58, 6.14);
+\node[sm, text=okOrange!80!black, anchor=west] at (0.34, 5.92) {\textbf{Barrier A:} $4m$-edge $4$-cycle flower ($T_{\mathrm{inc}}(7)=\infty$, \texttt{flowerWalkNat})};
+
+% Compact flower m=3 drawing centered around hub (1.66, 4.50)
+\node[circle, draw=okRed!90!black, fill=okRed!22, line width=0.7pt, minimum size=12pt, inner sep=0pt, font=\sffamily\fontsize{5.5}{6.2}\selectfont] (hub) at (1.66, 4.50) {$\mathbf{0}$};
+
+% Petal 0 (left, okBlue): 0 -> 1 -> 3 -> 2 -> 0
+\node[nd, draw=okBlue!85!black, fill=okBlue!14] (p0a) at (0.86, 4.96) {$1$};
+\node[nd, draw=okBlue!85!black, fill=okBlue!14] (p0b) at (0.48, 4.52) {$3$};
+\node[nd, draw=okBlue!85!black, fill=okBlue!14] (p0c) at (0.86, 4.10) {$2$};
+\draw[arr, okBlue!85!black, line width=0.62pt] (hub) -- (p0a);
+\draw[arr, okBlue!85!black, line width=0.62pt] (p0a) -- (p0b);
+\draw[arr, okBlue!85!black, line width=0.62pt] (p0b) -- (p0c);
+\draw[arr, okBlue!85!black, line width=0.62pt] (p0c) -- (hub);
+\node[ti, text=okBlue!90!black] at (0.86, 5.34) {Petal $0$ ($0..3$)};
+
+% Petal 1 (top-right, okGreen): 0 -> 4 -> 12 -> 8 -> 0
+\node[nd, draw=okGreen!80!black, fill=okGreen!14] (p1a) at (2.10, 5.14) {$4$};
+\node[nd, draw=okGreen!80!black, fill=okGreen!14] (p1b) at (2.68, 5.06) {$12$};
+\node[nd, draw=okGreen!80!black, fill=okGreen!14] (p1c) at (2.56, 4.58) {$8$};
+\draw[arr, okGreen!80!black, line width=0.62pt] (hub) -- (p1a);
+\draw[arr, okGreen!80!black, line width=0.62pt] (p1a) -- (p1b);
+\draw[arr, okGreen!80!black, line width=0.62pt] (p1b) -- (p1c);
+\draw[arr, okGreen!80!black, line width=0.62pt] (p1c) -- (hub);
+\node[ti, text=okGreen!80!black] at (2.38, 5.50) {Petal $1$ ($4..7$)};
+
+% Petal 2 (bottom-right, okPurple): 0 -> 16 -> 48 -> 32 -> 0
+\node[nd, draw=okPurple!85!black, fill=okPurple!14] (p2a) at (2.56, 4.14) {$16$};
+\node[nd, draw=okPurple!85!black, fill=okPurple!14] (p2b) at (2.68, 3.62) {$48$};
+\node[nd, draw=okPurple!85!black, fill=okPurple!14] (p2c) at (2.10, 3.62) {$32$};
+\draw[arr, okPurple!85!black, line width=0.62pt] (hub) -- (p2a);
+\draw[arr, okPurple!85!black, line width=0.62pt] (p2a) -- (p2b);
+\draw[arr, okPurple!85!black, line width=0.62pt] (p2b) -- (p2c);
+\draw[arr, okPurple!85!black, line width=0.62pt] (p2c) -- (hub);
+\node[ti, text=okPurple!85!black, anchor=east] at (1.88, 3.56) {Petal $2$ ($8..11$)};
+
+% Right-side annotations strictly inside 3.32 .. 7.46
+\node[ti, anchor=west, align=left] at (3.32, 5.26) {\textbf{Hub cut at $0$:} removing $0$ splits\\ \texttt{isFlowerEdge m} into $m$ disjoint\\ $P_3$ petals inside $[2^{2j},2^{2j+2})$.};
+\node[ti, anchor=west, align=left, text=okRed!85!black] at (3.32, 4.30) {\textbf{Simple-path cap:} every \texttt{Nodup}\\ path has $\le 3{+}1{+}3 = 7$ vertices ($\le 6$ edges)\\ $\Rightarrow$ \textbf{zero $7$-paths} in any $4m$-edge walk.};
+\node[ti, anchor=west, align=left, text=black!75] at (3.32, 3.54) {\emph{Consequence:} this single-trail length-cap\\ argument does not settle $Q_{12}$ ($k=7$).};
+
+% Bottom half: Barrier B (2-part class-ordering barrier)
+\fill[okBlue!6] (0.20, 0.20) rectangle (7.58, 3.10);
+\draw[okBlue!60!black, rounded corners=1.5pt, line width=0.45pt] (0.20, 0.20) rectangle (7.58, 3.10);
+\node[sm, text=okBlue!90!black, anchor=west] at (0.34, 2.88) {\textbf{Barrier B:} $2$-part class ordering $O(A,B,\prec)$ ($\ge \lfloor d/2 \rfloor + 1$)};
+
+% Compact Q_2 parity quotient square cleanly positioned at x = 0.96 .. 2.34
+\node[nd, draw=okBlue!85!black, fill=okBlue!15, minimum size=13.5pt] (W) at (0.98, 2.18) {$W$};
+\node[nd, draw=okBlue!85!black, fill=okBlue!15, minimum size=13.5pt] (X) at (2.34, 2.18) {$X$};
+\node[nd, draw=okBlue!85!black, fill=okBlue!15, minimum size=13.5pt] (Z) at (0.98, 0.90) {$Z$};
+\node[nd, draw=okBlue!85!black, fill=okBlue!15, minimum size=13.5pt] (Y) at (2.34, 0.90) {$Y$};
+
+\draw[okBlue!85!black, line width=0.78pt] (W) -- node[ti, above=1.5pt, text=okBlue!90!black] {$WX$ ($a$)} (X);
+\draw[okBlue!85!black, line width=0.78pt] (Z) -- node[ti, below=1.5pt, text=okBlue!90!black] {$ZY$ ($a$)} (Y);
+\draw[okGreen!80!black, line width=0.78pt] (W) -- node[ti, left=1.5pt, text=okGreen!80!black, align=right] {$WZ$\\ ($b$)} (Z);
+\draw[okGreen!80!black, line width=0.78pt] (X) -- node[ti, right=1.5pt, text=okGreen!80!black, align=left] {$XY$\\ ($b$)} (Y);
+
+% Highlight L-path for a = b
+\draw[arr, okRed!85!black, line width=0.95pt] (1.24, 2.04) -- (2.08, 2.04);
+\draw[arr, okRed!85!black, line width=0.95pt] (2.20, 1.92) -- (2.20, 1.18);
+\node[ti, text=okRed!85!black, align=center] at (1.62, 1.50) {min class\\ $+a$ steps};
+
+% Right-side annotations strictly inside 3.32 .. 7.46
+\node[ti, anchor=west, align=left] at (3.32, 2.38) {\textbf{Parity quotient $Q_2$:} $(\mathrm{par}_A,\mathrm{par}_B)$ splits\\ $Q_{a+b}$ into $2(a+b)$ classes ($a,b\ge 1$).};
+\node[ti, anchor=west, align=left] at (3.32, 1.66) {\textbf{$a \ne b$:} one-side bounce $\Rightarrow \max(a,b)$ path.\\ \textbf{$a = b$:} min class $+$ sorted adjacent side\\ ($L$-path) $\Rightarrow a+1$ path (tight at $Q_4$: $3$).};
+\node[ti, anchor=west, text=okBlue!90!black] at (3.32, 0.96) {\textbf{Floor:} $\ell(Q_{a+b}, O) \ge \lfloor(a+b)/2\rfloor + 1$.};
+\node[ti, anchor=west, text=black!75, align=left] at (3.32, 0.48) {\emph{Scope:} rules out $2$-part $O(A,B,\prec) \le d/2$;\\ unrestricted $\Theta(d)$ vs.\ $o(d)$ stays open.};
+
+% =========================================================================
+% Panel (b): Pure-Init Lean 4.37.0 Architecture & TCB (8.06 .. 15.96)
+% =========================================================================
+\node[pl] at (8.06, 6.56) {\textbf{(b)}~Pure-\texttt{Init} Lean~4.37.0 architecture \& trust boundary};
+\draw[black!22, rounded corners=2pt, line width=0.4pt] (8.06, 0.0) rectangle (15.96, 6.34);
+
+\node[sm, anchor=west, text=black!85] at (8.26, 6.00) {\textbf{$8$ modules $+$ umbrella $+$ \texttt{Audit}} ($152$ public thms / $293$ named decls):};
+
+% Row 1 (foundation)
+\node[mod] (mG) at (8.94, 5.50) {\texttt{Graph} (28)};
+\node[mod] (mH) at (10.74, 5.50) {\texttt{Hypercube} (28)};
+\node[mod] (mHa) at (12.62, 5.50) {\texttt{Harper} (7)};
+\node[mod] (mP) at (14.74, 5.50) {\texttt{Pedestrian} (35)};
+\draw[arr, black!55, line width=0.5pt] (mG) -- (mH);
+\draw[arr, black!55, line width=0.5pt] (mH) -- (mHa);
+\draw[arr, black!55, line width=0.5pt] (mHa) -- (mP);
+
+% Row 2 (results)
+\node[mod, draw=okGreen!75!black, fill=okGreen!12] (mQ6) at (9.04, 4.62) {\texttt{ExactQ6} (11)};
+\node[mod, draw=okGreen!75!black, fill=okGreen!12] (mQ9) at (11.08, 4.62) {\texttt{ZeroSlackQ9} (16)};
+\node[mod, draw=okGreen!75!black, fill=okGreen!12] (mUB) at (13.30, 4.62) {\texttt{UpperBounds} (24)};
+\node[mod, draw=okOrange!80!black, fill=okOrange!14] (mBa) at (15.12, 4.62) {\texttt{Barriers} (3)};
+\draw[arr, black!55, line width=0.5pt] (mP.south) -- (14.74, 5.06) -- (9.04, 5.06) -- (mQ6.north);
+\draw[arr, black!55, line width=0.5pt] (mQ6) -- (mQ9);
+\draw[arr, black!55, line width=0.5pt] (mQ9) -- (mUB);
+\draw[arr, black!55, line width=0.5pt] (mUB) -- (mBa);
+
+% Row 3 (root + Audit) — flush aligned with [8.26, 15.76] column below
+\node[mod, draw=okBlue!85!black, fill=okBlue!16, anchor=west, inner xsep=2.6pt] (mRoot) at (8.26, 3.82) {\texttt{HypercubeAltitude.lean} (umbrella)};
+\node[mod, draw=okGreen!85!black, fill=okGreen!18, anchor=east, inner xsep=2.6pt] (mAud) at (15.76, 3.82) {\texttt{Audit.lean} ($152/152$ \texttt{\#print axioms})};
+\draw[arr, black!55, line width=0.5pt] (mBa.south) -- (15.12, 4.22) -- (mRoot.north |- 0, 4.22) -- (mRoot.north);
+\draw[arr, okGreen!80!black, line width=0.6pt] (mRoot) -- (mAud);
+
+% Independent Verification Receipt Box
+\fill[okGreen!9] (8.26, 1.82) rectangle (15.76, 3.40);
+\draw[okGreen!70!black, rounded corners=1.5pt, line width=0.5pt] (8.26, 1.82) rectangle (15.76, 3.40);
+\node[sm, text=okGreen!80!black, anchor=west] at (8.40, 3.18) {\textbf{Verification receipts} (\texttt{packages=[]}, zero \texttt{sorry}/\texttt{axiom}/\texttt{native\_decide}):};
+\node[ti, anchor=west] at (8.40, 2.84) {$\bullet$ \textbf{Dual-ISA pre-scrub:} \texttt{x86\_64} $+$ \texttt{aarch64} \texttt{leanchecker --fresh Audit} PASS};
+\node[ti, anchor=west] at (8.58, 2.58) {(byte-identical digests across $152$ public thms / $293$ named decls).};
+\node[ti, anchor=west] at (8.40, 2.26) {$\bullet$ \textbf{Post-comment-scrub (\texttt{x86\_64}):} $0$ code lines edited; \texttt{leanexport} $100\%$};
+\node[ti, anchor=west] at (8.58, 2.00) {byte-identical ($707{,}539$ lines); Rust \texttt{nanoda} $4{,}283$ decls, $0$ type errors.};
+
+% Informal-Corollary Boundaries Box
+\fill[okOrange!10] (8.26, 0.20) rectangle (15.76, 1.66);
+\draw[okOrange!75!black, rounded corners=1.5pt, line width=0.5pt] (8.26, 0.20) rectangle (15.76, 1.66);
+\node[sm, text=okOrange!80!black, anchor=west] at (8.40, 1.44) {\textbf{Explicit mechanization boundaries} (steps outside formal signatures):};
+\node[ti, anchor=west] at (8.40, 1.12) {\textbf{1.} \texttt{harper\_edge\_isoperimetric} formalizes the upper bound $e(S) \le \zeta(|S|)$};
+\node[ti, anchor=west] at (8.64, 0.88) {(attainment by initial segments $\{0,\dots,k{-}1\}$ is an informal corollary).};
+\node[ti, anchor=west] at (8.40, 0.58) {\textbf{2.} \texttt{single\_trail\_wall\_k7} proves walk length, range, cube/flower steps \& $\le 7$-};
+\node[ti, anchor=west] at (8.64, 0.34) {vertex cap on \texttt{isFlowerEdge m} (edge distinctness \& $Q_{2m}$ ordering informal).};
+
+\end{tikzpicture}
+\caption{Structural barriers explaining both sides of the hypercube altitude frontier and pure-\texttt{Init} Lean~4.37.0 verification architecture. \textbf{(a)}~Top: the $4m$-edge $4$-cycle flower (\texttt{flowerWalkNat m} / \texttt{isFlowerEdge m}, shown for $m=3$ in $Q_6$) splits into disjoint $3$-vertex petals upon removing hub~$0$, capping every simple path in \texttt{isFlowerEdge m} at $7$ vertices ($6$ edges) and yielding $T_{\mathrm{inc}}(7) = \infty$. Bottom: on the $Q_2$ parity quotient of any $2$-part class ordering $O(A,B,\prec)$ of $Q_{a+b}$, a one-side bounce ($a \ne b$) or minimum-class $L$-path ($a=b$) enforces $\ell \ge \lfloor(a+b)/2\rfloor + 1$ (tight at $Q_4$), without resolving unrestricted asymptotic growth $\Theta(d)$ vs.\ $o(d)$. \textbf{(b)}~Module dependency graph of the zero-dependency pure-\texttt{Init} Lean~4.37.0 library ($152$ public theorems, $293$ named declarations, standard axioms only), Dual-ISA pre-scrub and \texttt{x86\_64} post-comment-scrub \texttt{leanexport}/\texttt{nanoda} receipts, and explicit boundaries of the two informal corollaries.}
+\label{fig:barriers-and-tcb}
+\end{figure}
+
+% =============================================================================
+\section{Pure-Init Lean~4.37.0 Architecture, Verification Provenance, and Open Frontiers}
+\label{sec:verification}
+% =============================================================================
+
+\subsection{Zero-Dependency Formalization Architecture}
+
+The complete proof library \lean{HypercubeAltitude} is formalized in Lean~4.37.0~\cite{deMouraUllrich2021Lean4} (pinned commit \lean{8ace68f13a4e75a6379035dc8cb6366221ca8c1d}) using strictly Lean's core \lean{Init} prelude (\lean{lake-manifest.json} has \lean{"packages": []}; zero Mathlib), continuing a pure-\texttt{Init} formalization methodology developed across recent certified combinatorics releases~\cite{Crick2026KneserGonality,Crick2026Kneser3KG83,Crick2026Erdos644,Crick2026Fincert} alongside independent Lean kernel checking~\cite{Carneiro2024Lean4Lean}. Static and kernel audits confirm zero occurrences in code of \lean{sorry}, \lean{admit}, custom \lean{axiom}, \lean{native\_decide}, \lean{bv\_decide}, \lean{by decide}, \lean{unsafe}, \lean{opaque}, \lean{partial}, \lean{implemented\_by}, \lean{extern}, \lean{set\_option}, metaprogramming macros, or compiler-trust pragmas.
+
+Across its $8$ library modules plus umbrella root \lean{HypercubeAltitude.lean} and \lean{Audit.lean} ($7{,}338$ lines total; module dependency graph in Figure~\ref{fig:barriers-and-tcb}(b)), the package contains exactly $152$ public theorems ($100\%$ audited via \lean{\#print axioms} in \lean{Audit.lean}), $61$ private lemmas ($213$ total theorems), $74$ public definitions, structures, and inductives, and $6$ private definitions, totaling $293$ named declarations (Table~\ref{tab:lean-modules}). Every public theorem uses only a subset of the three standard Lean axioms $\{\lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}\}$: specifically, $11$ public theorems use $0$ axioms (including \lean{checkQ4SymmProp\_valid} and \lean{checkQ4NoPath4\_valid}), $11$ use $\{\lean{propext}\}$, $4$ use $\{\lean{Quot.sound}, \lean{propext}\}$, $1$ (\lean{q9Cert\_valid}) uses $\{\lean{Classical.choice}, \lean{propext}\}$, and $125$ use all three standard axioms.
+
+\begin{table}[htbp]
+\centering
+\caption{Module inventory of the \lean{HypercubeAltitude} zero-dependency pure-\texttt{Init} Lean~4.37.0 package ($10$ \lean{.lean} files inside \lean{lean/}, totaling $7{,}338$ lines, $152$ public theorems, $61$ private lemmas, $74$ public definitions, and $6$ private definitions, or $293$ named declarations).}
+\label{tab:lean-modules}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{@{}lrrrrrr>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Module} & \textbf{Lines} & \textbf{Pub T} & \textbf{Priv T} & \textbf{Pub D} & \textbf{Priv D} & \textbf{Tot} & \textbf{Mathematical Role} \\
+\midrule
+\lean{Graph.lean} & 667 & 28 & 5 & 18 & 0 & 51 & Simple graphs, orderings, trails, altitude, tie-breaking \\
+\lean{Hypercube.lean} & 666 & 28 & 3 & 8 & 1 & 40 & Pure-$\mathbb{N}$ \lean{bitAt}/\lean{flipBit}, $Q_d$, $K_{2,3}$-free, $Q_{m+n}\cong Q_m\BoxProd Q_n$ \\
+\lean{Harper.lean} & 361 & 7 & 0 & 1 & 0 & 8 & \lean{harperZeta}, \lean{hart\_superadd}, \lean{harper\_edge\_isoperimetric} \\
+\lean{Pedestrian.lean} & 1,451 & 35 & 9 & 20 & 0 & 64 & \lean{gkRun}, \lean{pedRun}, $+2B_2$ inequality, prefix coupling \\
+\lean{ExactQ6.lean} & 805 & 11 & 4 & 0 & 0 & 15 & \lean{bipartite\_k23free\_trail6\_rigid}, $f(G)\ge 5$, $f(Q_6)\ge 5$ \\
+\lean{ZeroSlackQ9.lean} & 1,405 & 16 & 13 & 12 & 0 & 41 & \lean{evalMask}, $310$-node \lean{q9CertData}, \lean{q9Cert\_valid}, $f(Q_9)\ge 6$ \\
+\lean{UpperBounds.lean} & 676 & 24 & 5 & 7 & 2 & 38 & $G\BoxProd H$, $Q_4$ \lean{rfl} witness, $\ceil{3d/4}$, exact $Q_0..Q_6$, $Q_{13}..Q_{22}$ \\
+\lean{Barriers.lean} & 1,097 & 3 & 22 & 8 & 3 & 36 & \lean{single\_trail\_wall\_k7} ($\Tinc(7)=\infty$), \lean{class\_ordering\_linear\_barrier} \\
+\lean{HypercubeAltitude.lean} & 34 & 0 & 0 & 0 & 0 & 0 & Root umbrella re-exporting all $8$ library modules \\
+\lean{Audit.lean} & 176 & 0 & 0 & 0 & 0 & 0 & $152/152$ \lean{\#print axioms} audit of every public theorem \\
+\midrule
+\textbf{Total} & \textbf{7,338} & \textbf{152} & \textbf{61} & \textbf{74} & \textbf{6} & \textbf{293} & Pure-\texttt{Init} (\lean{packages=[]}), standard axioms only \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Honest Verification Provenance: Dual-ISA Pre-Scrub vs.\ \texttt{x86\_64} Post-Scrub}
+
+To preserve exact auditability between settled cross-architecture runs and post-hygiene public files, we explicitly separate two verification tiers recorded in \lean{lean\_verification\_receipt.json} and \lean{source\_edits.json}:
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \textbf{Two Settled Pre-Scrub Dual-ISA Suites (\texttt{x86\_64} $\equiv$ \texttt{aarch64}):} Two independent clean-room suites built the pre-hygiene reference archive (\lean{1f18157d..b4bcbe85}) from scratch on both \texttt{x86\_64} and \texttt{aarch64} Linux hosts using \lean{lake --wfail build HypercubeAltitude Audit} and \lean{lake env leanchecker -v --fresh Audit}:
+  \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+    \item The author Dual-ISA suite verified all $152$ public theorems with byte-identical cross-ISA digest \lean{8e791f79..d75c8eeb} ($256.0\text{ s}$ on \texttt{x86\_64}, $120.0\text{ s}$ on \texttt{aarch64}).
+    \item An independent clean-room Dual-ISA audit enforced \lean{-DElab.async=false} and ran \lean{\#print axioms} on all $293$ named declarations ($152$ public theorems + $141$ private lemmas and definitions), confirming byte-identical declaration-by-declaration axiom digest \lean{a6bd31e2..0f7657bf} ($226.7\text{ s}$ on \texttt{x86\_64}, $204.6\text{ s}$ on \texttt{aarch64}) and zero missed declarations or orphan modules.
+  \end{itemize}
+  \item \textbf{Post-Comment-Scrub \texttt{x86\_64}-Only Equivalence, Independent Rust Kernel, and Offline Replay:} Prior to public packaging, ten \lean{.lean} source files received strictly $32$ comment-only edits (\lean{edited\_lean\_code\_lines = 0}; \lean{lake-manifest.json}, \lean{lakefile.toml}, and \lean{lean-toolchain} are $100\%$ byte-identical) removing pre-publication internal tags and aligning stale docstring locators and boundary notes (\lean{source\_edits.json}). On \texttt{x86\_64} (explicitly qualified as \texttt{x86\_64}-only):
+  \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+    \item \lean{lake env leanexport HypercubeAltitude} over all $152$ public theorem roots produced $100\%$ byte-identical kernel export files before and after all $32$ comment edits ($35{,}383{,}483$ bytes, $707{,}539$ lines, SHA-256 \lean{5b2e4304..34b33cc3}), preserving the exact $293$-declaration axiom digest \lean{a6bd31e2..0f7657bf}.
+    \item The independent Rust typechecker \lean{nanoda} (version~$0.4.31$) verified all $4{,}283$ exported kernel declarations with $0$ type errors in $6.1\text{ s}$ under the three standard axioms only.
+    \item Offline read-only execution of \lean{verify.py --with-lean} (via an offline fake-\lean{elan} shim against a \lean{0555}/\lean{0444} read-only tree invoked from \lean{/}) passed in $228.8\text{ s}$ ($51.6\text{ s}$ build, $116.3\text{ s}$ \lean{leanchecker --fresh Audit}, $1.6\text{ s}$ planted-false refusal, $0.6\text{ s}$ corrupted-\lean{.olean} refusal, and $54.1\text{ s}$ mutant suite), accepting $12/12$ paired semantic twins (\lean{T01}--\lean{T12}) and refusing $20/20$ genuine semantic and source-module Lean mutants (\lean{M01}--\lean{M12} and \lean{S01}--\lean{S08}), with $0$ signature-mismatch checks.
+  \end{itemize}
+\end{enumerate}
+
+\noindent\emph{Honest negative-control disclosure:} The original pre-publication replay script contained $12$ Python combinatorial negative controls and $10$ Lean checks, of which $3/10$ tested genuine semantic/certificate/arithmetic refutation (Hart $+1$, corrupt \lean{Q9Cert.K}, swapped $Q_4$ ordering) while $7/10$ were direct type-signature mismatches passing a theorem of one index to a goal of another. Rather than presenting those $7$ signature checks as semantic falsifiers, the public reproducibility suite replaces them entirely with the $20$ genuine fail-closed Lean mutants documented in Appendix~\ref{app:repro} (Table~\ref{tab:mutants}) alongside $32/32$ refused offline Python controls in \lean{verify\_all.py} ($20$ in-memory single-fault damaged-copy/integrity/hygiene/receipt controls plus $12$ mutated-input combinatorial negative controls).
+
+Table~\ref{tab:tcb-boundaries} summarizes the complete trusted computing base and both explicit mechanization boundaries.
+
+\begin{table}[htbp]
+\centering
+\caption{Trusted computing base (TCB) boundary and explicit formal-signature mechanization limits.}
+\label{tab:tcb-boundaries}
+\scriptsize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Component / Theorem} & \textbf{TCB Status} & \textbf{Exact Scope and Boundary} \\
+\midrule
+Lean~4.37.0 kernel, \lean{leanchecker --fresh}, Rust \lean{nanoda}~$0.4.31$ & Inside TCB (two independent kernels) & Checks all $152$ public theorems ($293$ named declarations; $4{,}283$ exported kernel declarations) under $\{\lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}\}$ only. \\
+\addlinespace[2pt]
+\lean{q9CertData} ($310$ nodes) \& \lean{rhoQ4Class} ($8$ classes) & Verified data (checker inside TCB) & Pure data literals validated inside Lean's kernel by \lean{rfl} (\lean{q9Cert\_valid}, \lean{checkQ4SymmProp\_valid}, \lean{checkQ4NoPath4\_valid}) with pure-\texttt{Init} soundness proofs. \\
+\addlinespace[2pt]
+Python DFS generator, \lean{verify\_all.py}, \lean{verify.py} & Strictly outside TCB & Untrusted discovery and independent zero-float cross-checking harness; removing Python alters zero Lean theorems. \\
+\addlinespace[2pt]
+\lean{harper\_edge\_isoperimetric} (Boundary~1) & Formal upper bound only & Proves $e(S) \le \Zeta(|S|)$ for all $d$ and $S \subseteq V(Q_d)$; attainment by initial segments $\{0, \dots, k-1\}$ is an elementary informal corollary outside the formal signature. \\
+\addlinespace[2pt]
+\lean{single\_trail\_wall\_k7} (Boundary~2) & Formal walk \& cap only & Proves length $4m+1$, vertex range $< 2^{2m}$, cube and \lean{isFlowerEdge m} steps, and the $\le 7$-vertex simple-path cap on \lean{isFlowerEdge m}; pairwise edge distinctness and ordering extension to $Q_{2m}$ are elementary $2$-line informal steps outside that signature. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Remaining Open Frontiers}
+\label{sec:open-frontiers}
+
+Four concrete mathematical problems remain open beyond the formally certified theorems of this paper:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Exact altitudes of $Q_7$, $Q_8$, and $Q_9$:} Settling whether $f(Q_7) \in \{5, 6\}$ (the remaining half of Kulamarva Section~6 Open Problem~2), $f(Q_8) \in \{5, 6\}$, and $f(Q_9) \in \{6, 7\}$. On $Q_7$ and $Q_8$, the Harper--Lindsey--Hart threshold at $k = 6$ is $2\Zeta(6) - 5 = 9 > d$, leaving positive slack ($2$ per vertex, or $256$ globally, on $Q_7$; and $1$ per vertex, or $256$ globally, on $Q_8$) that a single double-blocked edge ($+2B_2 = 2$) cannot directly overcome; conversely, establishing $f(Q_6) = 5$ eliminates the $f(Q_6) = 4$ base-case route, leaving $f(Q_7) \le 5$ as the smallest open base case that would sharpen the $3/4$ asymptotic slope (\cite[Section~6 and Remark~20]{Kulamarva2026HypercubeAltitude}).
+  \item \textbf{The next zero-slack wall $Q_{12}$ ($k = 7$):} Because Theorem~\ref{thm:barriers}(a) proves $\Tinc(7) = \infty$, this single-trail length-cap argument cannot lock runners to length $12$ and does not settle $Q_{12}$. Whether $f(Q_{12}) \ge 7$ holds remains open and calls for methods beyond single-trail length caps (for example, coupled multi-runner or global pedestrian-slack arguments).
+  \item \textbf{Unrestricted asymptotic order of $f(Q_d)$:} Determining whether $f(Q_d) = \Theta(d)$ or $f(Q_d) = o(d)$ (Kulamarva Section~6 Open Problem~1), narrowing the gap between $\ceil{d / \log_2 d}$~\cite{DeSilvaMollaPfenderRetterTait2016} and $\ceil{3d/4}$~\cite{Kulamarva2026HypercubeAltitude}. By Theorem~\ref{thm:barriers}(b), breaking slope $1/2$ requires constructions strictly richer than $2$-part class orderings $O(A, B, \prec)$, such as higher-order quotients $Q_d \to Q_r$ ($r \ge 3$) or non-quotient recursive constructions.
+  \item \textbf{Generalizing Theorem~\ref{thm:zeroslack-q9} beyond hypercubes:} While Theorem~\ref{thm:exact-q6} holds for \emph{every} nonempty $6$-regular $K_{2,3}$-free bipartite graph, Theorem~\ref{thm:zeroslack-q9} relies on hypercube coordinate geometry both in \lean{evalMask} and in Harper's inequality. Determining whether every nonempty $9$-regular $K_{2,3}$-free bipartite graph satisfies $f(G) \ge 6$ is left open.
+\end{enumerate}
+
+\appendix
+
+% =============================================================================
+\section{Reproducibility Artifact, Negative-Control Suite, and Cryptographic Manifest}
+\label{app:repro}
+% =============================================================================
+
+All Lean~4.37.0 proof modules, verification receipts, provenance records, exact-integer combinatorial fixtures, and read-only offline verifiers are released under the Apache License, Version~2.0, in the public repository \url{https://github.com/Keven-Crick/hypercube-altitude-exact-q6-and-q9-bounds} (Version~1.0.0, \doi{10.5281/zenodo.25772110}; Concept \doi{10.5281/zenodo.25772109}). No continuous-integration workflows are included; all verification runs locally and offline.
+
+\subsection{Read-Only Offline Verification Commands and Exit-Code Contract}
+
+Both verifiers require only Python~3.11+ (standard library only, zero floating-point arithmetic), operate strictly read-only (the archive tree may be set \lean{0555}/\lean{0444} and invoked from \lean{/}), and leave zero residual files or bytecode:
+\begin{quote}
+\small
+\begin{verbatim}
+# 1. Fast pure-stdlib verification (< 10 s; no Lean toolchain required)
+python3 -I -B verify_all.py
+
+# 2. Full Lean 4.37.0 build, leanchecker --fresh Audit, and 20 mutants
+python3 -I -B verify.py --with-lean [--toolchain /path/to/lean-4.37.0]
+\end{verbatim}
+\end{quote}
+Exit code~\lean{0} indicates complete verification (\lean{VERDICT: PASS}); exit code~\lean{1} indicates an integrity, hygiene, receipt, mathematical, or mutant refusal failure; exit code~\lean{2} indicates a damaged copy (missing required manifest file), invalid \lean{--toolchain}, missing output directory, or unrecognized flag.
+
+\subsection{Fail-Closed Lean Mutant Suite (\texorpdfstring{$12$}{12} Paired Twins and \texorpdfstring{$20$}{20} Genuine Mutants)}
+
+Table~\ref{tab:mutants} summarizes all $20$ genuine fail-closed Lean mutants recorded in \lean{lean\_mutants.json} and executed by \lean{verify.py --with-lean}: $12$ paired accepted-twin / refused-mutant semantic probes (\lean{M01}--\lean{M12}) plus $8$ direct source-module proof, hypothesis, and certificate mutations (\lean{S01}--\lean{S08}). Every check exercises real arithmetic, certificate, hypothesis, or kernel-\lean{rfl} refutation with zero signature-mismatch checks.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete inventory of the $20$ genuine fail-closed Lean~4.37.0 mutants in \lean{lean\_mutants.json} ($12$ paired accepted-twin / refused-mutant semantic probes \lean{M01}--\lean{M12} and $8$ direct source-module proof/hypothesis/certificate mutations \lean{S01}--\lean{S08}), all verified refused by \lean{verify.py --with-lean} with $0$ signature-mismatch checks.}
+\label{tab:mutants}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabularx}{\textwidth}{@{}ll>{\raggedright\arraybackslash}p{3.45cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.45cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Suite} & \textbf{Target Identifier} & \textbf{Falsified Claim / Mutation} & \textbf{Diagnostic / File} \\
+\midrule
+\lean{M01} & Paired (T01) & \lean{hart\_superadd} & Hart superadditivity tightness: adding $+1$ fails at $(a, b) = (2, 2)$ & omega could not prove the goal \\
+\lean{M02} & Paired (T02) & \lean{altitude\_qd\_harper\_lb} & De Silva--Harper threshold zero-slack wall at $k = 5$: holds at $Q_{7}$ ($6 < 7$), fails at $Q_{6}$ ($6 < 6$ false) & omega could not prove the goal \\
+\lean{M03} & Paired (T03) & \lean{altitude\_qd\_harper\_lb} & De Silva--Harper threshold zero-slack wall at $k = 6$: holds at $Q_{10}$ ($9 < 10$), fails at $Q_{9}$ ($9 < 9$ false) & omega could not prove the goal \\
+\lean{M04} & Paired (T04) & \lean{altitude\_qd\_harper\_lb} & De Silva--Harper threshold zero-slack wall at $k = 7$: holds at $Q_{13}$ ($12 < 13$), fails at $Q_{12}$ ($12 < 12$ false) & omega could not prove the goal \\
+\lean{M05} & Paired (T05) & \lean{q9Cert\_valid} & Q9Cert kernel rfl verifier refuses a bogus kill leaf at the root & not definitionally equal \\
+\lean{M06} & Paired (T06) & \lean{q9Cert\_valid} & Q9Cert kernel rfl verifier refuses a truncated branch node with missing children & not definitionally equal \\
+\lean{M07} & Paired (T07) & \lean{checkKill} & Q9Cert leaf verifier checkKill refuses non-increasing edge timestamps & not definitionally equal \\
+\lean{M08} & Paired (T08) & \lean{checkQ4NoPath4\_valid} & $Q_{4}$ 8-class witness verifier refuses swapped classes ($0 \leftrightarrow 4$) that admit an increasing $4$-path & not definitionally equal \\
+\lean{M09} & Paired (T09) & \lean{checkQ4SymmProp\_valid} & $Q_{4}$ properness verifier refuses merged adjacent classes (class $2 \to 0$) & not definitionally equal \\
+\lean{M10} & Paired (T10) & \lean{pedestrian\_double\_blocked\_ineq} & Double-blocking pedestrian inequality tightness on $Q_{2}$: $\text{LHS} = \text{RHS} = 8$, so adding $+2$ is false & omega could not prove the goal \\
+\lean{M11} & Paired (T11) & \lean{flower\_no\_simple\_7path} & Flower simple-path bound tightness: explicit $7$-vertex Nodup path in \lean{isFlowerEdge 2} refutes \lean{ws.length} $\le 6$ & omega could not prove the goal \\
+\lean{M12} & Paired (T12) & \lean{class\_ordering\_linear\_barrier} & $2$-part class-ordering barrier hypothesis necessity: requires nonempty block $A$ ($1 \le a$), fails at $a = 0$ & omega could not prove the goal \\
+\lean{S01} & Source mod. & \lean{hart\_superadd} & Strengthen \lean{hart\_superadd} by $+1$ in \lean{HypercubeAltitude/Harper.lean} & Harper.lean \\
+\lean{S02} & Source mod. & \lean{pedestrian\_double\_blocked\_ineq} & Strengthen \lean{pedestrian\_double\_blocked\_ineq} by $+1$ in \lean{HypercubeAltitude/Pedestrian.lean} & Pedestrian.lean \\
+\lean{S03} & Source mod. & \lean{bipartite\_k23free\_trail6\_rigid} & Drop $K_{2,3}$-free hypothesis from \lean{bipartite\_k23free\_trail6\_rigid} in \lean{HypercubeAltitude/ExactQ6.lean} & ExactQ6.lean \\
+\lean{S04} & Source mod. & \lean{bipartite\_k23free\_6reg\_altitude\_ge\_5} & Relax regularity from $6$ to $5$ in \lean{bipartite\_k23free\_6reg\_altitude\_ge\_5} in \lean{HypercubeAltitude/ExactQ6.lean} & ExactQ6.lean \\
+\lean{S05} & Source mod. & \lean{q9Cert\_valid} & Corrupt a real kill-leaf timestamp in \lean{q9CertData} in \lean{HypercubeAltitude/ZeroSlackQ9.lean} & ZeroSlackQ9.lean \\
+\lean{S06} & Source mod. & \lean{checkQ4NoPath4\_valid} & Corrupt $Q_{4}$ witness table \lean{rhoQ4Class} in \lean{HypercubeAltitude/UpperBounds.lean} & UpperBounds.lean \\
+\lean{S07} & Source mod. & \lean{flower\_no\_simple\_7path} & Strengthen \lean{flower\_no\_simple\_7path} cap from $7$ to $6$ vertices in \lean{HypercubeAltitude/Barriers.lean} & Barriers.lean \\
+\lean{S08} & Source mod. & \lean{class\_ordering\_linear\_barrier} & Strengthen \lean{class\_ordering\_linear\_barrier} from $\floor{(a+b)/2} + 1$ to $\floor{(a+b)/2} + 2$ in \lean{HypercubeAltitude/Barriers.lean} & Barriers.lean \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+\subsection{Cryptographic Manifest of the Reproducibility Archive}
+
+Table~\ref{tab:manifest} records the exact byte size and SHA-256 digest (\lean{prefix..suffix}) of all $22$ hashed files listed in \lean{repro/SHA256SUMS}, matching the read-only artifact checked by \lean{verify\_all.py} and \lean{verify.py}. The combined SHA-256 digest of \lean{./<rel>} path-sorted \lean{<sha256>\ \ ./<rel>} lines (two spaces between digest and path, ordered lexicographically by relative path \lean{<rel>} rather than by the hash-first line string) over all $13$ files in \lean{lean/} is \lean{8a58263c..5c6f50ea}.
+
+\begin{table}[htbp]
+\centering
+\caption{Cryptographic manifest of all $22$ hashed files in \lean{repro/SHA256SUMS} (exact byte sizes and SHA-256 \lean{prefix..suffix} digests verified programmatically against the read-only reproducibility archive).}
+\label{tab:manifest}
+\scriptsize
+\setlength{\tabcolsep}{8pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+\textbf{Relative Path} & \textbf{Bytes} & \textbf{SHA-256 (\lean{prefix..suffix})} \\
+\midrule
+\lean{ATTRIBUTION.md} & 9,491 & \lean{ce6ee8b2..3d117b27} \\
+\lean{LICENSE} & 11,393 & \lean{440caf3e..30c77a22} \\
+\lean{README.md} & 12,705 & \lean{2b20be51..2e6a27f4} \\
+\lean{expected\_output.json} & 8,448 & \lean{8b1e0948..848baa43} \\
+\lean{lean/Audit.lean} & 8,334 & \lean{0072509f..b8b30847} \\
+\lean{lean/HypercubeAltitude.lean} & 2,078 & \lean{b729c864..caacfb70} \\
+\lean{lean/HypercubeAltitude/Barriers.lean} & 57,452 & \lean{1d1ebb51..7ecef86e} \\
+\lean{lean/HypercubeAltitude/ExactQ6.lean} & 43,882 & \lean{888454e5..3b867149} \\
+\lean{lean/HypercubeAltitude/Graph.lean} & 29,021 & \lean{db510ed8..54c2d9ce} \\
+\lean{lean/HypercubeAltitude/Harper.lean} & 18,758 & \lean{c5a8ede1..85d6f945} \\
+\lean{lean/HypercubeAltitude/Hypercube.lean} & 31,342 & \lean{a4d1519e..7c30f9da} \\
+\lean{lean/HypercubeAltitude/Pedestrian.lean} & 70,076 & \lean{ad23d2da..06c45a0b} \\
+\lean{lean/HypercubeAltitude/UpperBounds.lean} & 34,829 & \lean{7dd69c17..407e36b2} \\
+\lean{lean/HypercubeAltitude/ZeroSlackQ9.lean} & 83,651 & \lean{7af28601..5eac6aa4} \\
+\lean{lean/lake-manifest.json} & 70 & \lean{de86f7bb..b95ca685} \\
+\lean{lean/lakefile.toml} & 155 & \lean{d343257e..83bff713} \\
+\lean{lean/lean-toolchain} & 25 & \lean{32041a81..5166341e} \\
+\lean{lean\_mutants.json} & 15,042 & \lean{b401b5ab..aa59be43} \\
+\lean{lean\_verification\_receipt.json} & 24,061 & \lean{e1a81f44..b4bcf30e} \\
+\lean{source\_edits.json} & 18,441 & \lean{2a07c474..4e7bcc67} \\
+\lean{verify.py} & 19,671 & \lean{551effb5..f31f3c4f} \\
+\lean{verify\_all.py} & 51,824 & \lean{c334d0c2..b5a36c5c} \\
+\midrule
+\textbf{Total ($22$ hashed files)} & \textbf{550,749} & \lean{lean/} path-sorted sums SHA-256: \lean{8a58263c..5c6f50ea} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+{\small\raggedright\setlength{\bibsep}{3.5pt}
+\bibliographystyle{plainnat}
+\bibliography{references}
+}
+
+\end{document}

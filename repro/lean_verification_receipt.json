@@ -1,0 +1,875 @@
+{
+ "disposition": "VERIFIED",
+ "verdict": "PASS",
+ "exit_code": 0,
+ "complete": true,
+ "status": "complete",
+ "missing": [],
+ "about": "Complete Lean 4.37.0 verification receipt for HypercubeAltitude (152/152 public theorems audited in Audit.lean, 61 private lemmas, 74 public definitions/structures/inductives, 6 private definitions = 293 total named declarations). Two independent Dual-ISA (x86_64 and aarch64) suites verified the pre-hygiene reference archive (1f18157d...) with byte-identical cross-ISA digests (author replay 8e791f79..., independent hostile audit of all 293 declarations a6bd31e2..., both passing lake env leanchecker -v --fresh Audit). Ten Lean source files received strictly 32 comment-only public-hygiene edits (edited_lean_code_lines = 0; see source_edits.json). Post-comment-scrub x86_64-only verification proved 100% byte-identical compiled kernel declarations before and after those 32 comment edits via leanexport (35,383,483 bytes, 707,539 lines, SHA-256 5b2e4304...), verified all 4,283 exported declarations with 0 typechecker errors using the independent Rust kernel nanoda (standard axioms only), preserved the exact 293-declaration axiom digest (a6bd31e2...), and passed full offline verify.py --with-lean on a 0555/0444 read-only copy (12/12 paired semantic twins accepted, 20/20 genuine semantic/source mutants refused).",
+ "lean": "4.37.0",
+ "lean_commit": "8ace68f13a4e75a6379035dc8cb6366221ca8c1d",
+ "toolchain": "leanprover/lean4:v4.37.0",
+ "dependencies": [],
+ "total_theorems": 152,
+ "private_theorems": 61,
+ "total_theorems_incl_private": 213,
+ "public_definitions": 74,
+ "private_definitions": 6,
+ "total_named_declarations": 293,
+ "audited_count": 152,
+ "in_audit_lean": 152,
+ "not_in_audit_lean": [],
+ "theorems_by_file": {
+  "HypercubeAltitude/Graph.lean": 28,
+  "HypercubeAltitude/Hypercube.lean": 28,
+  "HypercubeAltitude/Harper.lean": 7,
+  "HypercubeAltitude/Pedestrian.lean": 35,
+  "HypercubeAltitude/ExactQ6.lean": 11,
+  "HypercubeAltitude/ZeroSlackQ9.lean": 16,
+  "HypercubeAltitude/UpperBounds.lean": 24,
+  "HypercubeAltitude/Barriers.lean": 3
+ },
+ "standard_axioms_used": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "nonstandard_axioms": [],
+ "forbidden_tokens_in_code": [],
+ "leanchecker_mode": "fresh Audit and package HypercubeAltitude across Dual-ISA pre-scrub and x86_64 post-scrub",
+ "leanchecker_fresh_pass": true,
+ "author_dual_isa_runs": [
+  {
+   "isa": "x86_64",
+   "scope": "settled pre-scrub reference archive (1f18157d...)",
+   "date": "2026-12-29",
+   "verdict": "PASS",
+   "complete": true,
+   "archive_sha256": "1f18157d480bd08ce438b767fe52527c74d1c04949fd1ddc91ad3243b4bcbe85",
+   "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+   "theorems_audited": 152,
+   "leanchecker_package_pass": true,
+   "leanchecker_fresh_pass": true,
+   "historical_negative_controls": "12/12 Python combinatorial + 10/10 Lean checks (3/10 semantic/certificate/arithmetic + 7/10 signature-mismatch checks; replaced in this public package by 20 genuine semantic/source mutants)",
+   "cross_isa_digest": "8e791f7950e10c2254707f396aefa739b69458e403021cfeb9b0de70d75c8eeb",
+   "total_wall_s": 256.015
+  },
+  {
+   "isa": "aarch64",
+   "scope": "settled pre-scrub reference archive (1f18157d...)",
+   "date": "2026-12-29",
+   "verdict": "PASS",
+   "complete": true,
+   "archive_sha256": "1f18157d480bd08ce438b767fe52527c74d1c04949fd1ddc91ad3243b4bcbe85",
+   "lean_version": "Lean (version 4.37.0, aarch64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+   "theorems_audited": 152,
+   "leanchecker_package_pass": true,
+   "leanchecker_fresh_pass": true,
+   "historical_negative_controls": "12/12 Python combinatorial + 10/10 Lean checks (3/10 semantic/certificate/arithmetic + 7/10 signature-mismatch checks; replaced in this public package by 20 genuine semantic/source mutants)",
+   "cross_isa_digest": "8e791f7950e10c2254707f396aefa739b69458e403021cfeb9b0de70d75c8eeb",
+   "total_wall_s": 120.04
+  }
+ ],
+ "independent_audit_dual_isa_runs": [
+  {
+   "isa": "x86_64",
+   "scope": "settled pre-scrub reference archive (1f18157d...), -DElab.async=false",
+   "date": "2026-12-29",
+   "verdict": "PASS",
+   "complete": true,
+   "archive_sha256": "1f18157d480bd08ce438b767fe52527c74d1c04949fd1ddc91ad3243b4bcbe85",
+   "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+   "public_theorems": 152,
+   "named_declarations_audited": 293,
+   "leanchecker_fresh_pass": true,
+   "all_293_decls_axiom_digest": "a6bd31e2c5de996a7bc88de49a5c9351c1d51769920944528a171f0a0f7657bf",
+   "total_wall_s": 226.683
+  },
+  {
+   "isa": "aarch64",
+   "scope": "settled pre-scrub reference archive (1f18157d...), -DElab.async=false",
+   "date": "2026-12-29",
+   "verdict": "PASS",
+   "complete": true,
+   "archive_sha256": "1f18157d480bd08ce438b767fe52527c74d1c04949fd1ddc91ad3243b4bcbe85",
+   "lean_version": "Lean (version 4.37.0, aarch64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+   "public_theorems": 152,
+   "named_declarations_audited": 293,
+   "leanchecker_fresh_pass": true,
+   "all_293_decls_axiom_digest": "a6bd31e2c5de996a7bc88de49a5c9351c1d51769920944528a171f0a0f7657bf",
+   "total_wall_s": 204.649
+  }
+ ],
+ "comment_edits_checked_by_export": {
+  "isa": "x86_64",
+  "qualification": "x86_64-only post-comment-scrub equivalence and independent Rust kernel check",
+  "command": "lake env leanexport HypercubeAltitude -- <152 public theorems>",
+  "exported_roots": 152,
+  "bytes": 35383483,
+  "lines": 707539,
+  "sources_sha256_of_sums_before": "bc52b6e2f523af5743a09a58896a26bdcafa5bfe0fce70b47bf269cd9bfa38d3",
+  "sources_sha256_of_sums_after": "8a58263cca9e4d01cc4910c9dbffadf557aab5a372844a0e2c09f7015c6f50ea",
+  "export_sha256_before": "5b2e4304be76436793c1e26ce8589b0bb205355a537ef3410d2c5e2034b33cc3",
+  "export_sha256_after": "5b2e4304be76436793c1e26ce8589b0bb205355a537ef3410d2c5e2034b33cc3",
+  "axiom_audit_152_sha256_before_and_after": "5fc5960c5f55cbf3c3b2bef000f166d2e05cb6c028fcf0b6eac549c4f3ee68a1",
+  "all_293_decls_axiom_digest_after": "a6bd31e2c5de996a7bc88de49a5c9351c1d51769920944528a171f0a0f7657bf",
+  "second_kernel": {
+   "name": "nanoda",
+   "version": "0.4.31",
+   "isa": "x86_64",
+   "qualification": "x86_64-only post-comment-scrub check",
+   "type_errors": 0,
+   "declarations": 4283,
+   "wall_s": 6.063,
+   "axioms_permitted": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  }
+ },
+ "replay_of_these_files": {
+  "program": "verify.py --with-lean (offline fake-elan shim, 0555/0444 read-only tree from /)",
+  "qualification": "x86_64-only post-comment-scrub replay alongside settled Dual-ISA pre-scrub suites",
+  "status": "complete",
+  "missing": [],
+  "runs": [
+   {
+    "isa": "x86_64",
+    "qualification": "x86_64-only post-comment-scrub local offline verification",
+    "date": "2026-12-29",
+    "verdict": "PASS",
+    "exit_code": 0,
+    "files": "exact read-only files of lean/ (0555/0444)",
+    "sources_sha256_of_sums": "8a58263cca9e4d01cc4910c9dbffadf557aab5a372844a0e2c09f7015c6f50ea",
+    "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+    "theorems_audited": 152,
+    "axioms_sha256": "5fc5960c5f55cbf3c3b2bef000f166d2e05cb6c028fcf0b6eac549c4f3ee68a1",
+    "leanchecker_fresh_pass": true,
+    "planted_false_refused": true,
+    "corrupted_olean_refused": true,
+    "twins_accepted": "12/12",
+    "mutants_refused": "20/20",
+    "verify_all_controls_refused": "32/32",
+    "digest": "a2d21a26df63d8e79b2f605bbbb81d00a6337f212e9834feafe60387666ef410",
+    "seconds": {
+     "build": 51.618,
+     "axioms": 0.252,
+     "leanchecker_fresh": 116.261,
+     "planted_control": 1.554,
+     "corrupt_olean_control": 0.607,
+     "mutants": 54.057
+    },
+    "total_wall_s": 228.776
+   }
+  ]
+ },
+ "sources_sha256_of_sums_rule": "SHA-256 of sorted '<sha256>  ./<rel>\\n' lines over all 13 files in lean/",
+ "sources_sha256_of_sums": "8a58263cca9e4d01cc4910c9dbffadf557aab5a372844a0e2c09f7015c6f50ea",
+ "sources_sha256": {
+  "Audit.lean": "0072509f881bd8a185899ef20279fbd3ef55d0280481c5c9712435e3b8b30847",
+  "HypercubeAltitude/Barriers.lean": "1d1ebb51c97769b88f3632d3779bad9fdc96fd042e1c4c0bff6c6ab07ecef86e",
+  "HypercubeAltitude/ExactQ6.lean": "888454e53b1ba4c28824151d64aa30d65d79525ba0d4dfd0b5fe8d6f3b867149",
+  "HypercubeAltitude/Graph.lean": "db510ed8da84f99e25662a691b7fdc4671580282649da99678c78ecb54c2d9ce",
+  "HypercubeAltitude/Harper.lean": "c5a8ede16fe5b99230a8dba1514f01c1c88e04b21fc2e2d8150d605785d6f945",
+  "HypercubeAltitude/Hypercube.lean": "a4d1519e54da86a1ad2253735d463008b009b84af1e5a075a82e9efc7c30f9da",
+  "HypercubeAltitude/Pedestrian.lean": "ad23d2da65906ebded769d817ca22450ee323948b3059956ae8f4aee06c45a0b",
+  "HypercubeAltitude/UpperBounds.lean": "7dd69c1785bf9532e5de1996e3ed04d81a45de3402fa6237130564dc407e36b2",
+  "HypercubeAltitude/ZeroSlackQ9.lean": "7af286015d227ddbc1f75f3f182214be0cae2e765a1b9928737583d95eac6aa4",
+  "HypercubeAltitude.lean": "b729c864a5a01689b3c49ac98dcd3ac1bff576adeab25cfe154b3931caacfb70",
+  "lake-manifest.json": "de86f7bbf0e7139dba41667bb9ca40403a702d3780e252daa07d0b53b95ca685",
+  "lakefile.toml": "d343257e3765ded84d78d6a2a768ccf8a0c690f78f33a573fcac94a383bff713",
+  "lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e"
+ },
+ "axioms": {
+  "HypercubeAltitude.SimpleGraph.isK23Free_of_two_common_nbrs": [],
+  "HypercubeAltitude.SimpleGraph.sum_deg_eq_two_edgeCount": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.SimpleGraph.sum_induced_eq_two_inducedEdges": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.SimpleGraph.two_edgeCount_of_regular": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.allUndirEdges_length": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.allUndirEdges_nodup": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.altitude_cartesian_subadd": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.altitude_cube_le_d": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.altitude_cube_mono": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.altitude_cube_mono_succ": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.altitude_cube_subadd": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.altitude_ge_mono_k": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.altitude_ge_of_iso": [
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.altitude_ge_subgraph": [
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.altitude_le_mono_k": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.altitude_le_of_iso": [
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.altitude_le_of_proper_weak_ordering": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.altitude_q0_exact": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.altitude_q13_ge_7": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.altitude_q18_ge_8": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.altitude_q19_ge_9": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.altitude_q1_exact": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.altitude_q22_ge_10": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.altitude_q2_exact": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.altitude_q3_exact": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.altitude_q4_exact": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.altitude_q4_le_3": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.altitude_q5_exact": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.altitude_q6_exact": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.altitude_q6_ge_5": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.altitude_q7_bracket": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.altitude_q8_bracket": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.altitude_q9_bracket": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.altitude_q9_ge_6": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.altitude_qd_ge_5_of_ge_6": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.altitude_qd_ge_6_of_ge_9": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.altitude_qd_harper_lb": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.altitude_qd_le_three_quarters": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.bipartite_5reg_altitude_ge_4": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.bipartite_k23free_6reg_altitude_ge_5": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.bipartite_k23free_inducedEdges_le5": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.bipartite_k23free_trail6_rigid": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.bipartite_k23free_trail_len_le6": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.bipartite_trail5_repeat": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.bitAt_evalMask_not_mem": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.bitAt_false_iff": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.bitAt_flipBit_ne": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.bitAt_flipBit_self": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.bitAt_true_iff": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.bitAt_true_le": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.checkFutCert_sound": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.checkKill_sound": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.checkQ4NoPath4_valid": [],
+  "HypercubeAltitude.checkQ4SymmProp_valid": [],
+  "HypercubeAltitude.class_ordering_linear_barrier": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.countFin_congr": [],
+  "HypercubeAltitude.countFin_eq_filter_length": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.countFin_le_n": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.countFin_visited_eq_revPath_length": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.cubeGraph_adj_cubeNbr": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.cubeGraph_adj_iff": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.cubeGraph_bipartite": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.cubeGraph_k23free": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.cubeGraph_regular": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.cubeGraph_unique_4cycle": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.cube_trail_q9_properties": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.double_blocked_at_mutual_first_repeat": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.eq_of_all_bitAt_eq": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.evalMask_append_of_lt": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.evalMask_flipBit_fresh": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.evalMask_flipBit_in": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.evalMask_flipBit_outside": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.evalMask_inj": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.evalMask_lt": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.evalMask_take_of_lt": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.evalMask_zero": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.exists_first_non_nodup_split": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.exists_ge_of_sumFin_gt": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.finList_nodup": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.findDiffBit_eq": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.flipBit_comm": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.flipBit_flipBit": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.flipBit_high": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.flipBit_inj": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.flipBit_low": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.flipBit_lt": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.flipBit_ne": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.flower_no_simple_7path": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.gkInit_inv": [
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.gkRun_foldl_suffix": [
+   "propext"
+  ],
+  "HypercubeAltitude.gkRun_inv": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.gkStep_inv": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.harperZeta_two_mul": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.harperZeta_two_mul_add_one": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.harperZeta_zero": [],
+  "HypercubeAltitude.harper_edge_isoperimetric": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.hart_superadd": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.hasIncPath_mono": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.inducedEdges_eq_bipartite_cross": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.isIncPath_drop": [
+   "propext"
+  ],
+  "HypercubeAltitude.isIncTrail_head_adj": [],
+  "HypercubeAltitude.isIncTrail_of_getElem": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.isIncTrail_reverse_of_isRevIncTrail": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.isIncTrail_tail": [],
+  "HypercubeAltitude.isIncTrail_take": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.isRevIncTrail_cons_of_rankLt": [],
+  "HypercubeAltitude.isRevIncTrail_next_after_step": [
+   "propext"
+  ],
+  "HypercubeAltitude.length_le_inducedEdges_of_nodup": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.mem_allUndirEdges": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.mem_finList": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.mem_sortedEdges": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.partner_must_also_repeat_q6": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.partner_must_also_repeat_q9": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.pedInit_inv": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.pedRun_eq_gkRun_of_nodup": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.pedRun_foldl_doubleBlk_mono": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.pedRun_inv": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.pedRun_visited_bounds_of_no_incPath": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.pedStep_doubleBlk_mono": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.pedStep_inv": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.pedestrian_double_blocked_ineq": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.popcount_eq_rec": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.popcount_flipBit_parity": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.popcount_pos": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.popcount_two_mul": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.popcount_two_mul_add_one": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.popcount_zero": [],
+  "HypercubeAltitude.pow2_pos": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.q9Cert_valid": [
+   "Classical.choice",
+   "propext"
+  ],
+  "HypercubeAltitude.revTrailRankLt_cons": [],
+  "HypercubeAltitude.single_trail_wall_k7": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.sortedEdges_isSortedByRank": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.sortedEdges_length": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.sumFin_add": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.sumFin_add_split": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.sumFin_congr": [],
+  "HypercubeAltitude.sumFin_const": [
+   "propext"
+  ],
+  "HypercubeAltitude.sumFin_eq_finList_sum": [
+   "propext"
+  ],
+  "HypercubeAltitude.sumFin_ite_eq": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.sumFin_le": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.sumFin_le_of_eq_all": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.sumFin_mul_left": [
+   "propext"
+  ],
+  "HypercubeAltitude.sumFin_reindex": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.sumFin_swap": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.two_harperZeta_ge_pred": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.two_harperZeta_sub_mono": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.upd1_eq": [
+   "propext"
+  ],
+  "HypercubeAltitude.upd1_ne": [
+   "propext"
+  ],
+  "HypercubeAltitude.upd2_eq1": [
+   "propext"
+  ],
+  "HypercubeAltitude.upd2_eq2": [
+   "propext"
+  ],
+  "HypercubeAltitude.upd2_ne": [
+   "propext"
+  ],
+  "HypercubeAltitude.zero_slack_double_blocked_contradiction": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ }
+}

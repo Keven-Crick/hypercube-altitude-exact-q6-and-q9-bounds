@@ -1,0 +1,9 @@
+name = "hypercube_altitude"
+version = "0.1.0"
+defaultTargets = ["HypercubeAltitude"]
+
+[[lean_lib]]
+name = "HypercubeAltitude"
+
+[[lean_lib]]
+name = "Audit"

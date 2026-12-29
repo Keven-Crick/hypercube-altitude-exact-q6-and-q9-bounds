@@ -1,0 +1,190 @@
+cff-version: 1.2.0
+message: "If you use this manuscript, its zero-dependency pure-Init Lean 4.37.0 formalization (HypercubeAltitude), or its offline reproducibility suite, please cite it as below together with the foundational prior art listed under references."
+type: software
+title: "Exact Altitude of the Six-Dimensional Hypercube, Zero-Slack Pedestrian Breaking for Q_9, and Structural Barriers in Pure-Init Lean 4"
+version: 1.0.0
+date-released: "2026-12-29"
+doi: "10.5281/zenodo.25772110"
+license: Apache-2.0
+repository-code: "https://github.com/Keven-Crick/hypercube-altitude-exact-q6-and-q9-bounds"
+authors:
+  - family-names: "Crick"
+    given-names: "Keven"
+    email: "kevencrick@icloud.com"
+    orcid: "https://orcid.org/0009-0005-1705-5205"
+    affiliation: "Independent Researcher"
+keywords:
+  - "hypercube altitude"
+  - "monotone paths"
+  - "edge-ordered graphs"
+  - "Graham-Kleitman pedestrian method"
+  - "Harper-Lindsey-Hart edge-isoperimetric inequality"
+  - "structural barriers"
+  - "Lean 4"
+  - "formal verification"
+references:
+  - type: article
+    title: "Altitude of Hypercubes: A Counterexample to the Conjecture and an Improved Upper Bound"
+    authors:
+      - family-names: "Kulamarva"
+        given-names: "Shashanka"
+    year: 2026
+    url: "https://arxiv.org/abs/2612.43876v1"
+  - type: article
+    title: "Increasing Paths in Edge-Ordered Graphs: The Hypercube and Random Graph"
+    authors:
+      - family-names: "De Silva"
+        given-names: "Jessica"
+      - family-names: "Molla"
+        given-names: "Theodore"
+      - family-names: "Pfender"
+        given-names: "Florian"
+      - family-names: "Retter"
+        given-names: "Troy"
+      - family-names: "Tait"
+        given-names: "Michael"
+    journal: "The Electronic Journal of Combinatorics"
+    volume: 23
+    issue: 2
+    year: 2016
+    doi: "10.37236/5036"
+  - type: article
+    title: "Increasing Hamiltonian paths in random edge orderings"
+    authors:
+      - family-names: "Lavrov"
+        given-names: "Mikhail"
+      - family-names: "Loh"
+        given-names: "Po-Shen"
+    journal: "Random Structures & Algorithms"
+    volume: 48
+    issue: 3
+    start: 588
+    end: 611
+    year: 2016
+    doi: "10.1002/rsa.20592"
+  - type: book
+    title: "Mathematical Mind-Benders"
+    authors:
+      - family-names: "Winkler"
+        given-names: "Peter"
+    publisher:
+      name: "A K Peters / CRC Press"
+    year: 2007
+    doi: "10.1201/b15447"
+  - type: article
+    title: "Optimal Assignments of Numbers to Vertices"
+    authors:
+      - family-names: "Harper"
+        given-names: "L. H."
+    journal: "Journal of the Society for Industrial and Applied Mathematics"
+    volume: 12
+    issue: 1
+    start: 131
+    end: 135
+    year: 1964
+    doi: "10.1137/0112012"
+  - type: article
+    title: "Assignment of Numbers to Vertices"
+    authors:
+      - family-names: "Lindsey, II"
+        given-names: "John H."
+    journal: "The American Mathematical Monthly"
+    volume: 71
+    issue: 5
+    start: 508
+    end: 516
+    year: 1964
+    doi: "10.1080/00029890.1964.11992272"
+  - type: article
+    title: "A note on the edges of the n-cube"
+    authors:
+      - family-names: "Hart"
+        given-names: "Sergiu"
+    journal: "Discrete Mathematics"
+    volume: 14
+    issue: 2
+    start: 157
+    end: 163
+    year: 1976
+    doi: "10.1016/0012-365x(76)90058-3"
+  - type: article
+    title: "Some Combinatorial Theorems on Monotonicity"
+    authors:
+      - family-names: "Chvátal"
+        given-names: "V."
+      - family-names: "Komlós"
+        given-names: "J."
+    journal: "Canadian Mathematical Bulletin"
+    volume: 14
+    issue: 2
+    start: 151
+    end: 157
+    year: 1971
+    doi: "10.4153/cmb-1971-028-8"
+  - type: article
+    title: "Increasing paths in edge ordered graphs"
+    authors:
+      - family-names: "Graham"
+        given-names: "R. L."
+      - family-names: "Kleitman"
+        given-names: "D. J."
+    journal: "Periodica Mathematica Hungarica"
+    volume: 3
+    issue: 1
+    start: 141
+    end: 148
+    year: 1973
+    doi: "10.1007/bf02018469"
+  - type: article
+    title: "Increasing sequences with nonzero block sums and increasing paths in edge-ordered graphs"
+    authors:
+      - family-names: "Calderbank"
+        given-names: "A. R."
+      - family-names: "Chung"
+        given-names: "F. R. K."
+      - family-names: "Sturtevant"
+        given-names: "D. G."
+    journal: "Discrete Mathematics"
+    volume: 50
+    start: 15
+    end: 28
+    year: 1984
+    doi: "10.1016/0012-365x(84)90031-1"
+  - type: article
+    title: "Nearly-linear monotone paths in edge-ordered graphs"
+    authors:
+      - family-names: "Bucić"
+        given-names: "Matija"
+      - family-names: "Kwan"
+        given-names: "Matthew"
+      - family-names: "Pokrovskiy"
+        given-names: "Alexey"
+      - family-names: "Sudakov"
+        given-names: "Benny"
+      - family-names: "Tran"
+        given-names: "Tuan"
+      - family-names: "Wagner"
+        given-names: "Adam Zsolt"
+    journal: "Israel Journal of Mathematics"
+    volume: 238
+    issue: 2
+    start: 663
+    end: 685
+    year: 2020
+    doi: "10.1007/s11856-020-2035-7"
+  - type: conference-paper
+    title: "The Lean 4 Theorem Prover and Programming Language"
+    authors:
+      - family-names: "de Moura"
+        given-names: "Leonardo"
+      - family-names: "Ullrich"
+        given-names: "Sebastian"
+    year: 2021
+    doi: "10.1007/978-3-030-79876-5_37"
+  - type: article
+    title: "Lean4Lean: Verifying a Typechecker for Lean, in Lean"
+    authors:
+      - family-names: "Carneiro"
+        given-names: "Mario"
+    year: 2024
+    url: "https://arxiv.org/abs/2403.14064v3"

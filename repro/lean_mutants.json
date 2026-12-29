@@ -1,0 +1,230 @@
+{
+ "about": "Twenty genuine fail-closed semantic and proof-module mutants that Lean 4.37.0 must refuse; verify.py --with-lean compiles all 12 paired accepted twins (T01-T12) with exit code 0 and verifies that all 20 mutants (M01-M12 paired semantic probes plus S01-S08 direct library proof/certificate mutations) fail with the exact recorded diagnostic or target theorem. Zero cheap signature-mismatch checks are used. (Historical note: the original pre-publication replay script had 10 Lean checks of which 3/10 were semantic/certificate/arithmetic probes and 7/10 were direct signature-mismatch checks; this public suite replaces all signature-mismatch checks with 20 genuine semantic, kernel-rfl, hypothesis, and proof-module falsifiers.)",
+ "begins_with": "import HypercubeAltitude\nopen HypercubeAltitude\n\n",
+ "mutants": [
+  {
+   "id": "M01",
+   "twin_id": "T01",
+   "suite": "semantic_paired",
+   "what": "Hart superadditivity tightness: adding +1 fails at (a, b) = (2, 2)",
+   "uses": "HypercubeAltitude.hart_superadd",
+   "accepted_with": "0",
+   "refused_with": "1",
+   "message": "omega could not prove the goal",
+   "false_because": "harperZeta 2 + harperZeta 2 + min 2 2 = 1 + 1 + 2 = 4 = harperZeta 4 is tight",
+   "text": "theorem pair_m01 : harperZeta 2 + harperZeta 2 + min 2 2 + <?> ≤ harperZeta 4 := by\n  have h := hart_superadd 2 2\n  have h2 : harperZeta 2 = 1 := rfl\n  have h4 : harperZeta 4 = 4 := rfl\n  omega\n"
+  },
+  {
+   "id": "M02",
+   "twin_id": "T02",
+   "suite": "semantic_paired",
+   "what": "De Silva-Harper threshold zero-slack wall at k = 5: holds at Q_7 (6 < 7), fails at Q_6 (6 < 6 false)",
+   "uses": "HypercubeAltitude.altitude_qd_harper_lb",
+   "accepted_with": "7",
+   "refused_with": "6",
+   "message": "omega could not prove the goal",
+   "false_because": "2 * harperZeta 5 - 4 = 6, so the pure Harper-Hart pedestrian inequality hits zero slack at d = 6 and requires Theorem 1",
+   "text": "theorem pair_m02 : HasAltitudeGe (cubeGraph <?>) 5 :=\n  altitude_qd_harper_lb (by omega) (by have : 2 * harperZeta 5 - (5 - 1) = 6 := rfl; omega)\n"
+  },
+  {
+   "id": "M03",
+   "twin_id": "T03",
+   "suite": "semantic_paired",
+   "what": "De Silva-Harper threshold zero-slack wall at k = 6: holds at Q_10 (9 < 10), fails at Q_9 (9 < 9 false)",
+   "uses": "HypercubeAltitude.altitude_qd_harper_lb",
+   "accepted_with": "10",
+   "refused_with": "9",
+   "message": "omega could not prove the goal",
+   "false_because": "2 * harperZeta 6 - 5 = 9, so the pure Harper-Hart pedestrian inequality hits zero slack at d = 9 and requires Theorem 2",
+   "text": "theorem pair_m03 : HasAltitudeGe (cubeGraph <?>) 6 :=\n  altitude_qd_harper_lb (by omega) (by have : 2 * harperZeta 6 - (6 - 1) = 9 := rfl; omega)\n"
+  },
+  {
+   "id": "M04",
+   "twin_id": "T04",
+   "suite": "semantic_paired",
+   "what": "De Silva-Harper threshold zero-slack wall at k = 7: holds at Q_13 (12 < 13), fails at Q_12 (12 < 12 false)",
+   "uses": "HypercubeAltitude.altitude_qd_harper_lb",
+   "accepted_with": "13",
+   "refused_with": "12",
+   "message": "omega could not prove the goal",
+   "false_because": "2 * harperZeta 7 - 6 = 12, so Q_12 is the next open zero-slack wall",
+   "text": "theorem pair_m04 : HasAltitudeGe (cubeGraph <?>) 7 :=\n  altitude_qd_harper_lb (by omega) (by have : 2 * harperZeta 7 - (7 - 1) = 12 := rfl; omega)\n"
+  },
+  {
+   "id": "M05",
+   "twin_id": "T05",
+   "suite": "semantic_paired",
+   "what": "Q9Cert kernel rfl verifier refuses a bogus kill leaf at the root",
+   "uses": "HypercubeAltitude.q9Cert_valid",
+   "accepted_with": "q9CertData",
+   "refused_with": "(Q9Cert.K [0,1,3,7,5,1,0] [0,1,2,3,4,5])",
+   "message": "not definitionally equal",
+   "false_because": "a bogus kill leaf with repeated vertices and missing edges evaluates checkMainCert to false",
+   "text": "theorem pair_m05 : checkMainCert 12 [0] 0 [] <?> = true := rfl\n"
+  },
+  {
+   "id": "M06",
+   "twin_id": "T06",
+   "suite": "semantic_paired",
+   "what": "Q9Cert kernel rfl verifier refuses a truncated branch node with missing children",
+   "uses": "HypercubeAltitude.q9Cert_valid",
+   "accepted_with": "q9CertData",
+   "refused_with": "(Q9Cert.B [(0, Q9Cert.B [])])",
+   "message": "not definitionally equal",
+   "false_because": "omitting required canonical slot branches makes checkMainCert evaluate to false",
+   "text": "theorem pair_m06 : checkMainCert 12 [0] 0 [] <?> = true := rfl\n"
+  },
+  {
+   "id": "M07",
+   "twin_id": "T07",
+   "suite": "semantic_paired",
+   "what": "Q9Cert leaf verifier checkKill refuses non-increasing edge timestamps",
+   "uses": "HypercubeAltitude.checkKill",
+   "accepted_with": "[0, 1, 2, 3, 4, 5]",
+   "refused_with": "[1, 0, 2, 3, 4, 5]",
+   "message": "not definitionally equal",
+   "false_because": "swapping timestamps 0 and 1 violates strict rank monotonicity along the 6-path witness",
+   "text": "theorem pair_m07 : checkKill 3 [(0,1),(1,3),(3,2),(2,6),(6,7),(7,5)] [0,1,3,2,6,7,5] <?> = true := rfl\n"
+  },
+  {
+   "id": "M08",
+   "twin_id": "T08",
+   "suite": "semantic_paired",
+   "what": "Q_4 8-class witness verifier refuses swapped classes (0 <-> 4) that admit an increasing 4-path",
+   "uses": "HypercubeAltitude.checkQ4NoPath4_valid",
+   "accepted_with": "false",
+   "refused_with": "true",
+   "message": "not definitionally equal",
+   "false_because": "swapping classes 0 and 4 in rhoQ4Class creates a strictly increasing simple 4-path on Q_4",
+   "text": "def rhoQ4Mut (sw : Bool) (u v : Nat) : Nat :=\n  let r := rhoQ4Class (findDiffBit 4 u v) (stateQ4 u)\n  if sw then (if r == 0 then 4 else if r == 4 then 0 else r) else r\n\ndef checkQ4Mut (sw : Bool) : Bool :=\n  (List.range 16).all (fun v0 => (List.range 4).all (fun d0 =>\n    let v1 := flipBit v0 d0; let r0 := rhoQ4Mut sw v0 v1\n    (List.range 4).all (fun d1 =>\n      let v2 := flipBit v1 d1; let r1 := rhoQ4Mut sw v1 v2\n      if !(decide (r0 < r1) && !(v2 == v0)) then true else\n      (List.range 4).all (fun d2 =>\n        let v3 := flipBit v2 d2; let r2 := rhoQ4Mut sw v2 v3\n        if !(decide (r1 < r2) && !(v3 == v0) && !(v3 == v1)) then true else\n        (List.range 4).all (fun d3 =>\n          let v4 := flipBit v3 d3; let r3 := rhoQ4Mut sw v3 v4\n          !(decide (r2 < r3) && !(v4 == v0) && !(v4 == v1) && !(v4 == v2)))))))\n\ntheorem pair_m08 : checkQ4Mut <?> = true := rfl\n"
+  },
+  {
+   "id": "M09",
+   "twin_id": "T09",
+   "suite": "semantic_paired",
+   "what": "Q_4 properness verifier refuses merged adjacent classes (class 2 -> 0)",
+   "uses": "HypercubeAltitude.checkQ4SymmProp_valid",
+   "accepted_with": "false",
+   "refused_with": "true",
+   "message": "not definitionally equal",
+   "false_because": "merging class 2 into class 0 assigns equal weak rank to two incident edges at vertex 0, breaking properness",
+   "text": "def rhoQ4PropMut (merge : Bool) (u v : Nat) : Nat :=\n  let r := rhoQ4Class (findDiffBit 4 u v) (stateQ4 u)\n  if merge && r == 2 then 0 else r\n\ndef checkQ4SymmMut (merge : Bool) : Bool :=\n  (List.range 16).all (fun u => (List.range 4).all (fun i =>\n    let v := flipBit u i\n    (rhoQ4PropMut merge u v == rhoQ4PropMut merge v u) &&\n    (List.range 4).all (fun j =>\n      if i == j then true else !(rhoQ4PropMut merge u v == rhoQ4PropMut merge v (flipBit v j)))))\n\ntheorem pair_m09 : checkQ4SymmMut <?> = true := rfl\n"
+  },
+  {
+   "id": "M10",
+   "twin_id": "T10",
+   "suite": "semantic_paired",
+   "what": "Double-blocking pedestrian inequality tightness on Q_2: LHS = RHS = 8, so adding +2 is false",
+   "uses": "HypercubeAltitude.pedestrian_double_blocked_ineq",
+   "accepted_with": "0",
+   "refused_with": "2",
+   "message": "omega could not prove the goal",
+   "false_because": "on the cyclic edge ordering of Q_2, 2*|E| + 2*B_2 = 8 = sum_i (2*e(U_i) - (|U_i|-1)) with zero slack",
+   "text": "def q2CycleEdges : List (Fin 4 × Fin 4) := [(⟨0, by omega⟩, ⟨1, by omega⟩), (⟨1, by omega⟩, ⟨3, by omega⟩), (⟨2, by omega⟩, ⟨3, by omega⟩), (⟨0, by omega⟩, ⟨2, by omega⟩)]\n\ntheorem pair_m10 :\n    let st := pedRun q2CycleEdges\n    2 * (cubeGraph 2).edgeCount + 2 * st.doubleBlk + <?> ≤\n      sumFin 4 (fun i => 2 * (cubeGraph 2).inducedEdges (st.visited i) - (countFin 4 (st.visited i) - 1)) := by\n  have h1 : 2 * (cubeGraph 2).edgeCount + 2 * (pedRun q2CycleEdges).doubleBlk = 8 := rfl\n  have h2 : sumFin 4 (fun i => 2 * (cubeGraph 2).inducedEdges ((pedRun q2CycleEdges).visited i) - (countFin 4 ((pedRun q2CycleEdges).visited i) - 1)) = 8 := rfl\n  dsimp only\n  omega\n"
+  },
+  {
+   "id": "M11",
+   "twin_id": "T11",
+   "suite": "semantic_paired",
+   "what": "Flower simple-path bound tightness: explicit 7-vertex Nodup path in isFlowerEdge 2 refutes ws.length <= 6",
+   "uses": "HypercubeAltitude.flower_no_simple_7path",
+   "accepted_with": "7",
+   "refused_with": "6",
+   "message": "omega could not prove the goal",
+   "false_because": "[1, 3, 2, 0, 4, 12, 8] is a valid 7-vertex Nodup path in isFlowerEdge 2, proving the 7-vertex cap is sharp",
+   "text": "theorem pair_m11 : ([1, 3, 2, 0, 4, 12, 8] : List Nat).length ≤ <?> := by\n  have hnd : ([1, 3, 2, 0, 4, 12, 8] : List Nat).Nodup := by simp\n  have hadj : ∀ t (ht : t + 1 < ([1, 3, 2, 0, 4, 12, 8] : List Nat).length),\n      isFlowerEdge 2 (([1, 3, 2, 0, 4, 12, 8] : List Nat)[t]'(by omega))\n        (([1, 3, 2, 0, 4, 12, 8] : List Nat)[t + 1]'ht) = true := by\n    intro t ht\n    match t with\n    | 0 | 1 | 2 | 3 | 4 | 5 => rfl\n  have h := flower_no_simple_7path 2 [1, 3, 2, 0, 4, 12, 8] hnd hadj\n  have hlen : ([1, 3, 2, 0, 4, 12, 8] : List Nat).length = 7 := rfl\n  omega\n"
+  },
+  {
+   "id": "M12",
+   "twin_id": "T12",
+   "suite": "semantic_paired",
+   "what": "2-part class-ordering barrier hypothesis necessity: requires nonempty block A (1 <= a), fails at a = 0",
+   "uses": "HypercubeAltitude.class_ordering_linear_barrier",
+   "accepted_with": "1",
+   "refused_with": "0",
+   "message": "omega could not prove the goal",
+   "false_because": "a = 0 violates the nonempty 2-part partition hypothesis 1 <= a required by class_ordering_linear_barrier",
+   "text": "theorem pair_m12 (O : ClassOrdering2Part <?> 2) {φ : EdgeOrdering (cubeGraph (<?> + 2))}\n    (hreal : RealizesClassOrdering O φ) :\n    HasIncPath (cubeGraph (<?> + 2)) φ ((<?> + 2) / 2 + 1) :=\n  class_ordering_linear_barrier (by omega) (by omega) O hreal\n"
+  },
+  {
+   "id": "S01",
+   "suite": "source_module",
+   "what": "strengthen hart_superadd by +1 in HypercubeAltitude/Harper.lean",
+   "file": "HypercubeAltitude/Harper.lean",
+   "breaks": "hart_superadd",
+   "false_because": "Hart superadditivity is tight at powers of two (e.g. a = b = 1: 0 + 0 + 1 = 1 = harperZeta 2)",
+   "old": "theorem hart_superadd (a b : Nat) :\n    harperZeta a + harperZeta b + min a b ≤ harperZeta (a + b) := by",
+   "new": "theorem hart_superadd (a b : Nat) :\n    harperZeta a + harperZeta b + min a b + 1 ≤ harperZeta (a + b) := by"
+  },
+  {
+   "id": "S02",
+   "suite": "source_module",
+   "what": "strengthen pedestrian_double_blocked_ineq by +1 in HypercubeAltitude/Pedestrian.lean",
+   "file": "HypercubeAltitude/Pedestrian.lean",
+   "breaks": "pedestrian_double_blocked_ineq",
+   "false_because": "the enhanced double-blocking pedestrian inequality is tight on Q_2 and Q_6 zero-slack graphs",
+   "old": "    2 * G.edgeCount + 2 * st.doubleBlk ≤",
+   "new": "    2 * G.edgeCount + 2 * st.doubleBlk + 1 ≤"
+  },
+  {
+   "id": "S03",
+   "suite": "source_module",
+   "what": "drop K_{2,3}-free hypothesis from bipartite_k23free_trail6_rigid in HypercubeAltitude/ExactQ6.lean",
+   "file": "HypercubeAltitude/ExactQ6.lean",
+   "breaks": "bipartite_k23free_trail6_rigid",
+   "false_because": "without K_{2,3}-freeness, a 6-edge trail with w_0 = w_4 and w_2 = w_6 can have w_1 != w_5",
+   "old": "theorem bipartite_k23free_trail6_rigid {n : Nat} {G : SimpleGraph n} {φ : EdgeOrdering G}\n    (hbip : G.IsBipartite) (hk23 : G.IsK23Free) (hno : ¬ HasIncPath G φ 5)",
+   "new": "theorem bipartite_k23free_trail6_rigid {n : Nat} {G : SimpleGraph n} {φ : EdgeOrdering G}\n    (hbip : G.IsBipartite) (hno : ¬ HasIncPath G φ 5)"
+  },
+  {
+   "id": "S04",
+   "suite": "source_module",
+   "what": "relax regularity from 6 to 5 in bipartite_k23free_6reg_altitude_ge_5 in HypercubeAltitude/ExactQ6.lean",
+   "file": "HypercubeAltitude/ExactQ6.lean",
+   "breaks": "bipartite_k23free_6reg_altitude_ge_5",
+   "false_because": "Q_5 is 5-regular, bipartite, and K_{2,3}-free yet has exact altitude 4 < 5",
+   "old": "    (hreg : G.IsRegular 6) (hbip : G.IsBipartite) (hk23 : G.IsK23Free) :",
+   "new": "    (hreg : G.IsRegular 5) (hbip : G.IsBipartite) (hk23 : G.IsK23Free) :"
+  },
+  {
+   "id": "S05",
+   "suite": "source_module",
+   "what": "corrupt a real kill-leaf timestamp in q9CertData in HypercubeAltitude/ZeroSlackQ9.lean",
+   "file": "HypercubeAltitude/ZeroSlackQ9.lean",
+   "breaks": "q9Cert_valid",
+   "false_because": "swapping timestamps 1 and 2 in the first kill leaf breaks strict rank monotonicity in kernel rfl check q9Cert_valid",
+   "old": "K [1,3,2,0,4,5,7] [1,2,3,4,5,6]",
+   "new": "K [1,3,2,0,4,5,7] [2,1,3,4,5,6]"
+  },
+  {
+   "id": "S06",
+   "suite": "source_module",
+   "what": "corrupt Q_4 witness table rhoQ4Class in HypercubeAltitude/UpperBounds.lean",
+   "file": "HypercubeAltitude/UpperBounds.lean",
+   "breaks": "checkQ4NoPath4_valid",
+   "false_because": "swapping classes 0 and 4 in rhoQ4Class introduces an increasing 4-path, breaking rfl check checkQ4NoPath4_valid",
+   "old": "  | 1, 0 => 0 | 1, 2 => 0\n  | 3, 1 => 1 | 3, 3 => 1\n  | 0, 0 => 2 | 0, 1 => 2\n  | 2, 2 => 3 | 2, 3 => 3\n  | 1, 1 => 4 | 1, 3 => 4",
+   "new": "  | 1, 0 => 4 | 1, 2 => 4\n  | 3, 1 => 1 | 3, 3 => 1\n  | 0, 0 => 2 | 0, 1 => 2\n  | 2, 2 => 3 | 2, 3 => 3\n  | 1, 1 => 0 | 1, 3 => 0"
+  },
+  {
+   "id": "S07",
+   "suite": "source_module",
+   "what": "strengthen flower_no_simple_7path cap from 7 to 6 vertices in HypercubeAltitude/Barriers.lean",
+   "file": "HypercubeAltitude/Barriers.lean",
+   "breaks": "flower_no_simple_7path",
+   "false_because": "isFlowerEdge m for m >= 2 contains 7-vertex (6-edge) simple paths passing through hub 0",
+   "old": "    (hadj : ∀ t (ht : t + 1 < ws.length), isFlowerEdge m (ws[t]'(by omega)) (ws[t + 1]'ht) = true) :\n    ws.length ≤ 7 := by",
+   "new": "    (hadj : ∀ t (ht : t + 1 < ws.length), isFlowerEdge m (ws[t]'(by omega)) (ws[t + 1]'ht) = true) :\n    ws.length ≤ 6 := by"
+  },
+  {
+   "id": "S08",
+   "suite": "source_module",
+   "what": "strengthen class_ordering_linear_barrier from (a+b)/2 + 1 to (a+b)/2 + 2 in HypercubeAltitude/Barriers.lean",
+   "file": "HypercubeAltitude/Barriers.lean",
+   "breaks": "class_ordering_linear_barrier",
+   "false_because": "Kulamarva's Q_4 2-part class ordering achieves max increasing path length 3 = (2+2)/2 + 1 < (2+2)/2 + 2",
+   "old": "    (hreal : RealizesClassOrdering O φ) :\n    HasIncPath (cubeGraph (a + b)) φ ((a + b) / 2 + 1) := by",
+   "new": "    (hreal : RealizesClassOrdering O φ) :\n    HasIncPath (cubeGraph (a + b)) φ ((a + b) / 2 + 2) := by"
+  }
+ ]
+}

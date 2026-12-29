@@ -1,0 +1,25 @@
+{
+  "title": "Exact Altitude of the Six-Dimensional Hypercube, Zero-Slack Pedestrian Breaking for Q_9, and Structural Barriers in Pure-Init Lean 4",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Version 1.0.0. Manuscript (28 pages, 32 references in exact 1:1 BibTeX parity, 3 inline vector TikZ figures) and zero-dependency pure-Init Lean 4.37.0 formalization (HypercubeAltitude; packages = [], zero Mathlib, sorry, custom axiom, native_decide, bv_decide, by decide, unsafe, or partial; standard axioms propext, Classical.choice, Quot.sound only; Apache-2.0; zero GitHub Actions workflows) establishing five connected theorems on the altitude f(Q_d) of hypercubes following Kulamarva (arXiv:2612.43876v1). Across 10 Lean files (7,338 lines), all 152 public theorems (100% audited in Audit.lean; 293 total named declarations including 61 private lemmas, 74 public definitions, and 6 private definitions) establish: (1) every nonempty 6-regular K_{2,3}-free bipartite simple graph satisfies f(G) >= 5 without computer search, settling exact f(Q_6) = 5 (the Q_6 half of Kulamarva Section 6 Open Problem 2; f(Q_7) in {5, 6} stays open) via 6-trail rigidity and an enhanced double-blocking pedestrian inequality adding +2 B_2 to the Lavrov-Loh / De Silva et al. pedestrian bound; (2) the same double-blocking mechanism paired with a 310-node pure-data direction-slot certificate q9CertData (258 main + 52 future nodes, 216 kill leaves, 10 canonical L9 trail-edge patterns) checked inside Lean's kernel by rfl (Python DFS generator strictly outside the TCB) breaks the second zero-slack Harper-Lindsey-Hart wall 2*zeta(6) - 5 = 9, giving f(Q_9) >= 6, f(Q_d) >= 6 for all d >= 9, and 6 <= f(Q_9) <= 7 (tightening Kulamarva Table 1 [4, 7] and derived De Silva Lemma 3 + Harper [5, 7]); (3) exact Hart superadditivity, the Harper-Lindsey-Hart upper bound e(S) <= zeta(|S|) (Mechanization Boundary 1: initial-segment attainment is an informal corollary), and exact discrete bounds f(Q_13) >= 7, f(Q_18) >= 8, f(Q_19) >= 9, f(Q_22) >= 10; (4) Cartesian-product subadditivity f(G box H) <= f(G) + f(H) (Kulamarva Theorem 4), the 8-class Q_4 = 3 witness (each class is a 4-edge matching of Q_4), f(Q_d) <= ceil(3d/4), and exact small altitudes f(Q_0)..f(Q_6); and (5) two sharp structural barriers: the 4m-edge 4-cycle flower in Q_{2m} with T_inc(7) = inf showing that this single-trail length-cap argument does not settle Q_12 (Mechanization Boundary 2: edge distinctness and Q_{2m} ordering extension are 2-line informal steps outside single_trail_wall_k7), and the linear floor >= floor((a+b)/2) + 1 for every 2-part class ordering O(A, B, <) (tight at Q_4, while unrestricted Theta(d) vs. o(d) in Open Problem 1 stays open). Pre-comment-scrub verification settled with byte-identical x86_64 and aarch64 digests across author (8e791f79...) and independent clean-room Dual-ISA audits (a6bd31e2..., all 293 declarations, leanchecker --fresh Audit); strictly 32 comment-only public-hygiene edits (edited_lean_code_lines = 0) were confirmed byte-identical on x86_64 only via leanexport (35,383,483 B, 707,539 lines, 5b2e4304...), independent Rust kernel nanoda 0.4.31 (4,283 declarations, 0 errors), and offline read-only verify.py --with-lean (228.8 s, 12/12 paired twins, 20/20 genuine fail-closed Lean mutants, 0 signature-mismatch checks), alongside fast pure-stdlib verify_all.py (20 damaged-copy/integrity/hygiene/receipt + 12 combinatorial = 32/32 refused controls). Concept DOI: 10.5281/zenodo.25772109.",
+  "creators": [
+    {
+      "name": "Crick, Keven",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0005-1705-5205"
+    }
+  ],
+  "keywords": [
+    "hypercube altitude",
+    "monotone paths",
+    "edge-ordered graphs",
+    "Graham-Kleitman pedestrian method",
+    "Harper-Lindsey-Hart edge-isoperimetric inequality",
+    "structural barriers",
+    "Lean 4",
+    "formal verification"
+  ],
+  "license": "apache-2.0",
+  "version": "1.0.0"
+}
