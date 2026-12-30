@@ -5,19 +5,22 @@
  "complete": true,
  "status": "complete",
  "missing": [],
- "about": "Complete Lean 4.37.0 verification receipt for HypercubeAltitude (152/152 public theorems audited in Audit.lean, 61 private lemmas, 74 public definitions/structures/inductives, 6 private definitions = 293 total named declarations). Two independent Dual-ISA (x86_64 and aarch64) suites verified the pre-hygiene reference archive (1f18157d...) with byte-identical cross-ISA digests (author replay 8e791f79..., independent hostile audit of all 293 declarations a6bd31e2..., both passing lake env leanchecker -v --fresh Audit). Ten Lean source files received strictly 32 comment-only public-hygiene edits (edited_lean_code_lines = 0; see source_edits.json). Post-comment-scrub x86_64-only verification proved 100% byte-identical compiled kernel declarations before and after those 32 comment edits via leanexport (35,383,483 bytes, 707,539 lines, SHA-256 5b2e4304...), verified all 4,283 exported declarations with 0 typechecker errors using the independent Rust kernel nanoda (standard axioms only), preserved the exact 293-declaration axiom digest (a6bd31e2...), and passed full offline verify.py --with-lean on a 0555/0444 read-only copy (12/12 paired semantic twins accepted, 20/20 genuine semantic/source mutants refused).",
+ "about": "Complete Lean 4.37.0 verification receipt for HypercubeAltitude Version 2.0.0 (192/192 public theorems audited in Audit.lean = 152 inherited byte-identically from Version 1.0.0 + 11 ExactCert.FarkasResolution library lemmas + 29 follow-up theorems; 181 private lemmas, 226 public definitions/structures/inductives, 29 private definitions = 628 total named declarations). Records (1) the settled pre-edit Dual-ISA (x86_64-linux and aarch64-linux) verification of reference archive ad53e8e8... (byte-identical cross-ISA digest 19f80ac5..., lake env leanchecker -v --fresh Audit PASS on both ISAs), (2) the settled post-edit Dual-ISA (x86_64-linux 425.6 s and aarch64-linux 447.7 s) offline read-only (0555/0444 from /) verify.py --with-lean verification of this exact by-decide-free public lean/ tree (0 theorem-type edits, 3 by-decide lines replaced by omega/rfl, 4 umbrella imports added, 0 warnings under lake --wfail build -DElab.async=false, byte-identical axioms_sha256 3666b801... with 0 axiom differences vs. pre-edit Dual-ISA, lake env leanchecker -v --fresh Audit PASS, planted-false and corrupted-.olean refusals, 14/14 paired accepted proofs, 24/24 refused mutants, 38/38 offline controls, and byte-identical cross-ISA digest f3bf1d67...), and (3) x86_64-linux post-edit multi-kernel verification via leanexport (42,887,752 bytes / 858,379 lines / SHA-256 5d408845...) and independent Rust kernel nanoda 0.4.31 verifying all 5,010 declarations with 0 typechecker errors using standard axioms only.",
  "lean": "4.37.0",
  "lean_commit": "8ace68f13a4e75a6379035dc8cb6366221ca8c1d",
  "toolchain": "leanprover/lean4:v4.37.0",
  "dependencies": [],
- "total_theorems": 152,
- "private_theorems": 61,
- "total_theorems_incl_private": 213,
- "public_definitions": 74,
- "private_definitions": 6,
- "total_named_declarations": 293,
- "audited_count": 152,
- "in_audit_lean": 152,
+ "total_theorems": 192,
+ "inherited_v1_theorems": 152,
+ "farkas_library_theorems": 11,
+ "new_followup_theorems": 29,
+ "private_theorems": 181,
+ "total_theorems_incl_private": 373,
+ "public_definitions": 226,
+ "private_definitions": 29,
+ "total_named_declarations": 628,
+ "audited_count": 192,
+ "in_audit_lean": 192,
  "not_in_audit_lean": [],
  "theorems_by_file": {
   "HypercubeAltitude/Graph.lean": 28,
@@ -27,7 +30,21 @@
   "HypercubeAltitude/ExactQ6.lean": 11,
   "HypercubeAltitude/ZeroSlackQ9.lean": 16,
   "HypercubeAltitude/UpperBounds.lean": 24,
-  "HypercubeAltitude/Barriers.lean": 3
+  "HypercubeAltitude/Barriers.lean": 3,
+  "HypercubeAltitude/Charge.lean": 3,
+  "HypercubeAltitude/LastEdge.lean": 6,
+  "HypercubeAltitude/OrderedFlower.lean": 3,
+  "HypercubeAltitude/FarkasResolution.lean": 11,
+  "HypercubeAltitude/ForkSpec.lean": 0,
+  "HypercubeAltitude/ForkTable.lean": 0,
+  "HypercubeAltitude/ForkTree.lean": 0,
+  "HypercubeAltitude/ForkCoverage.lean": 1,
+  "HypercubeAltitude/ForkBudget.lean": 6,
+  "HypercubeAltitude/ForkBridge.lean": 1,
+  "HypercubeAltitude/ForkNumbers.lean": 2,
+  "HypercubeAltitude/ForkMatrix.lean": 1,
+  "HypercubeAltitude/ForkData.lean": 1,
+  "HypercubeAltitude/ExactQ8.lean": 5
  },
  "standard_axioms_used": [
   "Classical.choice",
@@ -36,91 +53,70 @@
  ],
  "nonstandard_axioms": [],
  "forbidden_tokens_in_code": [],
- "leanchecker_mode": "fresh Audit and package HypercubeAltitude across Dual-ISA pre-scrub and x86_64 post-scrub",
+ "leanchecker_mode": "fresh Audit across settled Dual-ISA (x86_64-linux and aarch64-linux) pre-edit reference archive and settled Dual-ISA (x86_64-linux and aarch64-linux) post-edit Version 2.0.0 public tree",
  "leanchecker_fresh_pass": true,
- "author_dual_isa_runs": [
+ "pre_edit_dual_isa_runs": [
   {
    "isa": "x86_64",
-   "scope": "settled pre-scrub reference archive (1f18157d...)",
-   "date": "2026-12-29",
+   "scope": "settled pre-edit reference archive (ad53e8e8...), -DElab.async=false",
+   "date": "2026-12-30",
    "verdict": "PASS",
    "complete": true,
-   "archive_sha256": "1f18157d480bd08ce438b767fe52527c74d1c04949fd1ddc91ad3243b4bcbe85",
+   "archive_sha256": "ad53e8e89df4c7e8abbfad08d4b17da1b8b6dc4b2b3e3a9da7e8105d9a5bd22e",
+   "sources_sha256_of_sums": "f3edb3256d4bd7fe815a3da3bc6ef0a98a3b57895164a2871229e7fea4a987d1",
    "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
-   "theorems_audited": 152,
-   "leanchecker_package_pass": true,
+   "theorems_audited": 192,
+   "axioms_sha256": "336406cd0722ae8e0fc445c205edbabc53ad3c5a31ff22beb42d193525e5aebf",
    "leanchecker_fresh_pass": true,
-   "historical_negative_controls": "12/12 Python combinatorial + 10/10 Lean checks (3/10 semantic/certificate/arithmetic + 7/10 signature-mismatch checks; replaced in this public package by 20 genuine semantic/source mutants)",
-   "cross_isa_digest": "8e791f7950e10c2254707f396aefa739b69458e403021cfeb9b0de70d75c8eeb",
-   "total_wall_s": 256.015
+   "cross_isa_digest": "19f80ac5482a6dc5b444f862105423052ac315251d30ec7292d5817b7d853094",
+   "pre_edit_lean_controls": "9/9 paired accepted/rejected controls + Counterexamples.lean accepted",
+   "total_wall_s": 241.163
   },
   {
    "isa": "aarch64",
-   "scope": "settled pre-scrub reference archive (1f18157d...)",
-   "date": "2026-12-29",
+   "scope": "settled pre-edit reference archive (ad53e8e8...), -DElab.async=false",
+   "date": "2026-12-30",
    "verdict": "PASS",
    "complete": true,
-   "archive_sha256": "1f18157d480bd08ce438b767fe52527c74d1c04949fd1ddc91ad3243b4bcbe85",
+   "archive_sha256": "ad53e8e89df4c7e8abbfad08d4b17da1b8b6dc4b2b3e3a9da7e8105d9a5bd22e",
+   "sources_sha256_of_sums": "f3edb3256d4bd7fe815a3da3bc6ef0a98a3b57895164a2871229e7fea4a987d1",
    "lean_version": "Lean (version 4.37.0, aarch64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
-   "theorems_audited": 152,
-   "leanchecker_package_pass": true,
+   "theorems_audited": 192,
+   "axioms_sha256": "336406cd0722ae8e0fc445c205edbabc53ad3c5a31ff22beb42d193525e5aebf",
    "leanchecker_fresh_pass": true,
-   "historical_negative_controls": "12/12 Python combinatorial + 10/10 Lean checks (3/10 semantic/certificate/arithmetic + 7/10 signature-mismatch checks; replaced in this public package by 20 genuine semantic/source mutants)",
-   "cross_isa_digest": "8e791f7950e10c2254707f396aefa739b69458e403021cfeb9b0de70d75c8eeb",
-   "total_wall_s": 120.04
+   "cross_isa_digest": "19f80ac5482a6dc5b444f862105423052ac315251d30ec7292d5817b7d853094",
+   "pre_edit_lean_controls": "9/9 paired accepted/rejected controls + Counterexamples.lean accepted",
+   "total_wall_s": 478.982
   }
  ],
- "independent_audit_dual_isa_runs": [
-  {
-   "isa": "x86_64",
-   "scope": "settled pre-scrub reference archive (1f18157d...), -DElab.async=false",
-   "date": "2026-12-29",
-   "verdict": "PASS",
-   "complete": true,
-   "archive_sha256": "1f18157d480bd08ce438b767fe52527c74d1c04949fd1ddc91ad3243b4bcbe85",
-   "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
-   "public_theorems": 152,
-   "named_declarations_audited": 293,
-   "leanchecker_fresh_pass": true,
-   "all_293_decls_axiom_digest": "a6bd31e2c5de996a7bc88de49a5c9351c1d51769920944528a171f0a0f7657bf",
-   "total_wall_s": 226.683
-  },
-  {
-   "isa": "aarch64",
-   "scope": "settled pre-scrub reference archive (1f18157d...), -DElab.async=false",
-   "date": "2026-12-29",
-   "verdict": "PASS",
-   "complete": true,
-   "archive_sha256": "1f18157d480bd08ce438b767fe52527c74d1c04949fd1ddc91ad3243b4bcbe85",
-   "lean_version": "Lean (version 4.37.0, aarch64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
-   "public_theorems": 152,
-   "named_declarations_audited": 293,
-   "leanchecker_fresh_pass": true,
-   "all_293_decls_axiom_digest": "a6bd31e2c5de996a7bc88de49a5c9351c1d51769920944528a171f0a0f7657bf",
-   "total_wall_s": 204.649
-  }
- ],
- "comment_edits_checked_by_export": {
+ "v2_post_edit_x86_64_multikernel": {
   "isa": "x86_64",
-  "qualification": "x86_64-only post-comment-scrub equivalence and independent Rust kernel check",
-  "command": "lake env leanexport HypercubeAltitude -- <152 public theorems>",
-  "exported_roots": 152,
-  "bytes": 35383483,
-  "lines": 707539,
-  "sources_sha256_of_sums_before": "bc52b6e2f523af5743a09a58896a26bdcafa5bfe0fce70b47bf269cd9bfa38d3",
-  "sources_sha256_of_sums_after": "8a58263cca9e4d01cc4910c9dbffadf557aab5a372844a0e2c09f7015c6f50ea",
-  "export_sha256_before": "5b2e4304be76436793c1e26ce8589b0bb205355a537ef3410d2c5e2034b33cc3",
-  "export_sha256_after": "5b2e4304be76436793c1e26ce8589b0bb205355a537ef3410d2c5e2034b33cc3",
-  "axiom_audit_152_sha256_before_and_after": "5fc5960c5f55cbf3c3b2bef000f166d2e05cb6c028fcf0b6eac549c4f3ee68a1",
-  "all_293_decls_axiom_digest_after": "a6bd31e2c5de996a7bc88de49a5c9351c1d51769920944528a171f0a0f7657bf",
+  "qualification": "x86_64-linux post-edit multi-kernel verification (leanchecker --fresh Audit, leanexport, and Rust nanoda 0.4.31) of the exact by-decide-free Version 2.0.0 public lean/ tree (0 theorem-type edits; full post-edit Dual-ISA x86_64-linux and aarch64-linux verify.py --with-lean replays with byte-identical digest f3bf1d67... are recorded under replay_of_these_files.runs)",
+  "date": "2026-12-30",
+  "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+  "sources_sha256_of_sums": "56214fa8a93fd0ff25a6f10b1acbe0aefa5b01a516d3ba4775c37f9bcfb4e8f6",
+  "theorems_audited": 192,
+  "axioms_sha256": "3666b8012569446d57fb450e808615bfe577e2dd2907aa21e4e7c3b0912b81ea",
+  "axioms_diffs_vs_pre_edit_dual_isa": 0,
+  "leanchecker_fresh_pass": true,
+  "leanchecker_fresh_wall_s": 223.345,
+  "leanexport": {
+   "command": "lake env leanexport HypercubeAltitude -- <192 public theorems>",
+   "roots": 192,
+   "bytes": 42887752,
+   "lines": 858379,
+   "sha256": "5d408845e55c39f6a6f5e263a0698b1ae0c6d340bfb94e4f35ad5bcfcfd7d24a",
+   "wall_s": 2.508
+  },
   "second_kernel": {
    "name": "nanoda",
    "version": "0.4.31",
    "isa": "x86_64",
-   "qualification": "x86_64-only post-comment-scrub check",
+   "qualification": "x86_64-linux post-edit independent Rust kernel typecheck",
    "type_errors": 0,
-   "declarations": 4283,
-   "wall_s": 6.063,
+   "declarations": 5010,
+   "unpermitted_axiom_hard_error": true,
+   "wall_s": 13.297,
    "axioms_permitted": [
     "Classical.choice",
     "Quot.sound",
@@ -130,58 +126,197 @@
  },
  "replay_of_these_files": {
   "program": "verify.py --with-lean (offline fake-elan shim, 0555/0444 read-only tree from /)",
-  "qualification": "x86_64-only post-comment-scrub replay alongside settled Dual-ISA pre-scrub suites",
+  "qualification": "Settled post-edit Dual-ISA (x86_64-linux and aarch64-linux) bit-identical offline verification of the exact by-decide-free Version 2.0.0 public lean/ tree",
   "status": "complete",
   "missing": [],
   "runs": [
    {
     "isa": "x86_64",
-    "qualification": "x86_64-only post-comment-scrub local offline verification",
-    "date": "2026-12-29",
+    "qualification": "x86_64-linux post-edit Dual-ISA offline verification",
+    "date": "2026-12-30",
     "verdict": "PASS",
     "exit_code": 0,
     "files": "exact read-only files of lean/ (0555/0444)",
-    "sources_sha256_of_sums": "8a58263cca9e4d01cc4910c9dbffadf557aab5a372844a0e2c09f7015c6f50ea",
+    "sources_sha256_of_sums": "56214fa8a93fd0ff25a6f10b1acbe0aefa5b01a516d3ba4775c37f9bcfb4e8f6",
     "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
-    "theorems_audited": 152,
-    "axioms_sha256": "5fc5960c5f55cbf3c3b2bef000f166d2e05cb6c028fcf0b6eac549c4f3ee68a1",
+    "theorems_audited": 192,
+    "axioms_sha256": "3666b8012569446d57fb450e808615bfe577e2dd2907aa21e4e7c3b0912b81ea",
     "leanchecker_fresh_pass": true,
     "planted_false_refused": true,
     "corrupted_olean_refused": true,
-    "twins_accepted": "12/12",
-    "mutants_refused": "20/20",
-    "verify_all_controls_refused": "32/32",
-    "digest": "a2d21a26df63d8e79b2f605bbbb81d00a6337f212e9834feafe60387666ef410",
+    "twins_accepted": "14/14",
+    "mutants_refused": "24/24",
+    "verify_all_controls_refused": "38/38",
+    "digest": "f3bf1d67f21050f6f5f3a1a54893f33d41037053bf2bd57b62afb8edf42c9db9",
     "seconds": {
-     "build": 51.618,
-     "axioms": 0.252,
-     "leanchecker_fresh": 116.261,
-     "planted_control": 1.554,
-     "corrupt_olean_control": 0.607,
-     "mutants": 54.057
+     "build": 168.107,
+     "axioms": 0.245,
+     "leanchecker_fresh": 110.197,
+     "planted_control": 1.288,
+     "corrupt_olean_control": 0.844,
+     "mutants": 141.162
     },
-    "total_wall_s": 228.776
+    "total_wall_s": 425.555
+   },
+   {
+    "isa": "aarch64",
+    "qualification": "aarch64-linux post-edit Dual-ISA offline verification",
+    "date": "2026-12-30",
+    "verdict": "PASS",
+    "exit_code": 0,
+    "files": "exact read-only files of lean/ (0555/0444)",
+    "sources_sha256_of_sums": "56214fa8a93fd0ff25a6f10b1acbe0aefa5b01a516d3ba4775c37f9bcfb4e8f6",
+    "lean_version": "Lean (version 4.37.0, aarch64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+    "theorems_audited": 192,
+    "axioms_sha256": "3666b8012569446d57fb450e808615bfe577e2dd2907aa21e4e7c3b0912b81ea",
+    "leanchecker_fresh_pass": true,
+    "planted_false_refused": true,
+    "corrupted_olean_refused": true,
+    "twins_accepted": "14/14",
+    "mutants_refused": "24/24",
+    "verify_all_controls_refused": "38/38",
+    "digest": "f3bf1d67f21050f6f5f3a1a54893f33d41037053bf2bd57b62afb8edf42c9db9",
+    "seconds": {
+     "build": 196.545,
+     "axioms": 0.758,
+     "leanchecker_fresh": 145.18,
+     "planted_control": 6.724,
+     "corrupt_olean_control": 1.385,
+     "mutants": 83.095
+    },
+    "total_wall_s": 447.742
    }
   ]
  },
- "sources_sha256_of_sums_rule": "SHA-256 of sorted '<sha256>  ./<rel>\\n' lines over all 13 files in lean/",
- "sources_sha256_of_sums": "8a58263cca9e4d01cc4910c9dbffadf557aab5a372844a0e2c09f7015c6f50ea",
+ "sources_sha256_of_sums_rule": "SHA-256 of sorted '<sha256>  ./<rel>\\n' lines over all 27 files in lean/",
+ "sources_sha256_of_sums": "56214fa8a93fd0ff25a6f10b1acbe0aefa5b01a516d3ba4775c37f9bcfb4e8f6",
  "sources_sha256": {
-  "Audit.lean": "0072509f881bd8a185899ef20279fbd3ef55d0280481c5c9712435e3b8b30847",
+  "Audit.lean": "6cf498d8e79f917235bec43224275b487e2189003aca6ea989cadcd4b0d51432",
+  "HypercubeAltitude.lean": "e3c03c3a60e7cddd70bea82aba9d91ec91eccecd88734d4d88d4c30a1e7b1c10",
   "HypercubeAltitude/Barriers.lean": "1d1ebb51c97769b88f3632d3779bad9fdc96fd042e1c4c0bff6c6ab07ecef86e",
+  "HypercubeAltitude/Charge.lean": "457bd8a2f63bee20fff8b0f3824ca584be3abcf1fcbb19cdb30167cdd8f8f4ea",
   "HypercubeAltitude/ExactQ6.lean": "888454e53b1ba4c28824151d64aa30d65d79525ba0d4dfd0b5fe8d6f3b867149",
+  "HypercubeAltitude/ExactQ8.lean": "372e6017495ea72abc5bc06b47ad11eaf02f6a34933bcfc19fceb0385cc2939e",
+  "HypercubeAltitude/FarkasResolution.lean": "2e5c500a215456626c2abbfc510a83223097d4804c06e4d8d094be2c509b05d5",
+  "HypercubeAltitude/ForkBridge.lean": "43d7651c5efd210da1ac89e66e5a3cf865fc664c655779c57438ca8ce133e33c",
+  "HypercubeAltitude/ForkBudget.lean": "5ef9f07fc4152f808b8c7b20b542310b3f352573763f1d79813d63831a85b8a6",
+  "HypercubeAltitude/ForkCoverage.lean": "2edd9431a2cc69aa0707b368b70e7aa85a5ac7463fcf936c08322841b31da420",
+  "HypercubeAltitude/ForkData.lean": "83e627570394ce3b1e1d540e4687d3c9682728888ba55e576bb924cbd7574e53",
+  "HypercubeAltitude/ForkMatrix.lean": "9e35af14a4d64a547e2e52df38198acef43c4a898e8a741495dfdc2f2a14ae21",
+  "HypercubeAltitude/ForkNumbers.lean": "dc1c2ed2e33dcf39c35a68a111d7fee720ffa202359b705f150745646712c451",
+  "HypercubeAltitude/ForkSpec.lean": "52800e7185fb6a099bebbcbfbcac1ed78086b958c40e8d17fded390efeb15471",
+  "HypercubeAltitude/ForkTable.lean": "d1ea902d1d8a24bc0c0bf4788b508effeefeb49c8e1199827cb3a93863055786",
+  "HypercubeAltitude/ForkTree.lean": "0f92c63c324b14c7e2f3bed8e5395c27fc247763dce7f1aa29e66ae1c2736d6a",
   "HypercubeAltitude/Graph.lean": "db510ed8da84f99e25662a691b7fdc4671580282649da99678c78ecb54c2d9ce",
   "HypercubeAltitude/Harper.lean": "c5a8ede16fe5b99230a8dba1514f01c1c88e04b21fc2e2d8150d605785d6f945",
   "HypercubeAltitude/Hypercube.lean": "a4d1519e54da86a1ad2253735d463008b009b84af1e5a075a82e9efc7c30f9da",
+  "HypercubeAltitude/LastEdge.lean": "ef646ca7d66433c08c2d40dcafe8b84a0914c0241a6f01fe768401798c49d249",
+  "HypercubeAltitude/OrderedFlower.lean": "367a9148342d3a931151b20d73f5701bbe11b1af46ab29e5865386ed310d33c5",
   "HypercubeAltitude/Pedestrian.lean": "ad23d2da65906ebded769d817ca22450ee323948b3059956ae8f4aee06c45a0b",
   "HypercubeAltitude/UpperBounds.lean": "7dd69c1785bf9532e5de1996e3ed04d81a45de3402fa6237130564dc407e36b2",
   "HypercubeAltitude/ZeroSlackQ9.lean": "7af286015d227ddbc1f75f3f182214be0cae2e765a1b9928737583d95eac6aa4",
-  "HypercubeAltitude.lean": "b729c864a5a01689b3c49ac98dcd3ac1bff576adeab25cfe154b3931caacfb70",
   "lake-manifest.json": "de86f7bbf0e7139dba41667bb9ca40403a702d3780e252daa07d0b53b95ca685",
   "lakefile.toml": "d343257e3765ded84d78d6a2a768ccf8a0c690f78f33a573fcac94a383bff713",
   "lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e"
  },
  "axioms": {
+  "ExactCert.FarkasResolution.appendRes": [
+   "Quot.sound",
+   "propext"
+  ],
+  "ExactCert.FarkasResolution.chain": [
+   "Quot.sound",
+   "propext"
+  ],
+  "ExactCert.FarkasResolution.checks": [],
+  "ExactCert.FarkasResolution.concrete": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "ExactCert.FarkasResolution.dotZero": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "ExactCert.FarkasResolution.emptyClause": [
+   "Quot.sound",
+   "propext"
+  ],
+  "ExactCert.FarkasResolution.farkas": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "ExactCert.FarkasResolution.linear": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "ExactCert.FarkasResolution.mono": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "ExactCert.FarkasResolution.signs": [
+   "Classical.choice",
+   "propext"
+  ],
+  "ExactCert.FarkasResolution.transpose": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.Fork.budget_of_table": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.Fork.charge_bridge": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.Fork.checked8": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.Fork.left_eq_of_sig_eq": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.Fork.length_eq_of_sig_eq": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.Fork.matrix8": [
+   "propext"
+  ],
+  "HypercubeAltitude.Fork.ps8_eq": [],
+  "HypercubeAltitude.Fork.right_eq_of_sig_eq": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.Fork.sig_drop_eq_of_sig_eq": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.Fork.sig_take_eq_of_sig_eq": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.Fork.sums8": [],
+  "HypercubeAltitude.Fork.verify_sound": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
   "HypercubeAltitude.SimpleGraph.isK23Free_of_two_common_nbrs": [],
   "HypercubeAltitude.SimpleGraph.sum_deg_eq_two_edgeCount": [
    "Classical.choice",
@@ -265,7 +400,17 @@
    "Quot.sound",
    "propext"
   ],
+  "HypercubeAltitude.altitude_q12_ge_7": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
   "HypercubeAltitude.altitude_q13_ge_7": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.altitude_q17_ge_8": [
    "Classical.choice",
    "Quot.sound",
    "propext"
@@ -281,6 +426,11 @@
    "propext"
   ],
   "HypercubeAltitude.altitude_q1_exact": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.altitude_q21_ge_10": [
    "Classical.choice",
    "Quot.sound",
    "propext"
@@ -335,6 +485,16 @@
    "Quot.sound",
    "propext"
   ],
+  "HypercubeAltitude.altitude_q8_exact": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.altitude_q8_ge_6": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
   "HypercubeAltitude.altitude_q9_bracket": [
    "Classical.choice",
    "Quot.sound",
@@ -350,7 +510,22 @@
    "Quot.sound",
    "propext"
   ],
+  "HypercubeAltitude.altitude_qd_ge_6_of_ge_8": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
   "HypercubeAltitude.altitude_qd_ge_6_of_ge_9": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.altitude_qd_harper_last_edge": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.altitude_qd_harper_last_edge_infinite": [
    "Classical.choice",
    "Quot.sound",
    "propext"
@@ -498,6 +673,11 @@
    "Quot.sound",
    "propext"
   ],
+  "HypercubeAltitude.eliminate_degree": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
   "HypercubeAltitude.eq_of_all_bitAt_eq": [
    "Classical.choice",
    "Quot.sound",
@@ -553,6 +733,11 @@
    "Quot.sound",
    "propext"
   ],
+  "HypercubeAltitude.extend_edge_list": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
   "HypercubeAltitude.finList_nodup": [
    "Classical.choice",
    "Quot.sound",
@@ -603,6 +788,16 @@
    "Quot.sound",
    "propext"
   ],
+  "HypercubeAltitude.flower_stepKeys_nodup": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.fork_degree_bound": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
   "HypercubeAltitude.gkInit_inv": [
    "Quot.sound",
    "propext"
@@ -616,6 +811,21 @@
    "propext"
   ],
   "HypercubeAltitude.gkStep_inv": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.gk_charge": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.gk_cube_trail_cap": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.harperZeta_jump_four_mul_add_three": [
    "Classical.choice",
    "Quot.sound",
    "propext"
@@ -691,6 +901,11 @@
    "propext"
   ],
   "HypercubeAltitude.mem_sortedEdges": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.ordered_flower": [
    "Classical.choice",
    "Quot.sound",
    "propext"
@@ -772,6 +987,11 @@
   ],
   "HypercubeAltitude.popcount_zero": [],
   "HypercubeAltitude.pow2_pos": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "HypercubeAltitude.q8_no_trail_cap_six": [
    "Classical.choice",
    "Quot.sound",
    "propext"

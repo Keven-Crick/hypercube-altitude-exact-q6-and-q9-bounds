@@ -1,10 +1,13 @@
+import HypercubeAltitude.ExactQ8
+import HypercubeAltitude.OrderedFlower
+import HypercubeAltitude.LastEdge
 import HypercubeAltitude
 
 /-!
-# 100% Axiom Audit for `HypercubeAltitude` (`152/152` Public Theorems)
+# 100% Axiom Audit for `HypercubeAltitude` (`192` Public Theorems: `152` Inherited + `11` `ExactCert.FarkasResolution` + `29` New)
 
 Author: Keven Crick
-Pure-`Init` Lean `4.37.0` (`import Init`, zero Mathlib, zero `sorry`/`axiom`/`native_decide`/`unsafe`).
+Pure-`Init` Lean `4.37.0` (`import Init`, zero Mathlib, zero `sorry`/`axiom`/`native_decide`/`bv_decide`/`by decide`/`unsafe`).
 -/
 
 -- Graph.lean
@@ -174,3 +177,43 @@ Pure-`Init` Lean `4.37.0` (`import Init`, zero Mathlib, zero `sorry`/`axiom`/`na
 #print axioms HypercubeAltitude.flower_no_simple_7path
 #print axioms HypercubeAltitude.single_trail_wall_k7
 #print axioms HypercubeAltitude.class_ordering_linear_barrier
+#print axioms HypercubeAltitude.altitude_qd_harper_last_edge
+#print axioms HypercubeAltitude.harperZeta_jump_four_mul_add_three
+#print axioms HypercubeAltitude.altitude_qd_harper_last_edge_infinite
+#print axioms HypercubeAltitude.altitude_q12_ge_7
+#print axioms HypercubeAltitude.altitude_q17_ge_8
+#print axioms HypercubeAltitude.altitude_q21_ge_10
+#print axioms HypercubeAltitude.extend_edge_list
+#print axioms HypercubeAltitude.flower_stepKeys_nodup
+#print axioms HypercubeAltitude.ordered_flower
+#print axioms HypercubeAltitude.gk_charge
+#print axioms HypercubeAltitude.gk_cube_trail_cap
+#print axioms HypercubeAltitude.q8_no_trail_cap_six
+#print axioms ExactCert.FarkasResolution.checks
+#print axioms ExactCert.FarkasResolution.signs
+#print axioms ExactCert.FarkasResolution.appendRes
+#print axioms ExactCert.FarkasResolution.chain
+#print axioms ExactCert.FarkasResolution.emptyClause
+#print axioms ExactCert.FarkasResolution.linear
+#print axioms ExactCert.FarkasResolution.dotZero
+#print axioms ExactCert.FarkasResolution.transpose
+#print axioms ExactCert.FarkasResolution.mono
+#print axioms ExactCert.FarkasResolution.farkas
+#print axioms ExactCert.FarkasResolution.concrete
+#print axioms HypercubeAltitude.Fork.charge_bridge
+#print axioms HypercubeAltitude.Fork.length_eq_of_sig_eq
+#print axioms HypercubeAltitude.Fork.sig_take_eq_of_sig_eq
+#print axioms HypercubeAltitude.Fork.sig_drop_eq_of_sig_eq
+#print axioms HypercubeAltitude.Fork.left_eq_of_sig_eq
+#print axioms HypercubeAltitude.Fork.right_eq_of_sig_eq
+#print axioms HypercubeAltitude.Fork.budget_of_table
+#print axioms HypercubeAltitude.Fork.verify_sound
+#print axioms HypercubeAltitude.Fork.checked8
+#print axioms HypercubeAltitude.Fork.matrix8
+#print axioms HypercubeAltitude.Fork.ps8_eq
+#print axioms HypercubeAltitude.Fork.sums8
+#print axioms HypercubeAltitude.fork_degree_bound
+#print axioms HypercubeAltitude.eliminate_degree
+#print axioms HypercubeAltitude.altitude_qd_ge_6_of_ge_8
+#print axioms HypercubeAltitude.altitude_q8_ge_6
+#print axioms HypercubeAltitude.altitude_q8_exact

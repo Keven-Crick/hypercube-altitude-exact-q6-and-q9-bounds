@@ -1,5 +1,5 @@
 {
- "about": "Deterministic exact-integer targets cross-checked by verify_all.py (zero floating-point arithmetic).",
+ "about": "Deterministic exact-integer targets cross-checked by verify_all.py for Version 2.0.0 (zero floating-point arithmetic).",
  "hart_superadd_0_to_64": {
   "limit": 64,
   "pairs_checked": 4225,
@@ -40,6 +40,7 @@
    "kulamarva_ub": 0,
    "desilva_thm5_lb": 0,
    "desilva_harper_exact_lb": 0,
+   "v1_lb": 0,
    "our_lb": 0,
    "our_ub": 0,
    "exact": true,
@@ -51,6 +52,7 @@
    "kulamarva_ub": 1,
    "desilva_thm5_lb": 1,
    "desilva_harper_exact_lb": 1,
+   "v1_lb": 1,
    "our_lb": 1,
    "our_ub": 1,
    "exact": true,
@@ -62,6 +64,7 @@
    "kulamarva_ub": 2,
    "desilva_thm5_lb": 2,
    "desilva_harper_exact_lb": 2,
+   "v1_lb": 2,
    "our_lb": 2,
    "our_ub": 2,
    "exact": true,
@@ -73,6 +76,7 @@
    "kulamarva_ub": 3,
    "desilva_thm5_lb": 2,
    "desilva_harper_exact_lb": 3,
+   "v1_lb": 3,
    "our_lb": 3,
    "our_ub": 3,
    "exact": true,
@@ -84,6 +88,7 @@
    "kulamarva_ub": 3,
    "desilva_thm5_lb": 2,
    "desilva_harper_exact_lb": 3,
+   "v1_lb": 3,
    "our_lb": 3,
    "our_ub": 3,
    "exact": true,
@@ -95,6 +100,7 @@
    "kulamarva_ub": 4,
    "desilva_thm5_lb": 3,
    "desilva_harper_exact_lb": 3,
+   "v1_lb": 4,
    "our_lb": 4,
    "our_ub": 4,
    "exact": true,
@@ -106,6 +112,7 @@
    "kulamarva_ub": 5,
    "desilva_thm5_lb": 3,
    "desilva_harper_exact_lb": 4,
+   "v1_lb": 5,
    "our_lb": 5,
    "our_ub": 5,
    "exact": true,
@@ -117,6 +124,7 @@
    "kulamarva_ub": 6,
    "desilva_thm5_lb": 3,
    "desilva_harper_exact_lb": 5,
+   "v1_lb": 5,
    "our_lb": 5,
    "our_ub": 6,
    "exact": false,
@@ -128,9 +136,10 @@
    "kulamarva_ub": 6,
    "desilva_thm5_lb": 3,
    "desilva_harper_exact_lb": 5,
-   "our_lb": 5,
+   "v1_lb": 5,
+   "our_lb": 6,
    "our_ub": 6,
-   "exact": false,
+   "exact": true,
    "zero_slack_k": null
   },
   {
@@ -139,6 +148,7 @@
    "kulamarva_ub": 7,
    "desilva_thm5_lb": 3,
    "desilva_harper_exact_lb": 5,
+   "v1_lb": 6,
    "our_lb": 6,
    "our_ub": 7,
    "exact": false,
@@ -150,6 +160,7 @@
    "kulamarva_ub": 8,
    "desilva_thm5_lb": 4,
    "desilva_harper_exact_lb": 6,
+   "v1_lb": 6,
    "our_lb": 6,
    "our_ub": 8,
    "exact": false,
@@ -161,6 +172,7 @@
    "kulamarva_ub": 9,
    "desilva_thm5_lb": 4,
    "desilva_harper_exact_lb": 6,
+   "v1_lb": 6,
    "our_lb": 6,
    "our_ub": 9,
    "exact": false,
@@ -172,7 +184,8 @@
    "kulamarva_ub": 9,
    "desilva_thm5_lb": 4,
    "desilva_harper_exact_lb": 6,
-   "our_lb": 6,
+   "v1_lb": 6,
+   "our_lb": 7,
    "our_ub": 9,
    "exact": false,
    "zero_slack_k": 7
@@ -183,6 +196,7 @@
    "kulamarva_ub": 10,
    "desilva_thm5_lb": 4,
    "desilva_harper_exact_lb": 7,
+   "v1_lb": 7,
    "our_lb": 7,
    "our_ub": 10,
    "exact": false,
@@ -194,6 +208,7 @@
    "kulamarva_ub": 11,
    "desilva_thm5_lb": 4,
    "desilva_harper_exact_lb": 7,
+   "v1_lb": 7,
    "our_lb": 7,
    "our_ub": 11,
    "exact": false,
@@ -205,6 +220,7 @@
    "kulamarva_ub": 12,
    "desilva_thm5_lb": 4,
    "desilva_harper_exact_lb": 7,
+   "v1_lb": 7,
    "our_lb": 7,
    "our_ub": 12,
    "exact": false,
@@ -216,6 +232,7 @@
    "kulamarva_ub": 12,
    "desilva_thm5_lb": 4,
    "desilva_harper_exact_lb": 7,
+   "v1_lb": 7,
    "our_lb": 7,
    "our_ub": 12,
    "exact": false,
@@ -227,7 +244,8 @@
    "kulamarva_ub": 13,
    "desilva_thm5_lb": 5,
    "desilva_harper_exact_lb": 7,
-   "our_lb": 7,
+   "v1_lb": 7,
+   "our_lb": 8,
    "our_ub": 13,
    "exact": false,
    "zero_slack_k": 8
@@ -238,6 +256,7 @@
    "kulamarva_ub": 14,
    "desilva_thm5_lb": 5,
    "desilva_harper_exact_lb": 8,
+   "v1_lb": 8,
    "our_lb": 8,
    "our_ub": 14,
    "exact": false,
@@ -249,6 +268,7 @@
    "kulamarva_ub": 15,
    "desilva_thm5_lb": 5,
    "desilva_harper_exact_lb": 9,
+   "v1_lb": 9,
    "our_lb": 9,
    "our_ub": 15,
    "exact": false,
@@ -260,6 +280,7 @@
    "kulamarva_ub": 15,
    "desilva_thm5_lb": 5,
    "desilva_harper_exact_lb": 9,
+   "v1_lb": 9,
    "our_lb": 9,
    "our_ub": 15,
    "exact": false,
@@ -271,7 +292,8 @@
    "kulamarva_ub": 16,
    "desilva_thm5_lb": 5,
    "desilva_harper_exact_lb": 9,
-   "our_lb": 9,
+   "v1_lb": 9,
+   "our_lb": 10,
    "our_ub": 16,
    "exact": false,
    "zero_slack_k": 10
@@ -282,10 +304,113 @@
    "kulamarva_ub": 17,
    "desilva_thm5_lb": 5,
    "desilva_harper_exact_lb": 10,
+   "v1_lb": 10,
    "our_lb": 10,
    "our_ub": 17,
    "exact": false,
    "zero_slack_k": null
+  }
+ ],
+ "centred_charge_q8": {
+  "ordinary_words": 77,
+  "centred_fork_nodes": 907,
+  "six_path_kill_leaves": 3130,
+  "relation_pairs": 538,
+  "ports": 500,
+  "ordered_port_pairs_total": 250000,
+  "compatible_ordered_pairs": 77972,
+  "tight_pairs_at_64": 6897,
+  "min_compatible_pair_charge": 64,
+  "max_word_charge": 255,
+  "degree_bound_lhs_coeff": 32,
+  "degree_bound_rhs": 255,
+  "farkas_multipliers": [
+   1,
+   32
+  ],
+  "farkas_dot_rhs_at_d8": -1,
+  "exact_q8_altitude": 6
+ },
+ "last_edge_thresholds_k3_to_10": [
+  {
+   "k": 3,
+   "popcount_k": 2,
+   "zeta_k": 2,
+   "zeta_k_plus_1": 4,
+   "B_k": 2,
+   "B_k_plus_1": 5,
+   "applies_last_edge": true,
+   "implied_lb": 4
+  },
+  {
+   "k": 4,
+   "popcount_k": 1,
+   "zeta_k": 4,
+   "zeta_k_plus_1": 5,
+   "B_k": 5,
+   "B_k_plus_1": 6,
+   "applies_last_edge": false,
+   "implied_lb": null
+  },
+  {
+   "k": 5,
+   "popcount_k": 2,
+   "zeta_k": 5,
+   "zeta_k_plus_1": 7,
+   "B_k": 6,
+   "B_k_plus_1": 9,
+   "applies_last_edge": true,
+   "implied_lb": 6
+  },
+  {
+   "k": 6,
+   "popcount_k": 2,
+   "zeta_k": 7,
+   "zeta_k_plus_1": 9,
+   "B_k": 9,
+   "B_k_plus_1": 12,
+   "applies_last_edge": true,
+   "implied_lb": 7
+  },
+  {
+   "k": 7,
+   "popcount_k": 3,
+   "zeta_k": 9,
+   "zeta_k_plus_1": 12,
+   "B_k": 12,
+   "B_k_plus_1": 17,
+   "applies_last_edge": true,
+   "implied_lb": 8
+  },
+  {
+   "k": 8,
+   "popcount_k": 1,
+   "zeta_k": 12,
+   "zeta_k_plus_1": 13,
+   "B_k": 17,
+   "B_k_plus_1": 18,
+   "applies_last_edge": false,
+   "implied_lb": null
+  },
+  {
+   "k": 9,
+   "popcount_k": 2,
+   "zeta_k": 13,
+   "zeta_k_plus_1": 15,
+   "B_k": 18,
+   "B_k_plus_1": 21,
+   "applies_last_edge": true,
+   "implied_lb": 10
+  },
+  {
+   "k": 10,
+   "popcount_k": 2,
+   "zeta_k": 15,
+   "zeta_k_plus_1": 17,
+   "B_k": 21,
+   "B_k_plus_1": 24,
+   "applies_last_edge": true,
+   "implied_lb": 11
   }
  ],
  "bipartite_k23free_trail_rigidity": {
@@ -477,42 +602,72 @@
   "proper": true,
   "max_inc_path": 3
  },
- "flower_barrier_m1_to_6": [
+ "ordered_flower_m1_to_6": [
   {
    "m": 1,
    "walk_vertices": 5,
    "trail_edges": 4,
-   "max_simple_path": 3
+   "distinct_unoriented_edges": 4,
+   "initial_ranks": [
+    0,
+    3
+   ],
+   "max_simple_path_initial_segment": 3
   },
   {
    "m": 2,
    "walk_vertices": 9,
    "trail_edges": 8,
-   "max_simple_path": 6
+   "distinct_unoriented_edges": 8,
+   "initial_ranks": [
+    0,
+    7
+   ],
+   "max_simple_path_initial_segment": 6
   },
   {
    "m": 3,
    "walk_vertices": 13,
    "trail_edges": 12,
-   "max_simple_path": 6
+   "distinct_unoriented_edges": 12,
+   "initial_ranks": [
+    0,
+    11
+   ],
+   "max_simple_path_initial_segment": 6
   },
   {
    "m": 4,
    "walk_vertices": 17,
    "trail_edges": 16,
-   "max_simple_path": 6
+   "distinct_unoriented_edges": 16,
+   "initial_ranks": [
+    0,
+    15
+   ],
+   "max_simple_path_initial_segment": 6
   },
   {
    "m": 5,
    "walk_vertices": 21,
    "trail_edges": 20,
-   "max_simple_path": 6
+   "distinct_unoriented_edges": 20,
+   "initial_ranks": [
+    0,
+    19
+   ],
+   "max_simple_path_initial_segment": 6
   },
   {
    "m": 6,
    "walk_vertices": 25,
    "trail_edges": 24,
-   "max_simple_path": 6
+   "distinct_unoriented_edges": 24,
+   "initial_ranks": [
+    0,
+    23
+   ],
+   "max_simple_path_initial_segment": 6
   }
  ],
  "class_ordering_barrier_checks": [
@@ -558,5 +713,23 @@
    "guaranteed_lb": 6,
    "min_witness_len": 6
   }
- ]
+ ],
+ "auxiliary_cpp_diagnostics_outside_lean_tcb": {
+  "product_cpp_q8_edges": 1024,
+  "product_cpp_q8_states": 57600,
+  "product_cpp_q8_arcs": 57344,
+  "product_cpp_q8_paths_by_length": [
+   256,
+   2048,
+   7168,
+   14336,
+   17408,
+   12288,
+   4096
+  ],
+  "product_cpp_q8_dag_mutants_rejected": 7,
+  "rounds_cpp_q7_seven_rounds_sat": false,
+  "rounds_cpp_q7_dfs_nodes": 5255,
+  "unrestricted_q7_status": "OPEN in {5, 6}"
+ }
 }

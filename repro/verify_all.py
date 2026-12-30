@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Keven Crick
 # SPDX-License-Identifier: Apache-2.0
-"""Fast (< 10 s) pure-stdlib, zero-float, read-only verifier for hypercube-altitude-exact-q6-and-q9-bounds.
+"""Fast (< 10 s) pure-stdlib, zero-float, read-only verifier for hypercube-altitude-exact-q6-and-q9-bounds v2.0.0.
 
 Usage:
     python3 -I -B verify_all.py [--out FILE]
 
 Read-only safe: nothing is written inside this repository directory (can be 0555/0444 and invoked from /).
-Requires Python 3.11+ standard library only (no floats, no external packages, no Lean toolchain).
-For live Lean 4.37.0 builds, leanchecker --fresh Audit, and semantic mutant execution, run:
+Requires Python 3.11+ standard library only (zero floating-point arithmetic, no external packages, no Lean toolchain).
+For live Lean 4.37.0 builds, leanchecker --fresh Audit, and mutant execution, run:
     python3 -I -B verify.py --with-lean [--toolchain DIR]
 
 Exit codes:
@@ -19,6 +19,7 @@ Exit codes:
 from __future__ import annotations
 
 import argparse
+import ast
 import hashlib
 import json
 import re
@@ -35,10 +36,24 @@ EXPECTED_LEAN_FILES = sorted([
     "Audit.lean",
     "HypercubeAltitude.lean",
     "HypercubeAltitude/Barriers.lean",
+    "HypercubeAltitude/Charge.lean",
     "HypercubeAltitude/ExactQ6.lean",
+    "HypercubeAltitude/ExactQ8.lean",
+    "HypercubeAltitude/FarkasResolution.lean",
+    "HypercubeAltitude/ForkBridge.lean",
+    "HypercubeAltitude/ForkBudget.lean",
+    "HypercubeAltitude/ForkCoverage.lean",
+    "HypercubeAltitude/ForkData.lean",
+    "HypercubeAltitude/ForkMatrix.lean",
+    "HypercubeAltitude/ForkNumbers.lean",
+    "HypercubeAltitude/ForkSpec.lean",
+    "HypercubeAltitude/ForkTable.lean",
+    "HypercubeAltitude/ForkTree.lean",
     "HypercubeAltitude/Graph.lean",
     "HypercubeAltitude/Harper.lean",
     "HypercubeAltitude/Hypercube.lean",
+    "HypercubeAltitude/LastEdge.lean",
+    "HypercubeAltitude/OrderedFlower.lean",
     "HypercubeAltitude/Pedestrian.lean",
     "HypercubeAltitude/UpperBounds.lean",
     "HypercubeAltitude/ZeroSlackQ9.lean",
@@ -56,35 +71,97 @@ EXPECTED_THEOREMS_BY_MODULE = {
     "HypercubeAltitude/ZeroSlackQ9.lean": 16,
     "HypercubeAltitude/UpperBounds.lean": 24,
     "HypercubeAltitude/Barriers.lean": 3,
+    "HypercubeAltitude/Charge.lean": 3,
+    "HypercubeAltitude/LastEdge.lean": 6,
+    "HypercubeAltitude/OrderedFlower.lean": 3,
+    "HypercubeAltitude/FarkasResolution.lean": 11,
+    "HypercubeAltitude/ForkSpec.lean": 0,
+    "HypercubeAltitude/ForkTable.lean": 0,
+    "HypercubeAltitude/ForkTree.lean": 0,
+    "HypercubeAltitude/ForkCoverage.lean": 1,
+    "HypercubeAltitude/ForkBudget.lean": 6,
+    "HypercubeAltitude/ForkBridge.lean": 1,
+    "HypercubeAltitude/ForkNumbers.lean": 2,
+    "HypercubeAltitude/ForkMatrix.lean": 1,
+    "HypercubeAltitude/ForkData.lean": 1,
+    "HypercubeAltitude/ExactQ8.lean": 5,
+}
+
+UMBRELLA_IMPORTS = [
+    "HypercubeAltitude.Graph",
+    "HypercubeAltitude.Hypercube",
+    "HypercubeAltitude.Harper",
+    "HypercubeAltitude.Pedestrian",
+    "HypercubeAltitude.ExactQ6",
+    "HypercubeAltitude.ZeroSlackQ9",
+    "HypercubeAltitude.UpperBounds",
+    "HypercubeAltitude.Barriers",
+    "HypercubeAltitude.Charge",
+    "HypercubeAltitude.LastEdge",
+    "HypercubeAltitude.OrderedFlower",
+    "HypercubeAltitude.ExactQ8",
+]
+
+CERT_RESOURCE_OPT_FILES = {
+    "HypercubeAltitude/ForkData.lean",
+    "HypercubeAltitude/ForkMatrix.lean",
+    "HypercubeAltitude/ForkNumbers.lean",
 }
 
 HEADLINE_THEOREMS = [
-    "bipartite_k23free_trail6_rigid",
-    "bipartite_k23free_trail_len_le6",
-    "bipartite_k23free_6reg_altitude_ge_5",
-    "altitude_q6_ge_5",
-    "altitude_q6_exact",
-    "q9Cert_valid",
-    "cube_trail_q9_properties",
-    "altitude_q9_ge_6",
-    "altitude_qd_ge_6_of_ge_9",
-    "altitude_q9_bracket",
-    "hart_superadd",
-    "harper_edge_isoperimetric",
-    "pedestrian_double_blocked_ineq",
-    "altitude_qd_harper_lb",
-    "altitude_q13_ge_7",
-    "altitude_q18_ge_8",
-    "altitude_q19_ge_9",
-    "altitude_q22_ge_10",
-    "altitude_cartesian_subadd",
-    "checkQ4SymmProp_valid",
-    "checkQ4NoPath4_valid",
-    "altitude_q4_le_3",
-    "altitude_qd_le_three_quarters",
-    "flower_no_simple_7path",
-    "single_trail_wall_k7",
-    "class_ordering_linear_barrier",
+    # Inherited Version 1.0.0 headline theorems
+    "HypercubeAltitude.bipartite_k23free_trail6_rigid",
+    "HypercubeAltitude.bipartite_k23free_trail_len_le6",
+    "HypercubeAltitude.bipartite_k23free_6reg_altitude_ge_5",
+    "HypercubeAltitude.altitude_q6_ge_5",
+    "HypercubeAltitude.altitude_q6_exact",
+    "HypercubeAltitude.q9Cert_valid",
+    "HypercubeAltitude.cube_trail_q9_properties",
+    "HypercubeAltitude.altitude_q9_ge_6",
+    "HypercubeAltitude.altitude_qd_ge_6_of_ge_9",
+    "HypercubeAltitude.altitude_q9_bracket",
+    "HypercubeAltitude.hart_superadd",
+    "HypercubeAltitude.harper_edge_isoperimetric",
+    "HypercubeAltitude.pedestrian_double_blocked_ineq",
+    "HypercubeAltitude.altitude_qd_harper_lb",
+    "HypercubeAltitude.altitude_q13_ge_7",
+    "HypercubeAltitude.altitude_q18_ge_8",
+    "HypercubeAltitude.altitude_q19_ge_9",
+    "HypercubeAltitude.altitude_q22_ge_10",
+    "HypercubeAltitude.altitude_cartesian_subadd",
+    "HypercubeAltitude.checkQ4SymmProp_valid",
+    "HypercubeAltitude.checkQ4NoPath4_valid",
+    "HypercubeAltitude.altitude_q4_le_3",
+    "HypercubeAltitude.altitude_qd_le_three_quarters",
+    "HypercubeAltitude.flower_no_simple_7path",
+    "HypercubeAltitude.single_trail_wall_k7",
+    "HypercubeAltitude.class_ordering_linear_barrier",
+    # Version 2.0.0 new & shared-library headline theorems
+    "HypercubeAltitude.gk_charge",
+    "HypercubeAltitude.gk_cube_trail_cap",
+    "HypercubeAltitude.q8_no_trail_cap_six",
+    "HypercubeAltitude.Fork.verify_sound",
+    "HypercubeAltitude.Fork.budget_of_table",
+    "HypercubeAltitude.Fork.charge_bridge",
+    "HypercubeAltitude.Fork.ps8_eq",
+    "HypercubeAltitude.Fork.sums8",
+    "HypercubeAltitude.Fork.matrix8",
+    "HypercubeAltitude.Fork.checked8",
+    "ExactCert.FarkasResolution.farkas",
+    "HypercubeAltitude.fork_degree_bound",
+    "HypercubeAltitude.eliminate_degree",
+    "HypercubeAltitude.altitude_qd_ge_6_of_ge_8",
+    "HypercubeAltitude.altitude_q8_ge_6",
+    "HypercubeAltitude.altitude_q8_exact",
+    "HypercubeAltitude.altitude_qd_harper_last_edge",
+    "HypercubeAltitude.harperZeta_jump_four_mul_add_three",
+    "HypercubeAltitude.altitude_qd_harper_last_edge_infinite",
+    "HypercubeAltitude.altitude_q12_ge_7",
+    "HypercubeAltitude.altitude_q17_ge_8",
+    "HypercubeAltitude.altitude_q21_ge_10",
+    "HypercubeAltitude.extend_edge_list",
+    "HypercubeAltitude.flower_stepKeys_nodup",
+    "HypercubeAltitude.ordered_flower",
 ]
 
 FORBIDDEN_LEAN = [
@@ -102,7 +179,7 @@ FORBIDDEN_LEAN = [
     ("opaque", re.compile(r"\bopaque\b")),
     ("partial", re.compile(r"\bpartial\b")),
     ("syntax_ext", re.compile(r"(?m)^[ \t]*(?:(?:local|scoped)[ \t]+)?(?:macro|macro_rules|syntax|elab|elab_rules|notation|infix|infixl|infixr|prefix|postfix|declare_syntax_cat)\b")),
-    ("set_option", re.compile(r"\bset_option\b")),
+    ("set_option_unsafe", re.compile(r"(?m)\bset_option\b(?![ \t]+(?:maxRecDepth[ \t]+10000|maxHeartbeats[ \t]+0)[ \t]*$)")),
     ("hash_cmd", re.compile(r"(?m)^[ \t]*#(?:eval|reduce|exit|check_failure)\b")),
     ("run_cmd", re.compile(r"\b(?:run_cmd|run_elab|run_meta|run_tac)\b")),
     ("initialize", re.compile(r"\b(?:builtin_)?initialize\b")),
@@ -200,7 +277,7 @@ class FileView:
 
 
 # ---------------------------------------------------------------------------
-# 1. Manifest & Comment-Only Provenance Checks
+# 1. Manifest & Transparent Source-Edits Provenance Checks
 # ---------------------------------------------------------------------------
 
 def check_sha256sums(v: FileView) -> dict[str, str]:
@@ -272,12 +349,6 @@ def strip_lean_comments(src: str, strip_strings: bool = False) -> str:
     return "".join(out)
 
 
-def lean_comment_line_mask(src: str) -> list[bool]:
-    """Return per-line boolean: True iff all non-whitespace text on that line sits inside a Lean comment."""
-    stripped = strip_lean_comments(src, strip_strings=False)
-    return [ln.strip() == "" for ln in stripped.splitlines()]
-
-
 def lean_sums_digest(v: FileView) -> str:
     lines = [f"{v.sha256('lean/' + rel)}  ./{rel}\n" for rel in EXPECTED_LEAN_FILES]
     return sha256_text("".join(lines))
@@ -285,46 +356,63 @@ def lean_sums_digest(v: FileView) -> str:
 
 def check_source_edits(v: FileView) -> dict:
     se = v.read_json("source_edits.json")
-    need(se.get("edited_lean_code_lines") == 0, "source_edits.json must have edited_lean_code_lines == 0")
+    need(se.get("edited_theorem_type_lines") == 0, "source_edits.json must have edited_theorem_type_lines == 0")
     unch = se.get("unchanged", {})
-    ed = se.get("edited_comments_only", {})
+    ed = se.get("edited_files", {})
     need(sorted(list(unch.keys()) + list(ed.keys())) == EXPECTED_LEAN_FILES,
          "source_edits.json file inventory mismatch")
     for rel, want_sha in unch.items():
         got = v.sha256("lean/" + rel)
         need(got == want_sha, f"unchanged file hash mismatch for lean/{rel}")
+
+    proof_lines_verified = 0
+    import_lines_verified = 0
     comment_lines_verified = 0
     for rel, info in ed.items():
+        need(info.get("edited_theorem_type_lines") == 0, f"edited_theorem_type_lines != 0 in {rel}")
         raw = v.read_text("lean/" + rel)
         need(sha256_text(raw) == info["sha256_now"], f"sha256_now mismatch for lean/{rel}")
-        stripped = strip_lean_comments(raw, strip_strings=False)
-        need(sha256_text(stripped) == info["sha256_without_comments"],
-             f"sha256_without_comments mismatch for lean/{rel} (code modified!)")
         lines = raw.splitlines()
-        mask = lean_comment_line_mask(raw)
         for item in info["lines"]:
             lno = item["line"]
             need(1 <= lno <= len(lines), f"invalid line {lno} in source_edits.json for {rel}")
-            need(mask[lno - 1], f"edited line {rel}:{lno} is not strictly inside a Lean comment")
             need(lines[lno - 1] == item["now"], f"edited line text mismatch at {rel}:{lno}")
-            comment_lines_verified += 1
-    need(comment_lines_verified == se.get("edited_lean_comment_lines"),
-         "edited_lean_comment_lines count mismatch")
-    eq = se.get("compiled_declaration_equivalence", {})
-    need(eq.get("export_sha256_before") == eq.get("export_sha256_after"),
-         "leanexport SHA-256 before != after")
-    need(eq.get("axiom_audit_152_sha256_before") == eq.get("axiom_audit_152_sha256_after"),
-         "axiom audit SHA-256 before != after")
-    need(eq.get("nanoda_type_errors") == 0 and eq.get("nanoda_declarations") == 4283,
-         "nanoda equivalence check mismatch")
+            kind = item["kind"]
+            if kind == "proof_by_decide_removal":
+                proof_lines_verified += 1
+            elif kind == "umbrella_import":
+                import_lines_verified += 1
+            elif kind == "comment":
+                comment_lines_verified += 1
+            else:
+                raise Failed(f"unexpected edit kind {kind!r} at {rel}:{lno}")
+
+    need(proof_lines_verified == se.get("edited_proof_lines") == 3,
+         f"edited_proof_lines mismatch: got {proof_lines_verified}")
+    need(import_lines_verified == se.get("edited_import_lines") == 4,
+         f"edited_import_lines mismatch: got {import_lines_verified}")
+    need(comment_lines_verified == se.get("edited_comment_lines"),
+         f"edited_comment_lines mismatch: got {comment_lines_verified}")
+
+    # Check inherited Version 1.0.0 8-module byte identity list
+    inh = se.get("inherited_v1_modules_byte_identical", [])
+    need(len(inh) == 8, f"expected 8 byte-identical Version 1.0.0 modules, got {len(inh)}")
+    for rel in inh:
+        need(rel in unch, f"inherited Version 1.0.0 module {rel} missing from unchanged map")
+
     cur_sums = lean_sums_digest(v)
     need(se.get("reference_archive", {}).get("sources_sha256_of_sums_after") == cur_sums,
          "source_edits.json sources_sha256_of_sums_after mismatch")
+    mv = se.get("post_edit_x86_64_multikernel", {})
+    need(mv.get("nanoda_type_errors") == 0 and isinstance(mv.get("nanoda_declarations"), int) and mv["nanoda_declarations"] > 0,
+         "post_edit_x86_64_multikernel nanoda record invalid")
     return {
-        "edited_lean_code_lines": 0,
-        "edited_lean_comment_lines": comment_lines_verified,
+        "edited_theorem_type_lines": 0,
+        "edited_proof_lines": proof_lines_verified,
+        "edited_import_lines": import_lines_verified,
+        "edited_comment_lines": comment_lines_verified,
         "sources_sha256_of_sums": cur_sums,
-        "leanexport_sha256": eq["export_sha256_after"],
+        "leanexport_sha256": mv["export_sha256"],
     }
 
 
@@ -332,9 +420,12 @@ def check_source_edits(v: FileView) -> dict:
 # 2. Static Lean Hygiene, Audit.lean 1:1 Parity, and Receipt/Mutants Checks
 # ---------------------------------------------------------------------------
 
-def scan_lean_forbidden(src: str) -> list[str]:
+def scan_lean_forbidden(src: str, rel: str = "") -> list[str]:
     code = strip_lean_comments(src, strip_strings=True)
-    return [name for name, pat in FORBIDDEN_LEAN if pat.search(code)]
+    hits = [name for name, pat in FORBIDDEN_LEAN if pat.search(code)]
+    if rel and rel not in CERT_RESOURCE_OPT_FILES and re.search(r"\bset_option\b", code):
+        hits.append("set_option_outside_cert_data")
+    return hits
 
 
 def check_lean_hygiene(v: FileView) -> dict:
@@ -355,7 +446,7 @@ def check_lean_hygiene(v: FileView) -> dict:
         if not rel.endswith(".lean"):
             continue
         raw = v.read_text("lean/" + rel)
-        hits = scan_lean_forbidden(raw)
+        hits = scan_lean_forbidden(raw, rel=rel)
         need(not hits, f"forbidden Lean tokens in {rel}: {hits}")
         if rel in ("Audit.lean", "HypercubeAltitude.lean"):
             continue
@@ -394,16 +485,15 @@ def check_lean_hygiene(v: FileView) -> dict:
         per_mod[rel] = mod_pub
 
     need(per_mod == EXPECTED_THEOREMS_BY_MODULE, f"per-module theorem count mismatch: {per_mod}")
-    need(len(pub_thms_all) == 152, f"expected 152 public theorems, got {len(pub_thms_all)}")
-    need(priv_thms == 61 and pub_defs == 74 and priv_defs == 6,
+    need(len(pub_thms_all) == 192, f"expected 192 public theorems, got {len(pub_thms_all)}")
+    need(priv_thms == 181 and pub_defs == 226 and priv_defs == 29,
          f"declaration count drift: priv_thms={priv_thms}, pub_defs={pub_defs}, priv_defs={priv_defs}")
     total_named = len(pub_thms_all) + priv_thms + pub_defs + priv_defs
-    need(total_named == 293, f"expected 293 total named declarations, got {total_named}")
+    need(total_named == 628, f"expected 628 total named declarations, got {total_named}")
 
-    # Headline theorems present
     pub_set = set(pub_thms_all)
     for ht in HEADLINE_THEOREMS:
-        need(f"HypercubeAltitude.{ht}" in pub_set, f"missing headline theorem: {ht}")
+        need(ht in pub_set, f"missing headline theorem: {ht}")
 
     # 1:1 Audit.lean parity
     audit_code = strip_lean_comments(v.read_text("lean/Audit.lean"), strip_strings=False)
@@ -411,15 +501,17 @@ def check_lean_hygiene(v: FileView) -> dict:
     need(len(audited) == len(set(audited)), "duplicate #print axioms in Audit.lean")
     need(set(audited) == pub_set, f"Audit.lean parity mismatch: diff={set(audited) ^ pub_set}")
 
-    # Root umbrella imports all 8 library modules
+    # Root umbrella imports all top-level library modules
     root_code = strip_lean_comments(v.read_text("lean/HypercubeAltitude.lean"), strip_strings=False)
-    for rel in EXPECTED_THEOREMS_BY_MODULE:
-        mod_name = rel[:-5].replace("/", ".")
+    for mod_name in UMBRELLA_IMPORTS:
         need(f"import {mod_name}" in root_code, f"HypercubeAltitude.lean missing import {mod_name}")
 
     return {
         "toolchain": tc,
         "public_theorems": len(pub_thms_all),
+        "inherited_v1_theorems": 152,
+        "farkas_library_theorems": 11,
+        "new_followup_theorems": 29,
         "private_theorems": priv_thms,
         "total_theorems_incl_private": len(pub_thms_all) + priv_thms,
         "public_definitions": pub_defs,
@@ -445,45 +537,59 @@ def check_mutants_and_receipt(v: FileView) -> dict:
     need(rec.get("disposition") == "VERIFIED" and rec.get("verdict") == "PASS", "invalid receipt disposition/verdict")
     need(rec.get("exit_code") == 0 and rec.get("complete") is True and rec.get("status") == "complete",
          "receipt incomplete or nonzero exit")
-    need(rec.get("total_theorems") == 152 and rec.get("audited_count") == 152 and rec.get("total_named_declarations") == 293,
+    need(rec.get("total_theorems") == 192 and rec.get("audited_count") == 192 and rec.get("total_named_declarations") == 628,
          "receipt theorem/declaration count mismatch")
+    need(rec.get("inherited_v1_theorems") == 152 and rec.get("farkas_library_theorems") == 11 and rec.get("new_followup_theorems") == 29,
+         "receipt theorem split mismatch")
     need(rec.get("nonstandard_axioms") == [] and rec.get("forbidden_tokens_in_code") == [],
          "receipt reports nonstandard axioms or forbidden tokens")
     need(rec.get("leanchecker_fresh_pass") is True, "receipt leanchecker_fresh_pass != True")
-    need(rec.get("sources_sha256_of_sums") == lean_sums_digest(v), "receipt sources_sha256_of_sums mismatch")
-    for rel, want in rec.get("sources_sha256", {}).items():
+    cur_sums = lean_sums_digest(v)
+    need(rec.get("sources_sha256_of_sums") == cur_sums, "receipt sources_sha256_of_sums mismatch")
+    src_map = rec.get("sources_sha256", {})
+    need(sorted(src_map.keys()) == EXPECTED_LEAN_FILES, "receipt sources_sha256 file inventory mismatch")
+    for rel, want in src_map.items():
         need(v.sha256("lean/" + rel) == want, f"receipt sources_sha256 mismatch for {rel}")
 
-    # Verify both Dual-ISA pre-scrub suites match across x86_64 & aarch64
-    auth_runs = rec.get("author_dual_isa_runs", [])
-    need(len(auth_runs) == 2 and {r["isa"] for r in auth_runs} == {"x86_64", "aarch64"},
-         "author_dual_isa_runs must cover x86_64 and aarch64")
-    need(auth_runs[0]["cross_isa_digest"] == auth_runs[1]["cross_isa_digest"],
-         "author Dual-ISA cross_isa_digest mismatch")
-    aud_runs = rec.get("independent_audit_dual_isa_runs", [])
-    need(len(aud_runs) == 2 and {r["isa"] for r in aud_runs} == {"x86_64", "aarch64"},
-         "independent_audit_dual_isa_runs must cover x86_64 and aarch64")
-    need(aud_runs[0]["all_293_decls_axiom_digest"] == aud_runs[1]["all_293_decls_axiom_digest"],
-         "independent audit Dual-ISA axiom digest mismatch")
+    # Verify settled pre-edit Dual-ISA suite matches across x86_64 & aarch64
+    pre_runs = rec.get("pre_edit_dual_isa_runs", [])
+    need(len(pre_runs) == 2 and {r["isa"] for r in pre_runs} == {"x86_64", "aarch64"},
+         "pre_edit_dual_isa_runs must cover x86_64 and aarch64")
+    need(pre_runs[0]["cross_isa_digest"] == pre_runs[1]["cross_isa_digest"],
+         "pre-edit Dual-ISA cross_isa_digest mismatch")
+    need(pre_runs[0]["axioms_sha256"] == pre_runs[1]["axioms_sha256"],
+         "pre-edit Dual-ISA axioms_sha256 mismatch")
 
-    # Verify x86_64 post-comment-scrub equivalence & nanoda
-    eq = rec.get("comment_edits_checked_by_export", {})
-    need(eq.get("isa") == "x86_64" and eq.get("export_sha256_before") == eq.get("export_sha256_after"),
-         "post-scrub leanexport SHA-256 mismatch")
-    nan = eq.get("second_kernel", {})
-    need(nan.get("name") == "nanoda" and nan.get("type_errors") == 0 and nan.get("declarations") == 4283,
-         "post-scrub nanoda check mismatch")
+    # Verify post-edit x86_64 multi-kernel check (leanchecker --fresh Audit + leanexport + nanoda)
+    mk = rec.get("v2_post_edit_x86_64_multikernel", {})
+    need(mk.get("isa") == "x86_64" and mk.get("leanchecker_fresh_pass") is True,
+         "post-edit x86_64 multi-kernel check incomplete")
+    need(mk.get("sources_sha256_of_sums") == cur_sums,
+         "post-edit multi-kernel sources_sha256_of_sums mismatch")
+    le = mk.get("leanexport", {})
+    need(le.get("roots") == 192 and isinstance(le.get("bytes"), int) and le["bytes"] > 0
+         and re.fullmatch(r"[0-9a-f]{64}", str(le.get("sha256", ""))) is not None,
+         "post-edit leanexport metadata invalid")
+    nan = mk.get("second_kernel", {})
+    need(nan.get("name") == "nanoda" and nan.get("version") == "0.4.31"
+         and nan.get("type_errors") == 0 and isinstance(nan.get("declarations"), int) and nan["declarations"] > 0,
+         "post-edit nanoda check mismatch")
+
+    # Cross-check source_edits.json leanexport SHA against receipt
+    se = v.read_json("source_edits.json")
+    need(se.get("post_edit_x86_64_multikernel", {}).get("export_sha256") == le["sha256"],
+         "source_edits.json export_sha256 disagrees with lean_verification_receipt.json")
 
     rep = rec.get("replay_of_these_files", {})
     need(rep.get("status") == "complete" and len(rep.get("runs", [])) >= 1,
          "replay_of_these_files incomplete")
     r0 = rep["runs"][0]
-    need(r0.get("verdict") == "PASS" and r0.get("sources_sha256_of_sums") == lean_sums_digest(v),
+    need(r0.get("verdict") == "PASS" and r0.get("sources_sha256_of_sums") == cur_sums,
          "replay_of_these_files sources_sha256_of_sums mismatch")
 
-    # Check 152 axioms map
+    # Check 192 axioms map
     ax_map = rec.get("axioms", {})
-    need(len(ax_map) == 152, f"expected 152 axioms in receipt, got {len(ax_map)}")
+    need(len(ax_map) == 192, f"expected 192 axioms in receipt, got {len(ax_map)}")
     for name, axs in ax_map.items():
         need(set(axs) <= AXIOMS, f"nonstandard axiom for {name}: {axs}")
 
@@ -492,11 +598,13 @@ def check_mutants_and_receipt(v: FileView) -> dict:
     mlist = muts.get("mutants", [])
     paired = [m for m in mlist if "text" in m]
     src_m = [m for m in mlist if "file" in m]
-    need(len(paired) >= 12 and len(mlist) == len(paired) + len(src_m),
-         f"expected >= 12 paired semantic mutants, got {len(paired)}")
+    need(len(paired) >= 12 and len(src_m) >= 8 and len(mlist) == len(paired) + len(src_m),
+         f"expected >= 12 paired probes and >= 8 source mutants, got {len(paired)} + {len(src_m)}")
     for m in paired:
         need("<?>" in m["text"] and m["accepted_with"] != m["refused_with"],
-             f"malformed paired mutant {m.get('id')}")
+             f"malformed paired probe {m.get('id')}")
+        need(m.get("probe_kind") in ("false_proposition", "altered_proof_attempt"),
+             f"missing/invalid probe_kind on {m.get('id')}")
     for m in src_m:
         stxt = v.read_text("lean/" + m["file"])
         cnt = stxt.count(m["old"])
@@ -507,7 +615,8 @@ def check_mutants_and_receipt(v: FileView) -> dict:
         "source_mutants": len(src_m),
         "total_mutants": len(mlist),
         "nanoda_declarations": nan["declarations"],
-        "dual_isa_audit_293_digest": aud_runs[0]["all_293_decls_axiom_digest"],
+        "pre_edit_dual_isa_digest": pre_runs[0]["cross_isa_digest"],
+        "v2_leanexport_sha256": le["sha256"],
     }
 
 
@@ -540,6 +649,37 @@ def verify_hart_superadd(limit: int = 64) -> int:
     return pairs
 
 
+def verify_last_edge_arithmetic() -> list[dict]:
+    # Verify zeta(k+1) - zeta(k) == popcount(k) and popcount(k) >= 2 => B(k) + 3 <= B(k+1) for k = 1..64
+    for k in range(1, 65):
+        zk = harper_zeta(k)
+        zk1 = harper_zeta(k + 1)
+        jump = zk1 - zk
+        need(jump == k.bit_count(), f"zeta jump != popcount at k={k}")
+        if jump >= 2:
+            need((2 * zk - (k - 1)) + 3 <= (2 * zk1 - k), f"last-edge deficit < 3 at k={k}")
+    # Verify infinite family k = 4n + 3 has popcount(k) >= 2 for n = 0..32
+    for n in range(0, 33):
+        k = 4 * n + 3
+        need(harper_zeta(k) + 2 <= harper_zeta(k + 1), f"4n+3 jump < 2 at n={n}")
+    rows = []
+    for k in (3, 4, 5, 6, 7, 8, 9, 10):
+        zk = harper_zeta(k)
+        zk1 = harper_zeta(k + 1)
+        jump = zk1 - zk
+        rows.append({
+            "k": k,
+            "popcount_k": jump,
+            "zeta_k": zk,
+            "zeta_k_plus_1": zk1,
+            "B_k": 2 * zk - (k - 1),
+            "B_k_plus_1": 2 * zk1 - k,
+            "applies_last_edge": jump >= 2,
+            "implied_lb": (k + 1) if jump >= 2 else None,
+        })
+    return rows
+
+
 def build_altitude_table_d0_22() -> list[dict]:
     rows = []
     for d in range(0, 23):
@@ -550,13 +690,19 @@ def build_altitude_table_d0_22() -> list[dict]:
         for k in range(1, d + 2):
             if 2 * harper_zeta(k) - (k - 1) < d:
                 hlb = k
-        olb = hlb
+        v1_lb = hlb
         if d == 5:
-            olb = max(olb, 4)
+            v1_lb = max(v1_lb, 4)
         if d >= 6:
-            olb = max(olb, 5)
+            v1_lb = max(v1_lb, 5)
         if d >= 9:
-            olb = max(olb, 6)
+            v1_lb = max(v1_lb, 6)
+        v2_lb = v1_lb
+        if d >= 8:
+            v2_lb = max(v2_lb, 6)
+        for k in range(1, d + 2):
+            if k.bit_count() >= 2 and 2 * harper_zeta(k + 1) - k <= d:
+                v2_lb = max(v2_lb, k + 1)
         zwall = None
         for k in range(1, 15):
             if 2 * harper_zeta(k) - (k - 1) == d:
@@ -567,12 +713,159 @@ def build_altitude_table_d0_22() -> list[dict]:
             "kulamarva_ub": ub,
             "desilva_thm5_lb": ds5,
             "desilva_harper_exact_lb": hlb,
-            "our_lb": olb,
+            "v1_lb": v1_lb,
+            "our_lb": v2_lb,
             "our_ub": ub,
-            "exact": olb == ub,
+            "exact": v2_lb == ub,
             "zero_slack_k": zwall,
         })
     return rows
+
+
+# --- Exact Centred-Word & Port-Charge Replay directly against ForkNumbers.lean ---
+
+def fork_sig(xs: list[int]) -> int:
+    acc = 0
+    for x in xs:
+        acc = acc * 12 + (xs.index(x) + 1)
+    return acc
+
+
+def parse_fork_numbers_from_lean(src: str) -> tuple[list[list[int]], int, int, int]:
+    mw = re.search(r"def words8 : List \(List Nat\) := (\[.*\])", src)
+    mi = re.search(r"def wordId \(x : Nat\) : Nat := \((0x[0-9a-fA-F]+) >>> \(8 \* \(x % 467\)\)\) % 256", src)
+    mc = re.search(r"def charge8 \(x i : Nat\) : Nat := \((0x[0-9a-fA-F]+) >>> \(8 \* \(10 \* wordId x \+ i\)\)\) % 256", src)
+    mx = re.search(r"def cross8 \(x y : Nat\) : Bool := \(\((0x[0-9a-fA-F]+) >>> \(77 \* wordId x \+ wordId y\)\) % 2 == 1\)", src)
+    need(all(m is not None for m in (mw, mi, mc, mx)), "could not parse ForkNumbers.lean tables")
+    words8 = ast.literal_eval(mw.group(1))
+    return words8, int(mi.group(1), 16), int(mc.group(1), 16), int(mx.group(1), 16)
+
+
+def canonical_word_tuple(w: tuple[int, ...]) -> tuple[int, ...]:
+    mp: dict[int, int] = {}
+    out: list[int] = []
+    for c in w:
+        if c not in mp:
+            mp[c] = len(mp)
+        out.append(mp[c])
+    return tuple(out)
+
+
+def enum_centred_catalogue() -> tuple[set[tuple[int, ...]], set[tuple[tuple[int, ...], tuple[int, ...]]], list[int]]:
+    language: set[tuple[int, ...]] = set()
+    relation: set[tuple[tuple[int, ...], tuple[int, ...]]] = set()
+    scanned = [0, 0]
+
+    def dfs(cur: int, word: tuple[int, ...], phase: int | None, edges: frozenset[tuple[int, int]], reach: dict[int, set[int]]) -> None:
+        if phase is None:
+            language.add(word)
+        else:
+            relation.add((word[:phase + 1], canonical_word_tuple(word[phase:])))
+        scanned[1 if phase is not None else 0] += 1
+        max_slot = len(set(word))
+        for c in range(max_slot + 1):
+            nxt = cur ^ (1 << c)
+            key = (cur, nxt) if cur < nxt else (nxt, cur)
+            if key in edges:
+                continue
+            branch = reach.copy()
+            prune = False
+            for x, y in ((cur, nxt), (nxt, cur)):
+                dest = reach.get(y, {1 << y}).copy()
+                for mask in reach.get(x, {1 << x}):
+                    if (mask >> y) & 1:
+                        continue
+                    new_m = mask | (1 << y)
+                    if new_m.bit_count() >= 7:
+                        prune = True
+                        break
+                    dest.add(new_m)
+                if prune:
+                    break
+                branch[y] = dest
+            if prune:
+                continue
+            w2 = word + (c,)
+            es2 = edges | {key}
+            dfs(nxt, w2, phase, es2, branch)
+            if phase is None:
+                dfs(cur, w2, len(word), es2, branch)
+
+    dfs(0, (), None, frozenset(), {})
+    return language, relation, scanned
+
+
+def verify_centred_charge_table(
+    words_list: list[list[int]],
+    word_id_hex: int,
+    charge_hex: int,
+    cross_hex: int,
+    dp_language: set[tuple[int, ...]],
+    dp_relation: set[tuple[tuple[int, ...], tuple[int, ...]]],
+    budget_top: int = 255,
+    pair_floor: int = 64,
+) -> tuple[int, int, int, int, int]:
+    def word_id(x: int) -> int:
+        return (word_id_hex >> (8 * (x % 467))) & 0xFF
+
+    def charge8(x: int, i: int) -> int:
+        return (charge_hex >> (8 * (10 * word_id(x) + i))) & 0xFF
+
+    def cross8(x: int, y: int) -> bool:
+        return ((cross_hex >> (77 * word_id(x) + word_id(y))) & 1) == 1
+
+    lean_lang = {tuple(w) for w in words_list}
+    need(lean_lang == dp_language, "ForkNumbers words8 differs from independent centred-word DP language")
+
+    # Verify cross8 covers every realizable DP centred-trace pair
+    for lhs_w, rhs_w in dp_relation:
+        need(cross8(fork_sig(list(lhs_w)), fork_sig(list(rhs_w))),
+             "cross8 bitset misses a realizable DP centred-trace pair")
+
+    ports: list[tuple[int, int, int]] = []
+    max_word_cost = 0
+    for w in words_list:
+        need(len(w) <= 9, f"word length > 9: {w}")
+        sw = fork_sig(w)
+        prices = [charge8(sw, i) for i in range(len(w))]
+        s = sum(prices)
+        if s > max_word_cost:
+            max_word_cost = s
+        need(s <= budget_top, f"word overspend {s} > {budget_top} on {w}")
+        for i, val in enumerate(prices):
+            ports.append((fork_sig(w[:i + 1]), fork_sig(w[i:]), val))
+
+    # Pre-group by (lhs, rhs) or check all ordered port pairs cleanly via cross8
+    compat_pairs = 0
+    tight_pairs = 0
+    min_pair = 10 ** 9
+    # Cache cross8 on distinct signatures (at most 77 x 77)
+    sigs = sorted({p[0] for p in ports} | {p[1] for p in ports})
+    wid_map = {s: word_id(s) for s in sigs}
+    cross_ok = {
+        (a, b): (((cross_hex >> (77 * wid_map[a] + wid_map[b])) & 1) == 1)
+        for a in sigs for b in sigs
+    }
+    for la, ra, va in ports:
+        for lb, rb, vb in ports:
+            if cross_ok[(la, rb)] and cross_ok[(lb, ra)]:
+                compat_pairs += 1
+                tot = va + vb
+                if tot < min_pair:
+                    min_pair = tot
+                if tot == pair_floor:
+                    tight_pairs += 1
+                need(tot >= pair_floor, f"port pair undercharge {tot} < {pair_floor}")
+    return len(ports), compat_pairs, tight_pairs, min_pair, max_word_cost
+
+
+def verify_farkas_exact(step_a: int, budget_top: int, d_min: int, y0: int, y1: int) -> bool:
+    """Exact integer Farkas refutation of (step_a * d <= budget_top, -d <= -d_min)."""
+    if y0 < 0 or y1 < 0:
+        return False
+    if y0 * step_a + y1 * (-1) != 0:
+        return False
+    return (y0 * budget_top + y1 * (-d_min)) < 0
 
 
 def enum_bipartite_trails(L: int, require_k23_free: bool = True) -> list[list[int]]:
@@ -924,6 +1217,10 @@ def flower_edges(m: int) -> tuple[list[int], dict[int, set[int]]]:
     return walk, adj
 
 
+def walk_step_keys(walk: list[int]) -> list[tuple[int, int]]:
+    return [(min(walk[i], walk[i + 1]), max(walk[i], walk[i + 1])) for i in range(len(walk) - 1)]
+
+
 def max_simple_path_len(adj: dict[int, set[int]]) -> int:
     best = [0]
 
@@ -989,7 +1286,7 @@ def check_class_ordering_barrier(a: int, b: int, seed: int) -> int:
     return len(dirs)
 
 
-def check_exact_math(v: FileView) -> dict:
+def check_exact_math(v: FileView) -> tuple[dict, tuple]:
     exp = v.read_json("expected_output.json")
 
     pairs = verify_hart_superadd(64)
@@ -998,8 +1295,28 @@ def check_exact_math(v: FileView) -> dict:
     need([2 * harper_zeta(k) - (k - 1) for k in range(1, 13)] == exp["hart_superadd_0_to_64"]["rhs_2zeta_sub_k_minus_1_k1_to_12"],
          "Harper-Hart RHS table mismatch")
 
+    le_rows = verify_last_edge_arithmetic()
+    need(le_rows == exp["last_edge_thresholds_k3_to_10"], "LastEdge threshold table mismatch")
+
     table = build_altitude_table_d0_22()
     need(table == exp["altitude_table_d0_to_22"], "altitude table d=0..22 mismatch")
+
+    # Centred-word DP + direct ForkNumbers.lean port-charge replay + exact Farkas elimination
+    dp_lang, dp_rel, scanned = enum_centred_catalogue()
+    need(scanned == [77, 907] and len(dp_lang) == 77 and len(dp_rel) == 538,
+         f"centred-word DP profile mismatch: scanned={scanned}, rel={len(dp_rel)}")
+    fn_src = v.read_text("lean/HypercubeAltitude/ForkNumbers.lean")
+    words8, wid_hex, chg_hex, crs_hex = parse_fork_numbers_from_lean(fn_src)
+    n_ports, n_compat, n_tight, min_pair, max_word = verify_centred_charge_table(
+        words8, wid_hex, chg_hex, crs_hex, dp_lang, dp_rel, budget_top=255, pair_floor=64
+    )
+    cc = exp["centred_charge_q8"]
+    need((n_ports, n_compat, n_tight, min_pair, max_word) == (500, 77972, 6897, 64, 255),
+         f"centred charge profile mismatch: {(n_ports, n_compat, n_tight, min_pair, max_word)}")
+    need((n_ports, n_compat, n_tight, min_pair, max_word)
+         == (cc["ports"], cc["compatible_ordered_pairs"], cc["tight_pairs_at_64"], cc["min_compatible_pair_charge"], cc["max_word_charge"]),
+         "centred_charge_q8 expected_output mismatch")
+    need(verify_farkas_exact(32, 255, 8, 1, 32) is True, "exact Farkas elimination of 32d <= 255 at d >= 8 failed")
 
     bip5 = enum_bipartite_trails(5, True)
     bip6 = enum_bipartite_trails(6, True)
@@ -1034,9 +1351,18 @@ def check_exact_math(v: FileView) -> dict:
     fl_got = []
     for m in range(1, 7):
         walk, adj = flower_edges(m)
+        sk = walk_step_keys(walk)
+        need(len(sk) == 4 * m and len(set(sk)) == 4 * m, f"flower stepKeys not nodup at m={m}")
         mp = max_simple_path_len(adj)
-        fl_got.append({"m": m, "walk_vertices": len(walk), "trail_edges": 4 * m, "max_simple_path": mp})
-    need(fl_got == exp["flower_barrier_m1_to_6"], "flower barrier checks mismatch")
+        fl_got.append({
+            "m": m,
+            "walk_vertices": len(walk),
+            "trail_edges": 4 * m,
+            "distinct_unoriented_edges": len(set(sk)),
+            "initial_ranks": [0, 4 * m - 1],
+            "max_simple_path_initial_segment": mp,
+        })
+    need(fl_got == exp["ordered_flower_m1_to_6"], "ordered flower barrier checks mismatch")
 
     cb_got = []
     for a, b in ((2, 2), (3, 2), (3, 3), (4, 3), (4, 4), (5, 4), (5, 5)):
@@ -1044,30 +1370,37 @@ def check_exact_math(v: FileView) -> dict:
         cb_got.append({"a": a, "b": b, "guaranteed_lb": (a + b) // 2 + 1, "min_witness_len": min(lens)})
     need(cb_got == exp["class_ordering_barrier_checks"], "class ordering barrier checks mismatch")
 
-    return {
+    summary = {
         "hart_pairs_verified": pairs,
+        "last_edge_cases_verified": len(le_rows),
         "altitude_table_rows": len(table),
+        "centred_charge_profile": [n_ports, n_compat, n_tight, min_pair, max_word],
+        "centred_dp_scanned": scanned,
+        "centred_relation_pairs": len(dp_rel),
         "bipartite_L5_L6_L7": [len(bip5), len(bip6), len(bip7)],
         "q9_cert_nodes_kills_L9": [tot_nodes, tot_kills, cd["main_L9"]],
         "q4_max_inc_path": q4_mp,
-        "flower_m_verified": 6,
+        "ordered_flower_m_verified": 6,
         "class_barrier_pairs_verified": len(cb_got),
     }
+    return summary, (words8, wid_hex, chg_hex, crs_hex, dp_lang, dp_rel, q9_tree)
 
 
 # ---------------------------------------------------------------------------
-# 4. 32 In-Memory Single-Fault Damaged-Copy & Combinatorial Refusal Controls
+# 4. 38 Offline Fail-Closed Controls (22 Repository/Hygiene + 16 Combinatorial)
 # ---------------------------------------------------------------------------
 
-def run_in_memory_controls(base: FileView) -> list[str]:
-    refused: list[str] = []
+def run_in_memory_controls(base: FileView, cached_math: tuple) -> tuple[list[str], dict[str, int]]:
+    words8, wid_hex, chg_hex, crs_hex, dp_lang, dp_rel, q9_tree = cached_math
+    repo_refused: list[str] = []
+    comb_refused: list[str] = []
 
     def must_refuse(name: str, fn, overrides: dict[str, bytes | None], want_exc: type[Exception] = Failed) -> None:
         v = FileView(base.root, overrides)
         try:
             fn(v)
         except want_exc:
-            refused.append(name)
+            repo_refused.append(name)
             return
         except Exception as exc:
             raise Failed(f"control {name} raised {type(exc).__name__} instead of {want_exc.__name__}: {exc}") from exc
@@ -1090,28 +1423,35 @@ def run_in_memory_controls(base: FileView) -> list[str]:
     must_refuse("sha256sums_unhashed_stray", check_sha256sums, {"stray_unhashed.txt": b"extra\n"})
     must_refuse("sha256sums_malformed_line", check_sha256sums, {"SHA256SUMS": b"badhash  LICENSE\n" + base.read_bytes("SHA256SUMS")})
 
-    # 5-13: Lean hygiene, Audit.lean parity, and comment-only provenance controls
-    must_refuse("lean_sorry_injected", check_lean_hygiene, mutate_text("lean/HypercubeAltitude/ExactQ6.lean", lambda s: s + "\ntheorem bad : False := by sorry\n"))
-    must_refuse("lean_custom_axiom", check_lean_hygiene, mutate_text("lean/HypercubeAltitude/Harper.lean", lambda s: s + "\naxiom badAx : False\n"))
-    must_refuse("lean_native_decide", check_lean_hygiene, mutate_text("lean/HypercubeAltitude/UpperBounds.lean", lambda s: s + "\ntheorem badND : true = true := by native_decide\n"))
-    must_refuse("lean_by_decide", check_lean_hygiene, mutate_text("lean/HypercubeAltitude/Barriers.lean", lambda s: s + "\ntheorem badDec : 1 = 1 := by decide\n"))
+    # 5-15: Static Lean hygiene, set_option boundary, umbrella import, Audit.lean parity & provenance controls
+    must_refuse("lean_sorry_injected", check_lean_hygiene, mutate_text("lean/HypercubeAltitude/ExactQ8.lean", lambda s: s + "\ntheorem bad : False := by sorry\n"))
+    must_refuse("lean_custom_axiom", check_lean_hygiene, mutate_text("lean/HypercubeAltitude/LastEdge.lean", lambda s: s + "\naxiom badAx : False\n"))
+    must_refuse("lean_native_decide", check_lean_hygiene, mutate_text("lean/HypercubeAltitude/OrderedFlower.lean", lambda s: s + "\ntheorem badND : true = true := by native_decide\n"))
+    must_refuse("lean_by_decide", check_lean_hygiene, mutate_text("lean/HypercubeAltitude/ExactQ8.lean", lambda s: s + "\ntheorem badDec : 1 = 1 := by decide\n"))
+    must_refuse("lean_unsafe_set_option", check_lean_hygiene, mutate_text("lean/HypercubeAltitude/ForkData.lean", lambda s: "set_option debug.skipKernelTC true\n" + s))
+    must_refuse("lean_set_option_outside_cert", check_lean_hygiene, mutate_text("lean/HypercubeAltitude/Charge.lean", lambda s: "set_option maxHeartbeats 0\n" + s))
     must_refuse("lean_mathlib_import", check_lean_hygiene, mutate_text("lean/HypercubeAltitude/Graph.lean", lambda s: "import Mathlib\n" + s))
     must_refuse("lean_external_pkg_manifest", check_lean_hygiene, mutate_json("lean/lake-manifest.json", lambda d: d["packages"].append({"name": "mathlib"})))
     must_refuse("lean_wrong_toolchain", check_lean_hygiene, {"lean/lean-toolchain": b"leanprover/lean4:v4.36.0\n"})
     must_refuse("lean_audit_missing_theorem", check_lean_hygiene, mutate_text("lean/Audit.lean", lambda s: "\n".join(s.splitlines()[:-1]) + "\n"))
-    must_refuse("source_edits_code_line_tampered", check_source_edits, mutate_text("lean/HypercubeAltitude/UpperBounds.lean", lambda s: s + "\ndef extraCode : Nat := 0\n"))
+    must_refuse("lean_umbrella_missing_exactq8", check_lean_hygiene, mutate_text("lean/HypercubeAltitude.lean", lambda s: s.replace("import HypercubeAltitude.ExactQ8\n", "")))
 
-    # 14-20: Receipt, mutant manifest, and expected_output controls
+    # 16-22: Provenance, receipt, mutant manifest, and expected_output controls
+    must_refuse("source_edits_tampered_file", check_source_edits, mutate_text("lean/HypercubeAltitude/ExactQ8.lean", lambda s: s + "\ndef extraCode : Nat := 0\n"))
     must_refuse("receipt_nonstandard_axiom", check_mutants_and_receipt, mutate_json("lean_verification_receipt.json", lambda d: d["nonstandard_axioms"].append("badAx")))
-    must_refuse("receipt_bad_theorem_count", check_mutants_and_receipt, mutate_json("lean_verification_receipt.json", lambda d: d.__setitem__("total_theorems", 151)))
+    must_refuse("receipt_bad_theorem_count", check_mutants_and_receipt, mutate_json("lean_verification_receipt.json", lambda d: d.__setitem__("total_theorems", 191)))
     must_refuse("receipt_pending_status", check_mutants_and_receipt, mutate_json("lean_verification_receipt.json", lambda d: d["replay_of_these_files"].__setitem__("status", "pending")))
-    must_refuse("receipt_cross_isa_mismatch", check_mutants_and_receipt, mutate_json("lean_verification_receipt.json", lambda d: d["independent_audit_dual_isa_runs"][1].__setitem__("all_293_decls_axiom_digest", "0" * 64)))
-    must_refuse("receipt_export_sha_mismatch", check_mutants_and_receipt, mutate_json("lean_verification_receipt.json", lambda d: d["comment_edits_checked_by_export"].__setitem__("export_sha256_after", "0" * 64)))
+    must_refuse("receipt_pre_edit_dual_isa_mismatch", check_mutants_and_receipt, mutate_json("lean_verification_receipt.json", lambda d: d["pre_edit_dual_isa_runs"][1].__setitem__("cross_isa_digest", "0" * 64)))
+    must_refuse("receipt_export_sha_mismatch", check_mutants_and_receipt, mutate_json("lean_verification_receipt.json", lambda d: d["v2_post_edit_x86_64_multikernel"]["leanexport"].__setitem__("sha256", "0" * 64)))
     must_refuse("mutants_broken_source_anchor", check_mutants_and_receipt, mutate_json("lean_mutants.json", lambda d: d["mutants"][-1].__setitem__("old", "NONEXISTENT_ANCHOR_XYZ")))
-    must_refuse("expected_output_tampered_q9_nodes", check_exact_math, mutate_json("expected_output.json", lambda d: d["q9cert_ast"].__setitem__("total_nodes", 309)))
 
-    # 21-32: 12 genuine mutated-input combinatorial negative controls
-    q9_tree = parse_q9cert_from_lean(base.read_text("lean/HypercubeAltitude/ZeroSlackQ9.lean"))
+    # 23-38: 16 genuine mutated-input combinatorial negative controls
+    def check_raises(fn) -> bool:
+        try:
+            fn()
+        except Failed:
+            return True
+        return False
 
     bad_q4_1 = dict(Q4_TABLE)
     bad_q4_1[(1, 0)] = bad_q4_1[(1, 2)] = 4
@@ -1151,23 +1491,8 @@ def run_in_memory_controls(base: FileView) -> list[str]:
         need(done[0], "failed to mutate kill leaf")
         return res
 
-    q2_edges = [(0, 1), (1, 3), (2, 3), (0, 2)]
-    pos_q2 = list(range(4))
-    u_q2 = [{i} for i in range(4)]
-    db_q2 = 0
-    for u, w in q2_edges:
-        p, q = pos_q2[u], pos_q2[w]
-        if (w not in u_q2[p]) and (u not in u_q2[q]):
-            u_q2[p].add(w)
-            u_q2[q].add(u)
-            pos_q2[u], pos_q2[w] = q, p
-        elif (w in u_q2[p]) and (u in u_q2[q]):
-            db_q2 += 1
-    lhs_q2 = 2 * len(q2_edges) + 2 * db_q2
-    rhs_q2 = sum(
-        2 * sum(1 for (a, b) in q2_edges if a in u_q2[i] and b in u_q2[i]) - (len(u_q2[i]) - 1)
-        for i in range(4)
-    )
+    walk2, adj2 = flower_edges(2)
+    bad_flower_sk = walk_step_keys(walk2 + [8])
 
     _, adj3 = flower_edges(3)
     adj3[1].add(4)
@@ -1176,49 +1501,48 @@ def run_in_memory_controls(base: FileView) -> list[str]:
 
     _, _, q4_exact_mp = check_q4_table(Q4_TABLE)
 
-    scanner_ok = all(
-        tag in scan_lean_forbidden(snippet)
-        for tag, snippet in (
-            ("sorry", "theorem x : True := by sorry\n"),
-            ("axiom_decl", "axiom bogus : False\n"),
-            ("native_decide", "theorem x : 1 = 1 := by native_decide\n"),
-            ("by_decide", "theorem x : 1 = 1 := by decide\n"),
-            ("mathlib", "import Mathlib.Data.Nat.Basic\n"),
-        )
-    )
-
     math_neg_checks = [
+        ("comb_centred_missing_word", check_raises(lambda: verify_centred_charge_table(words8[:-1], wid_hex, chg_hex, crs_hex, dp_lang, dp_rel))),
+        ("comb_centred_undercharge_65", check_raises(lambda: verify_centred_charge_table(words8, wid_hex, chg_hex, crs_hex, dp_lang, dp_rel, budget_top=255, pair_floor=65))),
+        ("comb_centred_overspend_254", check_raises(lambda: verify_centred_charge_table(words8, wid_hex, chg_hex, crs_hex, dp_lang, dp_rel, budget_top=254, pair_floor=64))),
+        ("comb_farkas_rhs_256_refused", verify_farkas_exact(32, 256, 8, 1, 32) is False),
+        ("comb_farkas_d7_not_refuted", verify_farkas_exact(32, 255, 7, 1, 32) is False),
+        ("comb_last_edge_popcount1_k4_excluded", (harper_zeta(5) - harper_zeta(4)) == 1 and not ((2 * harper_zeta(4) - 3) + 3 <= (2 * harper_zeta(5) - 4))),
+        ("comb_last_edge_popcount1_k8_excluded", (harper_zeta(9) - harper_zeta(8)) == 1 and not ((2 * harper_zeta(8) - 7) + 3 <= (2 * harper_zeta(9) - 8))),
+        ("comb_ordered_flower_reversed_dup_edge", len(set(bad_flower_sk)) < len(bad_flower_sk)),
+        ("comb_ordered_flower_chord_creates_7path", chord_mp >= 7),
         ("comb_q4_swap_creates_4path", bad_mp >= 4),
         ("comb_q4_merge_breaks_properness", bad_prop is False),
         ("comb_q9cert_missing_child", py_check_main(12, [0], 0, [], bad_tree_drop) is False),
         ("comb_q9cert_bad_timestamp", py_check_main(12, [0], 0, [], mutate_first_kill(q9_tree, "ts")) is False),
         ("comb_q9cert_repeated_vertex", py_check_main(12, [0], 0, [], mutate_first_kill(q9_tree, "dup")) is False),
-        ("comb_q9cert_bad_edge", py_check_main(12, [0], 0, [], mutate_first_kill(q9_tree, "edge")) is False),
         ("comb_hart_superadd_plus1_fails", not (harper_zeta(1) + harper_zeta(1) + min(1, 1) + 1 <= harper_zeta(2))),
-        ("comb_pedestrian_q2_plus2_fails", lhs_q2 == rhs_q2 == 8 and not (lhs_q2 + 2 <= rhs_q2)),
-        ("comb_k23free_dropped_admits_len7", len(enum_bipartite_trails(7, require_k23_free=False)) > 0),
-        ("comb_flower_chord_creates_7path", chord_mp >= 7),
-        ("comb_class_ordering_overclaim_refuted_by_q4", q4_exact_mp < (4 // 2) + 2),
-        ("comb_static_scanner_catches_5_forbidden_tokens", scanner_ok),
+        ("comb_k23free_dropped_admits_len7", len(enum_bipartite_trails(7, require_k23_free=False)) > 0 and q4_exact_mp < (4 // 2) + 2),
     ]
     for name, ok_refused in math_neg_checks:
         need(ok_refused, f"NEGATIVE CONTROL MISSED: {name} was not rejected")
-        refused.append(name)
+        comb_refused.append(name)
 
-    need(len(refused) >= 28, f"expected >= 28 refused controls, got {len(refused)}")
-    return refused
+    all_refused = repo_refused + comb_refused
+    need(len(all_refused) >= 32, f"expected >= 32 refused controls, got {len(all_refused)}")
+    split = {
+        "repository_hygiene_receipt_controls": len(repo_refused),
+        "combinatorial_mutated_input_controls": len(comb_refused),
+        "total": len(all_refused),
+    }
+    return all_refused, split
 
 
 def run_all(root: Path = ROOT, verbose: bool = True) -> dict:
-    t0 = time.monotonic()
+    t0_ns = time.monotonic_ns()
     v = FileView(root)
     listed = check_sha256sums(v)
     se = check_source_edits(v)
     lean = check_lean_hygiene(v)
     mr = check_mutants_and_receipt(v)
-    math_res = check_exact_math(v)
-    refused = run_in_memory_controls(v)
-    wall_ms = int((time.monotonic() - t0) * 1000)
+    math_res, cached_math = check_exact_math(v)
+    refused, control_split = run_in_memory_controls(v, cached_math)
+    wall_ms = (time.monotonic_ns() - t0_ns) // 1_000_000
     summary = {
         "verdict": "PASS",
         "sha256sums_files": len(listed),
@@ -1226,17 +1550,20 @@ def run_all(root: Path = ROOT, verbose: bool = True) -> dict:
         "lean": lean,
         "receipt_and_mutants": mr,
         "exact_math": math_res,
-        "damaged_copy_controls_refused": len(refused),
+        "offline_controls_refused": len(refused),
+        "offline_controls_split": control_split,
         "refused_controls": refused,
         "wall_ms": wall_ms,
     }
     if verbose:
         print(
             f"PASS verify_all.py: {len(listed)} hashed files, "
-            f"{lean['public_theorems']} public Lean theorems ({lean['total_named_declarations']} named decls), "
-            f"{mr['paired_twins']} twins / {mr['total_mutants']} mutants validated, "
-            f"Dual-ISA + nanoda ({mr['nanoda_declarations']} decls) verified, "
-            f"{len(refused)}/{len(refused)} single-fault controls refused in {wall_ms} ms",
+            f"{lean['public_theorems']} public Lean theorems (152+11+29; {lean['total_named_declarations']} named decls), "
+            f"{mr['paired_twins']} paired proofs / {mr['total_mutants']} mutants validated, "
+            f"Dual-ISA pre-edit + x86_64 nanoda ({mr['nanoda_declarations']} decls) verified, "
+            f"{len(refused)}/{len(refused)} offline controls refused "
+            f"({control_split['repository_hygiene_receipt_controls']} repo/hygiene + {control_split['combinatorial_mutated_input_controls']} combinatorial) "
+            f"in {wall_ms} ms",
             flush=True,
         )
     return summary

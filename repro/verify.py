@@ -1,24 +1,24 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Keven Crick
 # SPDX-License-Identifier: Apache-2.0
-"""Full read-only offline verifier for hypercube-altitude-exact-q6-and-q9-bounds.
+"""Full read-only offline verifier for hypercube-altitude-exact-q6-and-q9-bounds v2.0.0.
 
 Usage:
     python3 -I -B verify.py                                   # fast verify_all.py checks
-    python3 -I -B verify.py --with-lean                       # + Lean 4.37.0 build, --fresh Audit, controls, 20 mutants
+    python3 -I -B verify.py --with-lean                       # + Lean 4.37.0 build, --fresh Audit, controls, 24 mutants
     python3 -I -B verify.py --with-lean --toolchain DIR       # + explicit Lean 4.37.0 release or elan shim directory
     python3 -I -B verify.py --with-lean --out FILE            # + write deterministic JSON summary to FILE
 
 With --with-lean, inside a writable temporary copy of lean/ (never touching this directory):
   1. lake --wfail build HypercubeAltitude Audit with moreLeanArgs = ["-DElab.async=false"] (zero warnings);
-  2. #print axioms for all 152/152 public theorems in Audit.lean match lean_verification_receipt.json
+  2. #print axioms for all 192/192 public theorems in Audit.lean match lean_verification_receipt.json
      and use only standard axioms {propext, Classical.choice, Quot.sound};
   3. lake env leanchecker -v --fresh Audit (independent kernel replay including Init);
   4. fail-closed kernel controls: leanchecker refuses a planted False theorem (compiled with
-     debug.skipKernelTC=true) and refuses a corrupted .olean file;
-  5. all 12 paired accepted twins (T01-T12) compile with exit code 0, and all 20 genuine semantic
-     or library-source mutants (M01-M12, S01-S08) in lean_mutants.json are refused for their
-     intended diagnostic or target theorem.
+     debug.skipKernelTC=true) and refuses a corrupted ExactQ8.olean file;
+  5. all 14 paired accepted proofs (T01-T14) compile with exit code 0, and all 24 genuine altered
+     proof attempts / false propositions / library-source mutants (M01-M14, S01-S10) in
+     lean_mutants.json are refused for their intended diagnostic or target theorem.
 
 Environment variables ELAN_TOOLCHAIN, LEAN_PATH, LEAN_SYSROOT, and LEAN_SRC_PATH are stripped before
 resolving Lean 4.37.0. Read-only safe (0555/0444 from /).
@@ -49,14 +49,14 @@ PLANTED_FALSE_SRC = """import Lean
 import HypercubeAltitude
 open Lean HypercubeAltitude
 
-def Claim : Prop := HasAltitudeLe (cubeGraph 6) 4
+def Claim : Prop := HasAltitudeLe (cubeGraph 8) 5
 
 run_cmd Elab.Command.liftCoreM <| withOptions (debug.skipKernelTC.set · true) <|
   addDecl (.thmDecl { name := `planted, levelParams := [], type := mkConst ``Claim, value := mkConst ``True.intro })
 
 theorem contradiction : False := by
-  rcases planted with ⟨φ, hno5⟩
-  exact hno5 (altitude_q6_ge_5 φ)
+  rcases planted with ⟨φ, hno6⟩
+  exact hno6 (altitude_q8_ge_6 φ)
 
 #print axioms contradiction
 """
@@ -156,7 +156,7 @@ def _validate_toolchain_upfront(toolchain_arg: str | None, threads: int, need, M
              "executable `lake` not found on PATH; pass --toolchain DIR", Missing)
         lean_cmd, lake_cmd = lean_found, lake_found
 
-    probe_dir = Path(tempfile.mkdtemp(prefix="ha_tc_probe_"))
+    probe_dir = Path(tempfile.mkdtemp(prefix="ha2_tc_probe_"))
     try:
         shutil.copyfile(tc_pin, probe_dir / "lean-toolchain")
         try:
@@ -199,7 +199,7 @@ def run_with_lean(va, env: dict[str, str], lean_version: str, t0: float) -> dict
     receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
     mutants_data = json.loads(mutants_path.read_text(encoding="utf-8"))
 
-    work_root = Path(tempfile.mkdtemp(prefix="ha_lean_verify_"))
+    work_root = Path(tempfile.mkdtemp(prefix="ha2_lean_verify_"))
     secs: dict[str, float] = {}
     try:
         proj = _writable_copy(ROOT / "lean", work_root / "lean")
@@ -221,17 +221,17 @@ def run_with_lean(va, env: dict[str, str], lean_version: str, t0: float) -> dict
         need(rc == 0 and "warning" not in out.lower(), f"lake --wfail build failed/warned (rc={rc}): {_tail(out)}")
         _say(t0, f"build PASS ({dt:.1f} s)")
 
-        # 2. Axiom audit (152/152 public theorems)
-        _say(t0, "checking 152/152 #print axioms in Audit.lean")
+        # 2. Axiom audit (192/192 public theorems)
+        _say(t0, "checking 192/192 #print axioms in Audit.lean")
         rc, out, dt = run_cmd(["lake", "env", "lean", "-DwarningAsError=true", "-DElab.async=false", "Audit.lean"])
         secs["axioms"] = round(dt, 3)
         need(rc == 0, f"Audit.lean failed (rc={rc}): {_tail(out)}")
         used = _axioms_in(out)
         want_ax = {k: sorted(v) for k, v in receipt["axioms"].items()}
-        need(len(used) == 152 and used == want_ax and all(set(v) <= va.AXIOMS for v in used.values()),
+        need(len(used) == 192 and used == want_ax and all(set(v) <= va.AXIOMS for v in used.values()),
              f"axiom audit mismatch: got {len(used)} theorems")
         axioms_sha = va.sha256_text(json.dumps(used, sort_keys=True))
-        _say(t0, "axioms PASS (152/152 match receipt, standard axioms only)")
+        _say(t0, "axioms PASS (192/192 match receipt, standard axioms only)")
 
         # 3. Cold-start kernel replay: lake env leanchecker -v --fresh Audit
         _say(t0, "lake env leanchecker -v --fresh Audit")
@@ -258,20 +258,21 @@ def run_with_lean(va, env: dict[str, str], lean_version: str, t0: float) -> dict
             planted_olean.unlink(missing_ok=True)
 
         # 4b. Corrupted .olean control -> leanchecker --fresh Audit MUST refuse
-        _say(t0, "fail-closed control 2: corrupted ZeroSlackQ9.olean refused by leanchecker")
-        z_olean = proj / ".lake/build/lib/lean/HypercubeAltitude/ZeroSlackQ9.olean"
-        orig_bytes = z_olean.read_bytes()
+        _say(t0, "fail-closed control 2: corrupted ExactQ8.olean refused by leanchecker")
+        q8_olean = proj / ".lake/build/lib/lean/HypercubeAltitude/ExactQ8.olean"
+        orig_bytes = q8_olean.read_bytes()
         try:
-            z_olean.write_bytes(bytes(16) + orig_bytes[16:])
+            q8_olean.write_bytes(bytes(16) + orig_bytes[16:])
             rc_c, out_c, dt = run_cmd(["lake", "env", "leanchecker", "-v", "--fresh", "Audit"])
             secs["corrupt_olean_control"] = round(dt, 3)
-            need(rc_c != 0 and "ZeroSlackQ9" in out_c,
+            need(rc_c != 0 and "ExactQ8" in out_c,
                  f"leanchecker ACCEPTED corrupted .olean: rc={rc_c} {_tail(out_c)}")
         finally:
-            z_olean.write_bytes(orig_bytes)
+            q8_olean.write_bytes(orig_bytes)
 
-        # 5. All 12 paired accepted twins + 20 genuine semantic/source mutants
-        _say(t0, f"running 12 paired semantic twins + {len(mutants_data['mutants'])} mutants")
+        # 5. All paired accepted proofs + altered proof attempts & source mutants
+        paired_count = sum(1 for m in mutants_data["mutants"] if "text" in m)
+        _say(t0, f"running {paired_count} paired accepted proofs + {len(mutants_data['mutants'])} mutants")
         t_mut = time.monotonic()
         twins_ok, twins_total, refused_ok = 0, 0, 0
         begins = mutants_data["begins_with"]
@@ -282,13 +283,13 @@ def run_with_lean(va, env: dict[str, str], lean_version: str, t0: float) -> dict
                 try:
                     pair_file.write_text(begins + m["text"].replace("<?>", m["accepted_with"]), encoding="utf-8")
                     rc_t, out_t, _ = run_cmd(["lake", "env", "lean", "-DElab.async=false", "Pair.lean"])
-                    need(rc_t == 0, f"accepted twin {m['twin_id']} ({m['id']}) failed: {_tail(out_t)}")
+                    need(rc_t == 0, f"accepted proof {m['twin_id']} ({m['id']}) failed: {_tail(out_t)}")
                     twins_ok += 1
 
                     pair_file.write_text(begins + m["text"].replace("<?>", m["refused_with"]), encoding="utf-8")
                     rc_m, out_m, _ = run_cmd(["lake", "env", "lean", "-DElab.async=false", "Pair.lean"])
                     need(rc_m != 0 and re.search(r"error(?:\([^)]*\))?: ", out_m) is not None and m["message"] in out_m,
-                         f"paired mutant {m['id']} not refused with {m['message']!r}: rc={rc_m} {_tail(out_m)}")
+                         f"paired probe {m['id']} not refused with {m['message']!r}: rc={rc_m} {_tail(out_m)}")
                     refused_ok += 1
                 finally:
                     pair_file.unlink(missing_ok=True)
@@ -313,7 +314,7 @@ def run_with_lean(va, env: dict[str, str], lean_version: str, t0: float) -> dict
                 finally:
                     chg_file.unlink(missing_ok=True)
         secs["mutants"] = round(time.monotonic() - t_mut, 3)
-        _say(t0, f"mutants PASS ({twins_ok}/{twins_total} paired twins accepted, {refused_ok}/{len(mutants_data['mutants'])} mutants refused in {secs['mutants']:.1f} s)")
+        _say(t0, f"mutants PASS ({twins_ok}/{twins_total} paired accepted proofs, {refused_ok}/{len(mutants_data['mutants'])} mutants refused in {secs['mutants']:.1f} s)")
 
         return {
             "isa": platform.machine(),
@@ -334,7 +335,7 @@ def run_with_lean(va, env: dict[str, str], lean_version: str, t0: float) -> dict
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--with-lean", action="store_true",
-                    help="build Lean 4.37.0 package, run --fresh leanchecker, controls, and all 20 mutants")
+                    help="build Lean 4.37.0 package, run --fresh leanchecker, controls, and all 24 mutants")
     ap.add_argument("--toolchain", metavar="DIR",
                     help="Lean 4.37.0 release directory or elan shim directory (requires --with-lean)")
     ap.add_argument("--threads", type=int, default=2, help="LEAN_NUM_THREADS for Lean build (default: 2)")
@@ -370,7 +371,7 @@ def main() -> int:
             "sources_sha256_of_sums": va.lean_sums_digest(v),
             "lean_mutants_sha256": v.sha256("lean_mutants.json"),
             "expected_output_sha256": v.sha256("expected_output.json"),
-            "theorems_audited": lean_summary["theorems_audited"] if lean_summary else 152,
+            "theorems_audited": lean_summary["theorems_audited"] if lean_summary else 192,
             "axioms_sha256": lean_summary["axioms_sha256"] if lean_summary else None,
             "twins_accepted": lean_summary["twins_accepted"] if lean_summary else None,
             "mutants_refused": lean_summary["mutants_refused"] if lean_summary else None,

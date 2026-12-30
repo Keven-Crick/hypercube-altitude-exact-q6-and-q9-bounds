@@ -1,37 +1,45 @@
 {
- "about": "Exact provenance of lean/ relative to the settled Dual-ISA reference archive (1f18157d...). Zero Lean definitions, theorem statements, proofs, imports, or options were modified (edited_lean_code_lines = 0). Three package metadata files (lake-manifest.json, lakefile.toml, lean-toolchain) are 100% byte-identical; 10 Lean source files received strictly 32 comment-only public-hygiene edits (removing pre-publication internal tracking labels from 10 author header comments and correcting stale paper locators, module docstrings, and formal-signature boundary notes). Pre-publication internal tag lines record before_sha256 instead of raw internal text. verify_all.py verifies that every edited line sits strictly inside a Lean comment and checks sha256_without_comments on all 10 edited Lean files. On x86_64 only, compiled kernel declarations were independently confirmed 100% byte-identical before and after all 32 comment edits via leanexport (35,383,483 bytes, 707,539 lines, SHA-256 5b2e4304...) and checked with 0 type errors by the independent Rust kernel nanoda (4,283 declarations, standard axioms only), matching the settled Dual-ISA 293-declaration axiom digest (a6bd31e2...). For release v1.0.0 (DOI 10.5281/zenodo.25772110, Concept DOI 10.5281/zenodo.25772109), README.md and ATTRIBUTION.md were synced for exact 20+12=32 control disclosure, Q_12 phrasing uniformity, and 32-entry bibliography parity, with 0 edits to lean/ or Python verifiers.",
- "release_v1_0_0_doc_sync": {
+ "about": "Exact transparent provenance of lean/ (27 files) relative to the settled pre-edit Dual-ISA reference archive (ad53e8e8...) and published Version 1.0.0 (10.5281/zenodo.25772110). All 8 inherited Version 1.0.0 library modules (152 public theorems) plus lake-manifest.json, lakefile.toml, and lean-toolchain are 100% byte-identical. Zero theorem statements, definitions, structures, or types were modified anywhere (edited_theorem_type_lines = 0). Strictly 3 proof lines removed by decide in favor of kernel omega/rfl (ExactQ8.lean:39, FarkasResolution.lean:17,27), 4 imports were added to umbrella HypercubeAltitude.lean (Charge, LastEdge, OrderedFlower, ExactQ8), and header docstring comments were synchronized in HypercubeAltitude.lean and Audit.lean. Post-edit x86_64 multi-kernel verification re-proved all 192/192 public theorems with 0 warnings, identical axioms across all 192 theorems, lake env leanchecker -v --fresh Audit PASS, leanexport (42,887,752 bytes, 858,379 lines, SHA-256 5d408845...), and independent Rust kernel nanoda 0.4.31 (5,010 declarations, 0 typechecker errors, standard axioms only).",
+ "version": "2.0.0",
+ "concept_doi": "10.5281/zenodo.25772109",
+ "extends_version": {
   "version": "1.0.0",
   "doi": "10.5281/zenodo.25772110",
-  "concept_doi": "10.5281/zenodo.25772109",
-  "lean_files_modified": 0,
-  "python_verifiers_modified": 0,
-  "doc_files_updated": [
-   "README.md",
-   "ATTRIBUTION.md"
-  ]
+  "inherited_modules_byte_identical": 8,
+  "inherited_public_theorems": 152
  },
  "reference_archive": {
-  "sha256": "1f18157d480bd08ce438b767fe52527c74d1c04949fd1ddc91ad3243b4bcbe85",
-  "files": 13,
-  "sources_sha256_of_sums_before": "bc52b6e2f523af5743a09a58896a26bdcafa5bfe0fce70b47bf269cd9bfa38d3",
-  "sources_sha256_of_sums_after": "8a58263cca9e4d01cc4910c9dbffadf557aab5a372844a0e2c09f7015c6f50ea"
+  "tar_sha256": "ad53e8e89df4c7e8abbfad08d4b17da1b8b6dc4b2b3e3a9da7e8105d9a5bd22e",
+  "lean_files": 27,
+  "sources_sha256_of_sums_before": "f3edb3256d4bd7fe815a3da3bc6ef0a98a3b57895164a2871229e7fea4a987d1",
+  "sources_sha256_of_sums_after": "56214fa8a93fd0ff25a6f10b1acbe0aefa5b01a516d3ba4775c37f9bcfb4e8f6"
  },
- "edited_lean_code_lines": 0,
- "edited_lean_comment_lines": 32,
- "compiled_declaration_equivalence": {
+ "edited_theorem_type_lines": 0,
+ "edited_proof_lines": 3,
+ "edited_import_lines": 4,
+ "edited_comment_lines": 23,
+ "inherited_v1_modules_byte_identical": [
+  "HypercubeAltitude/Graph.lean",
+  "HypercubeAltitude/Hypercube.lean",
+  "HypercubeAltitude/Harper.lean",
+  "HypercubeAltitude/Pedestrian.lean",
+  "HypercubeAltitude/ExactQ6.lean",
+  "HypercubeAltitude/ZeroSlackQ9.lean",
+  "HypercubeAltitude/UpperBounds.lean",
+  "HypercubeAltitude/Barriers.lean"
+ ],
+ "post_edit_x86_64_multikernel": {
   "isa": "x86_64",
-  "qualification": "post-comment-scrub x86_64 equivalence check alongside two settled Dual-ISA (x86_64 and aarch64) pre-scrub suites",
+  "qualification": "x86_64-only post-edit multi-kernel verification of the exact by-decide-free Version 2.0.0 public lean/ tree alongside the settled pre-edit Dual-ISA (x86_64 and aarch64) suite",
   "exporter": "leanexport (Lean 4.37.0)",
-  "exported_roots": 152,
-  "export_bytes": 35383483,
-  "export_lines": 707539,
-  "export_sha256_before": "5b2e4304be76436793c1e26ce8589b0bb205355a537ef3410d2c5e2034b33cc3",
-  "export_sha256_after": "5b2e4304be76436793c1e26ce8589b0bb205355a537ef3410d2c5e2034b33cc3",
-  "axiom_audit_152_sha256_before": "5fc5960c5f55cbf3c3b2bef000f166d2e05cb6c028fcf0b6eac549c4f3ee68a1",
-  "axiom_audit_152_sha256_after": "5fc5960c5f55cbf3c3b2bef000f166d2e05cb6c028fcf0b6eac549c4f3ee68a1",
-  "all_293_decls_axiom_digest": "a6bd31e2c5de996a7bc88de49a5c9351c1d51769920944528a171f0a0f7657bf",
-  "nanoda_declarations": 4283,
+  "exported_roots": 192,
+  "export_bytes": 42887752,
+  "export_lines": 858379,
+  "export_sha256": "5d408845e55c39f6a6f5e263a0698b1ae0c6d340bfb94e4f35ad5bcfcfd7d24a",
+  "axioms_192_diffs_vs_pre_edit_dual_isa": 0,
+  "axioms_192_sha256": "3666b8012569446d57fb450e808615bfe577e2dd2907aa21e4e7c3b0912b81ea",
+  "nanoda_version": "0.4.31",
+  "nanoda_declarations": 5010,
   "nanoda_type_errors": 0,
   "nanoda_permitted_axioms": [
    "Classical.choice",
@@ -40,280 +48,249 @@
   ]
  },
  "unchanged": {
+  "HypercubeAltitude/Barriers.lean": "1d1ebb51c97769b88f3632d3779bad9fdc96fd042e1c4c0bff6c6ab07ecef86e",
+  "HypercubeAltitude/Charge.lean": "457bd8a2f63bee20fff8b0f3824ca584be3abcf1fcbb19cdb30167cdd8f8f4ea",
+  "HypercubeAltitude/ExactQ6.lean": "888454e53b1ba4c28824151d64aa30d65d79525ba0d4dfd0b5fe8d6f3b867149",
+  "HypercubeAltitude/ForkBridge.lean": "43d7651c5efd210da1ac89e66e5a3cf865fc664c655779c57438ca8ce133e33c",
+  "HypercubeAltitude/ForkBudget.lean": "5ef9f07fc4152f808b8c7b20b542310b3f352573763f1d79813d63831a85b8a6",
+  "HypercubeAltitude/ForkCoverage.lean": "2edd9431a2cc69aa0707b368b70e7aa85a5ac7463fcf936c08322841b31da420",
+  "HypercubeAltitude/ForkData.lean": "83e627570394ce3b1e1d540e4687d3c9682728888ba55e576bb924cbd7574e53",
+  "HypercubeAltitude/ForkMatrix.lean": "9e35af14a4d64a547e2e52df38198acef43c4a898e8a741495dfdc2f2a14ae21",
+  "HypercubeAltitude/ForkNumbers.lean": "dc1c2ed2e33dcf39c35a68a111d7fee720ffa202359b705f150745646712c451",
+  "HypercubeAltitude/ForkSpec.lean": "52800e7185fb6a099bebbcbfbcac1ed78086b958c40e8d17fded390efeb15471",
+  "HypercubeAltitude/ForkTable.lean": "d1ea902d1d8a24bc0c0bf4788b508effeefeb49c8e1199827cb3a93863055786",
+  "HypercubeAltitude/ForkTree.lean": "0f92c63c324b14c7e2f3bed8e5395c27fc247763dce7f1aa29e66ae1c2736d6a",
+  "HypercubeAltitude/Graph.lean": "db510ed8da84f99e25662a691b7fdc4671580282649da99678c78ecb54c2d9ce",
+  "HypercubeAltitude/Harper.lean": "c5a8ede16fe5b99230a8dba1514f01c1c88e04b21fc2e2d8150d605785d6f945",
+  "HypercubeAltitude/Hypercube.lean": "a4d1519e54da86a1ad2253735d463008b009b84af1e5a075a82e9efc7c30f9da",
+  "HypercubeAltitude/LastEdge.lean": "ef646ca7d66433c08c2d40dcafe8b84a0914c0241a6f01fe768401798c49d249",
+  "HypercubeAltitude/OrderedFlower.lean": "367a9148342d3a931151b20d73f5701bbe11b1af46ab29e5865386ed310d33c5",
+  "HypercubeAltitude/Pedestrian.lean": "ad23d2da65906ebded769d817ca22450ee323948b3059956ae8f4aee06c45a0b",
+  "HypercubeAltitude/UpperBounds.lean": "7dd69c1785bf9532e5de1996e3ed04d81a45de3402fa6237130564dc407e36b2",
+  "HypercubeAltitude/ZeroSlackQ9.lean": "7af286015d227ddbc1f75f3f182214be0cae2e765a1b9928737583d95eac6aa4",
   "lake-manifest.json": "de86f7bbf0e7139dba41667bb9ca40403a702d3780e252daa07d0b53b95ca685",
   "lakefile.toml": "d343257e3765ded84d78d6a2a768ccf8a0c690f78f33a573fcac94a383bff713",
   "lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e"
  },
- "edited_comments_only": {
+ "edited_files": {
   "Audit.lean": {
-   "why": "Comment-only public hygiene (removed internal tracking label from author header comment).",
-   "sha256_before": "684feebccb0e5f0ff59a8f232424cf02f9f2e763b8108f5f0c891877a8b1d92f",
-   "sha256_now": "0072509f881bd8a185899ef20279fbd3ef55d0280481c5c9712435e3b8b30847",
-   "sha256_without_comments": "57c806d1cd0be757ef5f29d028d9772bf669924476fcf345af13cae8914951d6",
+   "why": "Updated header docstring comment to report exact 192 audited public theorems (152 + 11 + 29) and zero by-decide status (0 code/command lines changed).",
+   "edited_theorem_type_lines": 0,
+   "sha256_before": "bcf955bac3322d8ae613b19961fed995868597e9c20f4919c2e86e4a3b2e624c",
+   "sha256_now": "6cf498d8e79f917235bec43224275b487e2189003aca6ea989cadcd4b0d51432",
    "lines": [
     {
-     "line": 6,
-     "before_sha256": "8f151c4bd3e9940f8dcfd6c5353ea0e855bf2b71b0f8939881a53dde6950cb34",
-     "now": "Author: Keven Crick",
-     "redacted_reason": "pre-publication internal tracking label removed from author header comment"
+     "line": 7,
+     "kind": "comment",
+     "before": "# 100% Axiom Audit for `HypercubeAltitude` (`152 inherited` Public Theorems)",
+     "now": "# 100% Axiom Audit for `HypercubeAltitude` (`192` Public Theorems: `152` Inherited + `11` `ExactCert.FarkasResolution` + `29` New)",
+     "reason": "updated Audit.lean header comment to reflect exact 192 public theorems (152 + 11 + 29) and zero by-decide status"
+    },
+    {
+     "line": 10,
+     "kind": "comment",
+     "before": "Pure-`Init` Lean `4.37.0` (`import Init`, zero Mathlib, zero `sorry`/`axiom`/`native_decide`/`unsafe`).",
+     "now": "Pure-`Init` Lean `4.37.0` (`import Init`, zero Mathlib, zero `sorry`/`axiom`/`native_decide`/`bv_decide`/`by decide`/`unsafe`).",
+     "reason": "updated Audit.lean header comment to reflect exact 192 public theorems (152 + 11 + 29) and zero by-decide status"
     }
    ]
   },
   "HypercubeAltitude.lean": {
-   "why": "Comment-only public hygiene (removed internal tracking label; scoped Open Problem 2 to Q_6 and separated 2-part class orderings from Open Problem 1).",
-   "sha256_before": "ae0d8790ec9d75a66e2a00cd0e40cbca7e5f7f456389762a542283033db88641",
-   "sha256_now": "b729c864a5a01689b3c49ac98dcd3ac1bff576adeab25cfe154b3931caacfb70",
-   "sha256_without_comments": "35573825a5cd84e79aa4146e56b126ab6bd5a3417ad61a203169f2bb17b555fc",
+   "why": "Added 4 follow-up module imports (Charge, LastEdge, OrderedFlower, ExactQ8) to umbrella root and updated module docstring summary (0 theorem declarations in umbrella).",
+   "edited_theorem_type_lines": 0,
+   "sha256_before": "b729c864a5a01689b3c49ac98dcd3ac1bff576adeab25cfe154b3931caacfb70",
+   "sha256_now": "e3c03c3a60e7cddd70bea82aba9d91ec91eccecd88734d4d88d4c30a1e7b1c10",
    "lines": [
-    {
-     "line": 13,
-     "before_sha256": "8f151c4bd3e9940f8dcfd6c5353ea0e855bf2b71b0f8939881a53dde6950cb34",
-     "now": "Author: Keven Crick",
-     "redacted_reason": "pre-publication internal tracking label removed from author header comment"
-    },
-    {
-     "line": 16,
-     "before": "Umbrella root module re-exporting all verified theorems answering Open Problem 2, Table 1, and",
-     "now": "Umbrella root module re-exporting all verified theorems addressing the Q_6 half of Open Problem 2,",
-     "reason": "scoped Open Problem 2 wording to Q_6 (Q_7 remains open) and removed Open Problem 1 attribution"
-    },
-    {
-     "line": 17,
-     "before": "Open Problem 1 of Shashanka Kulamarva (*Altitude of Hypercubes: A Counterexample to the Conjecture",
-     "now": "Table 1, and 2-part class orderings for Shashanka Kulamarva (*Altitude of Hypercubes: A Counterexample",
-     "reason": "clarified that class_ordering_linear_barrier addresses 2-part class orderings rather than unrestricted Open Problem 1"
-    },
-    {
-     "line": 18,
-     "before": "and an Improved Upper Bound*, `arXiv:2612.43876v1`, 2026-12-27):",
-     "now": "to the Conjecture and an Improved Upper Bound*, `arXiv:2612.43876v1`, 2026-12-27):",
-     "reason": "line-wrap adjustment for comment lines 16-18"
-    }
-   ]
-  },
-  "HypercubeAltitude/Barriers.lean": {
-   "why": "Comment-only public hygiene (removed internal tracking label; aligned flowerWalkNat/isFlowerEdge docstring names; documented informal-corollary boundary of single_trail_wall_k7).",
-   "sha256_before": "02a409dd365fbae0c24fc16b42e5814066cea16143db2f0d8e5a992b8eb61bcc",
-   "sha256_now": "1d1ebb51c97769b88f3632d3779bad9fdc96fd042e1c4c0bff6c6ab07ecef86e",
-   "sha256_without_comments": "ec198dcf946292e9410e6d42ebe0d5d82cccffd3017c7c8023a9394275441e5a",
-   "lines": [
-    {
-     "line": 6,
-     "before_sha256": "8f151c4bd3e9940f8dcfd6c5353ea0e855bf2b71b0f8939881a53dde6950cb34",
-     "now": "Author: Keven Crick",
-     "redacted_reason": "pre-publication internal tracking label removed from author header comment"
-    },
-    {
-     "line": 12,
-     "before": "   For EVERY `m \u2265 1`, there exists an explicit `4 * m`-edge strictly increasing trail `flowerTrail m`",
-     "now": "   For EVERY `m \u2265 1`, `flowerWalkNat m` defines an explicit `4 * m`-edge cube walk",
-     "reason": "aligned docstring identifier with actual definition flowerWalkNat"
-    },
-    {
-     "line": 14,
-     "before": "   edge-set subgraph `flowerGraph m` admits ZERO simple `7`-edge paths (hence ZERO undirected",
-     "now": "   edge-set predicate `isFlowerEdge m` admits ZERO simple `7`-edge paths (hence ZERO undirected",
-     "reason": "aligned docstring identifier with actual predicate isFlowerEdge"
-    },
-    {
-     "line": 145,
-     "before": "/-- Every `Nodup` walk in `flowerGraph m` that avoids the hub vertex `0` has at most `3` vertices! -/",
-     "now": "/-- Every `Nodup` walk in `isFlowerEdge m` that avoids the hub vertex `0` has at most `3` vertices. -/",
-     "reason": "aligned docstring identifier with actual predicate isFlowerEdge"
-    },
-    {
-     "line": 191,
-     "before": "/-- Every `Nodup` walk in `flowerGraph m` has at most `7` vertices (`\u2264 6` edges -> ZERO `7`-paths!!). -/",
-     "now": "/-- Every `Nodup` walk in `isFlowerEdge m` has at most `7` vertices (`\u2264 6` edges, zero `7`-paths). -/",
-     "reason": "aligned docstring identifier with actual predicate isFlowerEdge"
-    },
-    {
-     "line": 242,
-     "before": "3. Every consecutive pair is an edge of `Q_{2 * m}` AND of `isFlowerEdge m`, with all `4 * m`",
-     "now": "3. Every consecutive pair is an edge of `Q_{2 * m}` AND of `isFlowerEdge m` (pairwise edge",
-     "reason": "documented exact mechanization boundary: edge distinctness & ordering extension are informal corollaries outside single_trail_wall_k7"
-    },
-    {
-     "line": 243,
-     "before": "   undirected edges pairwise distinct (forming a valid strictly increasing trail under rank `t \u21a6 t`!),",
-     "now": "   distinctness and ordering extension to `Q_{2 * m}` are immediate informal steps outside this signature),",
-     "reason": "documented exact mechanization boundary for single_trail_wall_k7"
-    }
-   ]
-  },
-  "HypercubeAltitude/ExactQ6.lean": {
-   "why": "Comment-only public hygiene (removed internal tracking label; scoped Open Problem 2 to Q_6; aligned docstring names with actual theorem identifiers).",
-   "sha256_before": "0994dfde88141468b029dbd01034e284fd569b734b051a067a3f7462a46777fc",
-   "sha256_now": "888454e53b1ba4c28824151d64aa30d65d79525ba0d4dfd0b5fe8d6f3b867149",
-   "sha256_without_comments": "8f10c5d929af66d9e76260f9cf429a0da1dc75c19d4d696c98d2030d5bdffaa7",
-   "lines": [
-    {
-     "line": 6,
-     "before_sha256": "8f151c4bd3e9940f8dcfd6c5353ea0e855bf2b71b0f8939881a53dde6950cb34",
-     "now": "Author: Keven Crick",
-     "redacted_reason": "pre-publication internal tracking label removed from author header comment"
-    },
     {
      "line": 9,
-     "before": "Proves our **Theorem 1** (resolving Open Problem 2 & Table 1 for `Q_6` of Shashanka Kulamarva,",
-     "now": "Proves our **Theorem 1** (resolving the `Q_6` half of Open Problem 2 & Table 1 of Shashanka Kulamarva,",
-     "reason": "clarified that f(Q_6) = 5 settles the Q_6 half of Section 6 Open Problem 2 while Q_7 remains open"
+     "kind": "umbrella_import",
+     "before": null,
+     "now": "import HypercubeAltitude.Charge",
+     "reason": "re-export follow-up module from umbrella HypercubeAltitude.lean so lake build HypercubeAltitude compiles all 192 public theorems"
     },
     {
-     "line": 14,
-     "before": "- `bipartite_k23free_trail_len6_rigid`: in EVERY bipartite `K_{2,3}`-free edge-ordered graph `(G, \u03c6)`",
-     "now": "- `bipartite_k23free_trail6_rigid`: in EVERY bipartite `K_{2,3}`-free edge-ordered graph `(G, \u03c6)`",
-     "reason": "aligned docstring identifier with actual theorem name bipartite_k23free_trail6_rigid"
-    },
-    {
-     "line": 17,
-     "before": "- `bipartite_k23free_no_trail_len7`: no `7`-edge increasing trail exists without a `5`-edge simple path.",
-     "now": "- `bipartite_k23free_trail_len_le6`: no `7`-edge increasing trail exists without a `5`-edge simple path.",
-     "reason": "aligned docstring identifier with actual theorem name bipartite_k23free_trail_len_le6"
-    },
-    {
-     "line": 796,
-     "before": "/-- **Corollary (`altitude_q6_ge_5`):** `f(Q_6) \u2265 5` (closes Open Problem 2 of `arXiv:2612.43876v1`!). -/",
-     "now": "/-- **Corollary (`altitude_q6_ge_5`):** `f(Q_6) \u2265 5` (resolves the `Q_6` half of Open Problem 2 of `arXiv:2612.43876v1`; `Q_7` remains open). -/",
-     "reason": "scoped Open Problem 2 wording strictly to Q_6"
-    }
-   ]
-  },
-  "HypercubeAltitude/Graph.lean": {
-   "why": "Comment-only public hygiene (removed internal tracking label from author header comment).",
-   "sha256_before": "fcf0aed729091e4783644d6a711c643d3d6151e55211d230eee8e504df2c0553",
-   "sha256_now": "db510ed8da84f99e25662a691b7fdc4671580282649da99678c78ecb54c2d9ce",
-   "sha256_without_comments": "f4af2e7d4927d590bd8651482c9c3b01971c8c27360fa17bffcb51ce8d06f726",
-   "lines": [
-    {
-     "line": 6,
-     "before_sha256": "8f151c4bd3e9940f8dcfd6c5353ea0e855bf2b71b0f8939881a53dde6950cb34",
-     "now": "Author: Keven Crick",
-     "redacted_reason": "pre-publication internal tracking label removed from author header comment"
-    }
-   ]
-  },
-  "HypercubeAltitude/Harper.lean": {
-   "why": "Comment-only public hygiene (removed internal tracking label from author header comment).",
-   "sha256_before": "140ebbe4bfd4f2110f6f79d9080dcfc69f7638688cfdaa15c2d26a79a0f4e2b8",
-   "sha256_now": "c5a8ede16fe5b99230a8dba1514f01c1c88e04b21fc2e2d8150d605785d6f945",
-   "sha256_without_comments": "92ba3beaf83aad02219a7607a3f9b62606dd095f06c26856e80f14ecec8aa252",
-   "lines": [
-    {
-     "line": 6,
-     "before_sha256": "8f151c4bd3e9940f8dcfd6c5353ea0e855bf2b71b0f8939881a53dde6950cb34",
-     "now": "Author: Keven Crick",
-     "redacted_reason": "pre-publication internal tracking label removed from author header comment"
-    }
-   ]
-  },
-  "HypercubeAltitude/Hypercube.lean": {
-   "why": "Comment-only public hygiene (removed internal tracking label from author header comment).",
-   "sha256_before": "62659686de025f13cef4615e7ce0e9eac9010231c09ceafa8c819f68fe7cb511",
-   "sha256_now": "a4d1519e54da86a1ad2253735d463008b009b84af1e5a075a82e9efc7c30f9da",
-   "sha256_without_comments": "3fa39adaaa26214f71cf47aca864aeff5248b94eb2eaeec5df310f90ef2fe210",
-   "lines": [
-    {
-     "line": 6,
-     "before_sha256": "8f151c4bd3e9940f8dcfd6c5353ea0e855bf2b71b0f8939881a53dde6950cb34",
-     "now": "Author: Keven Crick",
-     "redacted_reason": "pre-publication internal tracking label removed from author header comment"
-    }
-   ]
-  },
-  "HypercubeAltitude/Pedestrian.lean": {
-   "why": "Comment-only public hygiene (removed internal tracking label from author header comment).",
-   "sha256_before": "d62e48d6afc9034e9a0be6876c98375aad365c46cb86c77c52668d1a31c09026",
-   "sha256_now": "ad23d2da65906ebded769d817ca22450ee323948b3059956ae8f4aee06c45a0b",
-   "sha256_without_comments": "c8fe57658475103bef63bdee5a13d2955adcd1733c03641d7c20cb7d07e4ed59",
-   "lines": [
-    {
-     "line": 6,
-     "before_sha256": "8f151c4bd3e9940f8dcfd6c5353ea0e855bf2b71b0f8939881a53dde6950cb34",
-     "now": "Author: Keven Crick",
-     "redacted_reason": "pre-publication internal tracking label removed from author header comment"
-    }
-   ]
-  },
-  "HypercubeAltitude/UpperBounds.lean": {
-   "why": "Comment-only public hygiene (removed internal tracking label; corrected Kulamarva Theorem 4/5 and Table 1 [4,7] locators; aligned docstring identifiers and Q_13..Q_22 bounds).",
-   "sha256_before": "a3673138366316c43998dab47566a406f8077f05d3a851acc852e4b8bf0d366a",
-   "sha256_now": "7dd69c1785bf9532e5de1996e3ed04d81a45de3402fa6237130564dc407e36b2",
-   "sha256_without_comments": "e8609337d6feb388612ccedaaf185955a53318f8326517eb6546e810a30b82f6",
-   "lines": [
-    {
-     "line": 6,
-     "before_sha256": "8f151c4bd3e9940f8dcfd6c5353ea0e855bf2b71b0f8939881a53dde6950cb34",
-     "now": "Author: Keven Crick",
-     "redacted_reason": "pre-publication internal tracking label removed from author header comment"
+     "line": 10,
+     "kind": "umbrella_import",
+     "before": null,
+     "now": "import HypercubeAltitude.LastEdge",
+     "reason": "re-export follow-up module from umbrella HypercubeAltitude.lean so lake build HypercubeAltitude compiles all 192 public theorems"
     },
     {
      "line": 11,
-     "before": "   (Calderbank\u2013Chung\u2013Sturtevant / Kulamarva Theorem 19).",
-     "now": "   (Kulamarva Theorem 4; see Corollary 19 for hypercubes).",
-     "reason": "corrected Cartesian-product subadditivity locator to Kulamarva Theorem 4 (not CCS / Theorem 19)"
+     "kind": "umbrella_import",
+     "before": null,
+     "now": "import HypercubeAltitude.OrderedFlower",
+     "reason": "re-export follow-up module from umbrella HypercubeAltitude.lean so lake build HypercubeAltitude compiles all 192 public theorems"
+    },
+    {
+     "line": 12,
+     "kind": "umbrella_import",
+     "before": null,
+     "now": "import HypercubeAltitude.ExactQ8",
+     "reason": "re-export follow-up module from umbrella HypercubeAltitude.lean so lake build HypercubeAltitude compiles all 192 public theorems"
     },
     {
      "line": 15,
-     "before": "   by `rfl` (`q4_no_inc_path4_valid`) + 100% pure-`Init` soundness!",
-     "now": "   by `rfl` (`checkQ4SymmProp_valid`, `checkQ4NoPath4_valid`) + 100% pure-`Init` soundness.",
-     "reason": "aligned docstring identifiers with actual theorems checkQ4SymmProp_valid and checkQ4NoPath4_valid"
+     "kind": "comment",
+     "now": "# Exact Hypercube Altitudes `f(Q_6) = 5` and `f(Q_8) = 6`, Infinite Zero-Slack Extensions, and Structural Barriers (`HypercubeAltitude`)",
+     "reason": "updated umbrella module docstring to summarize all 192 public theorems (152 inherited + 11 FarkasResolution + 29 new)"
     },
     {
-     "line": 17,
-     "before": "   (Kulamarva Theorem 20).",
-     "now": "   (Kulamarva Theorem 5; see Remark 20 for the general slope bound).",
-     "reason": "corrected ceil(3d/4) upper-bound locator from Theorem 20 to Theorem 5"
+     "line": 18,
+     "kind": "comment",
+     "now": "Pure-`Init` Lean `4.37.0` (`import Init`, zero Mathlib, zero `sorry`/`axiom`/`native_decide`/`bv_decide`/`by decide`/`unsafe`).",
+     "reason": "updated umbrella module docstring to summarize all 192 public theorems (152 inherited + 11 FarkasResolution + 29 new)"
+    },
+    {
+     "line": 20,
+     "kind": "comment",
+     "now": "Umbrella root module re-exporting all `192` audited public theorems (`152` inherited from Version `1.0.0`,",
+     "reason": "updated umbrella module docstring to summarize all 192 public theorems (152 inherited + 11 FarkasResolution + 29 new)"
+    },
+    {
+     "line": 21,
+     "kind": "comment",
+     "now": "`11` shared `ExactCert.FarkasResolution` library lemmas, and `29` follow-up theorems) addressing hypercube",
+     "reason": "updated umbrella module docstring to summarize all 192 public theorems (152 inherited + 11 FarkasResolution + 29 new)"
     },
     {
      "line": 22,
-     "before": "   strict Table-1 improvements (`f(Q_14) \u2265 7`, `f(Q_20) \u2265 8`, `f(Q_26) \u2265 9`, `f(Q_31) \u2265 10`).",
-     "now": "   exact discrete Harper\u2013Hart bounds (`f(Q_13) \u2265 7`, `f(Q_18) \u2265 8`, `f(Q_19) \u2265 9`, `f(Q_22) \u2265 10`).",
-     "reason": "aligned module docstring dimensions with actual proved theorems altitude_q13_ge_7..altitude_q22_ge_10"
+     "kind": "comment",
+     "now": "altitude bounds for Shashanka Kulamarva (*Altitude of Hypercubes: A Counterexample to the Conjecture",
+     "reason": "updated umbrella module docstring to summarize all 192 public theorems (152 inherited + 11 FarkasResolution + 29 new)"
     },
     {
-     "line": 101,
-     "before": "/-- **Cartesian-Product Subadditivity (`altitude_cartesian_subadd`, Kulamarva Theorem 19):**",
-     "now": "/-- **Cartesian-Product Subadditivity (`altitude_cartesian_subadd`, Kulamarva Theorem 4):**",
-     "reason": "corrected locator from Kulamarva Theorem 19 to Theorem 4"
+     "line": 23,
+     "kind": "comment",
+     "now": "and an Improved Upper Bound*, `arXiv:2612.43876v1`, 2026-12-27):",
+     "reason": "updated umbrella module docstring to summarize all 192 public theorems (152 inherited + 11 FarkasResolution + 29 new)"
     },
     {
-     "line": 552,
-     "before": "/-- **Kulamarva's General Upper Bound (`altitude_qd_le_three_quarters`, Theorem 20):**",
-     "now": "/-- **Kulamarva's General Upper Bound (`altitude_qd_le_three_quarters`, Theorem 5):**",
-     "reason": "corrected locator from Theorem 20 to Theorem 5"
+     "line": 27,
+     "kind": "comment",
+     "now": "2. **Exact Altitude `f(Q_8) = 6` via Opposite-Runner Centred-Trace Charging (`Charge`, `Fork*`, `FarkasResolution`, `ExactQ8`):**",
+     "reason": "updated umbrella module docstring to summarize all 192 public theorems (152 inherited + 11 FarkasResolution + 29 new)"
     },
     {
-     "line": 648,
-     "before": "/-- **Exact Hypercube Altitude `f(Q_6) = 5` (Resolves Open Problem 2 & Table 1 of `arXiv:2612.43876v1`)!** -/",
-     "now": "/-- **Exact Hypercube Altitude `f(Q_6) = 5` (Resolves the `Q_6` half of Open Problem 2 & Table 1 of `arXiv:2612.43876v1`; `Q_7` remains open).** -/",
-     "reason": "scoped Open Problem 2 wording strictly to Q_6"
+     "line": 28,
+     "kind": "comment",
+     "now": "   `gk_charge`, `gk_cube_trail_cap`, `q8_no_trail_cap_six`, `verify_sound`, `budget_of_table`, `charge_bridge`,",
+     "reason": "updated umbrella module docstring to summarize all 192 public theorems (152 inherited + 11 FarkasResolution + 29 new)"
     },
     {
-     "line": 652,
-     "before": "/-- Sharp brackets for `Q_7, Q_8, Q_9` (improving `Q_9` from Kulamarva's `[5, 7]` to `[6, 7]`!). -/",
-     "now": "/-- Sharp brackets for `Q_7, Q_8, Q_9` (improving `Q_9` from Kulamarva Table 1 `[4, 7]` and derived Harper `[5, 7]` to `[6, 7]`). -/",
-     "reason": "corrected Kulamarva Table 1 entry for Q_9 from [5, 7] to [4, 7] and distinguished derived Harper+De Silva Lemma 3 [5, 7]"
+     "line": 29,
+     "kind": "comment",
+     "now": "   `fork_degree_bound` (`32 * d \u2264 255`), `eliminate_degree`, `altitude_qd_ge_6_of_ge_8`, `altitude_q8_ge_6`,",
+     "reason": "updated umbrella module docstring to summarize all 192 public theorems (152 inherited + 11 FarkasResolution + 29 new)"
     },
     {
-     "line": 663,
-     "before": "`f(Q_19) \u2265 9`, `f(Q_22) \u2265 10`, improving every continuous `m log_2 m` row of Kulamarva Table 1!). -/",
-     "now": "`f(Q_19) \u2265 9`, `f(Q_22) \u2265 10`, combining De Silva et al. Lemma 3 with exact Harper\u2013Lindsey\u2013Hart `\u03b6_k`). -/",
-     "reason": "clarified attribution to De Silva et al. Lemma 3 + exact Harper-Lindsey-Hart zeta_k"
+     "line": 30,
+     "kind": "comment",
+     "now": "   `altitude_q8_exact` (`f(Q_7) \u2208 {5, 6}` remains open).",
+     "reason": "updated umbrella module docstring to summarize all 192 public theorems (152 inherited + 11 FarkasResolution + 29 new)"
+    },
+    {
+     "line": 31,
+     "kind": "comment",
+     "now": "3. **Zero-Slack Pedestrian Breaking `f(Q_9) \u2265 6` & Infinite Last-Edge Equality Extensions (`ZeroSlackQ9`, `LastEdge`, `UpperBounds`):**",
+     "reason": "updated umbrella module docstring to summarize all 192 public theorems (152 inherited + 11 FarkasResolution + 29 new)"
+    },
+    {
+     "line": 32,
+     "kind": "comment",
+     "now": "   `q9Cert_valid`, `cube_trail_q9_properties` (also supplying the universal `\u2264 9`-edge trail cap for `ExactQ8`),",
+     "reason": "updated umbrella module docstring to summarize all 192 public theorems (152 inherited + 11 FarkasResolution + 29 new)"
+    },
+    {
+     "line": 33,
+     "kind": "comment",
+     "now": "   `altitude_q9_ge_6`, `altitude_qd_ge_6_of_ge_9`, `altitude_q9_bracket`, `altitude_qd_harper_last_edge`,",
+     "reason": "updated umbrella module docstring to summarize all 192 public theorems (152 inherited + 11 FarkasResolution + 29 new)"
+    },
+    {
+     "line": 34,
+     "kind": "comment",
+     "now": "   `harperZeta_jump_four_mul_add_three`, `altitude_qd_harper_last_edge_infinite`,",
+     "reason": "updated umbrella module docstring to summarize all 192 public theorems (152 inherited + 11 FarkasResolution + 29 new)"
+    },
+    {
+     "line": 35,
+     "kind": "comment",
+     "now": "   `altitude_q12_ge_7`, `altitude_q17_ge_8`, `altitude_q21_ge_10`.",
+     "reason": "updated umbrella module docstring to summarize all 192 public theorems (152 inherited + 11 FarkasResolution + 29 new)"
+    },
+    {
+     "line": 36,
+     "kind": "comment",
+     "now": "4. **Exact All-`d` Harper\u2013Lindsey\u2013Hart Edge-Isoperimetric & Pedestrian Lower Bounds (`Harper`, `Pedestrian`, `UpperBounds`):**",
+     "reason": "updated umbrella module docstring to summarize all 192 public theorems (152 inherited + 11 FarkasResolution + 29 new)"
+    },
+    {
+     "line": 39,
+     "kind": "comment",
+     "now": "5. **Cartesian-Product Subadditivity, `Q_4` Counterexample, and Exact Small Values (`UpperBounds`):**",
+     "reason": "updated umbrella module docstring to summarize all 192 public theorems (152 inherited + 11 FarkasResolution + 29 new)"
+    },
+    {
+     "line": 42,
+     "kind": "comment",
+     "now": "6. **Structural Barriers & Complete Initial-Segment Ordered Flower (`Barriers`, `OrderedFlower`):**",
+     "reason": "updated umbrella module docstring to summarize all 192 public theorems (152 inherited + 11 FarkasResolution + 29 new)"
+    },
+    {
+     "line": 43,
+     "kind": "comment",
+     "now": "   `single_trail_wall_k7`, `extend_edge_list`, `flower_stepKeys_nodup`, `ordered_flower` (closing",
+     "reason": "updated umbrella module docstring to summarize all 192 public theorems (152 inherited + 11 FarkasResolution + 29 new)"
+    },
+    {
+     "line": 44,
+     "kind": "comment",
+     "now": "   Mechanization Boundary 2 on the rank-`< 4m` initial segment), and `class_ordering_linear_barrier`",
+     "reason": "updated umbrella module docstring to summarize all 192 public theorems (152 inherited + 11 FarkasResolution + 29 new)"
+    },
+    {
+     "line": 45,
+     "kind": "comment",
+     "now": "   (`\u2265 \u230a(a + b)/2\u230b + 1` for every 2-part class ordering `O(A, B, \u227a)`).",
+     "reason": "updated umbrella module docstring to summarize all 192 public theorems (152 inherited + 11 FarkasResolution + 29 new)"
     }
    ]
   },
-  "HypercubeAltitude/ZeroSlackQ9.lean": {
-   "why": "Comment-only public hygiene (removed internal tracking label from author header comment).",
-   "sha256_before": "ed4c28ec4d9bd2ce8e2eeccf1c0d683bf59a480f3f3e90639a9f7f8870175058",
-   "sha256_now": "7af286015d227ddbc1f75f3f182214be0cae2e765a1b9928737583d95eac6aa4",
-   "sha256_without_comments": "9d84def26e1e0ffca69a8d1235ed123c160054691a6badd7c14b1bce808aa607",
+  "HypercubeAltitude/ExactQ8.lean": {
+   "why": "Eliminated 1 kernel by decide proof step at line 39 using change + omega (0 theorem-type changes).",
+   "edited_theorem_type_lines": 0,
+   "sha256_before": "9c843c164f9d774713ab1f2f8229d4655476fef212bcba050e6d71d609cb8a8e",
+   "sha256_now": "372e6017495ea72abc5bc06b47ad11eaf02f6a34933bcfc19fceb0385cc2939e",
    "lines": [
     {
-     "line": 6,
-     "before_sha256": "8f151c4bd3e9940f8dcfd6c5353ea0e855bf2b71b0f8939881a53dde6950cb34",
-     "now": "Author: Keven Crick",
-     "redacted_reason": "pre-publication internal tracking label removed from author header comment"
+     "line": 39,
+     "kind": "proof_by_decide_removal",
+     "before": "  \u00b7 exact (by decide : dot 2 (pair 1 32) (pair 255 (-8)) < 0)",
+     "now": "  \u00b7 change (0 : Int) + 1 * 255 + 32 * (-8) < 0; omega",
+     "reason": "replaced kernel by decide with explicit definitional change + omega (zero theorem-type change)"
+    }
+   ]
+  },
+  "HypercubeAltitude/FarkasResolution.lean": {
+   "why": "Eliminated 2 kernel by decide proof steps at lines 17 and 27 using explicit rfl conjunctions (0 theorem-type changes).",
+   "edited_theorem_type_lines": 0,
+   "sha256_before": "6b525605c52e4f7a301c163c8ba0a1c21d6aa587ccaab41434d1c3f637380ccd",
+   "sha256_now": "2e5c500a215456626c2abbfc510a83223097d4804c06e4d8d094be2c509b05d5",
+   "lines": [
+    {
+     "line": 17,
+     "kind": "proof_by_decide_removal",
+     "before": "    accept (pair 2 2) (pair 1 3) (pair 1 (-1)) = false := by decide",
+     "now": "    accept (pair 2 2) (pair 1 3) (pair 1 (-1)) = false := \u27e8rfl, rfl, rfl, rfl, rfl, rfl\u27e9",
+     "reason": "replaced kernel by decide with explicit rfl conjunction proof (zero theorem-type change)"
+    },
+    {
+     "line": 27,
+     "kind": "proof_by_decide_removal",
+     "before": "    res [(1,true)] [(2,false)] = none \u2227 res [] [] = none := by decide",
+     "now": "    res [(1,true)] [(2,false)] = none \u2227 res [] [] = none := \u27e8rfl, rfl, rfl, rfl, rfl\u27e9",
+     "reason": "replaced kernel by decide with explicit rfl conjunction proof (zero theorem-type change)"
     }
    ]
   }

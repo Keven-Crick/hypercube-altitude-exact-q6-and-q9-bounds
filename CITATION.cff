@@ -1,10 +1,10 @@
 cff-version: 1.2.0
 message: "If you use this manuscript, its zero-dependency pure-Init Lean 4.37.0 formalization (HypercubeAltitude), or its offline reproducibility suite, please cite it as below together with the foundational prior art listed under references."
 type: software
-title: "Exact Altitude of the Six-Dimensional Hypercube, Zero-Slack Pedestrian Breaking for Q_9, and Structural Barriers in Pure-Init Lean 4"
-version: 1.0.0
-date-released: "2026-12-29"
-doi: "10.5281/zenodo.25772110"
+title: "Exact Altitudes of the Six- and Eight-Dimensional Hypercubes, Infinite Zero-Slack Extensions, and Complete Structural Barriers in Pure-Init Lean 4"
+version: 2.0.0
+date-released: "2026-12-30"
+doi: "10.5281/zenodo.25808701"
 license: Apache-2.0
 repository-code: "https://github.com/Keven-Crick/hypercube-altitude-exact-q6-and-q9-bounds"
 authors:
@@ -18,6 +18,7 @@ keywords:
   - "monotone paths"
   - "edge-ordered graphs"
   - "Graham-Kleitman pedestrian method"
+  - "centred-trace charging"
   - "Harper-Lindsey-Hart edge-isoperimetric inequality"
   - "structural barriers"
   - "Lean 4"
@@ -30,6 +31,15 @@ references:
         given-names: "Shashanka"
     year: 2026
     url: "https://arxiv.org/abs/2612.43876v1"
+  - type: software
+    title: "Exact Altitude of the Six-Dimensional Hypercube, Zero-Slack Pedestrian Breaking for Q_9, and Structural Barriers in Pure-Init Lean 4"
+    authors:
+      - family-names: "Crick"
+        given-names: "Keven"
+        orcid: "https://orcid.org/0009-0005-1705-5205"
+    version: 1.0.0
+    year: 2026
+    doi: "10.5281/zenodo.25772110"
   - type: article
     title: "Increasing Paths in Edge-Ordered Graphs: The Hypercube and Random Graph"
     authors:
@@ -71,6 +81,17 @@ references:
       name: "A K Peters / CRC Press"
     year: 2007
     doi: "10.1201/b15447"
+  - type: generic
+    title: "Increasing paths in edge ordered graphs"
+    authors:
+      - family-names: "West"
+        given-names: "Douglas B."
+      - family-names: "Milans"
+        given-names: "Kevin G."
+      - family-names: "Horn"
+        given-names: "Paul"
+    year: 2012
+    url: "https://dwest.web.illinois.edu/regs/increasing.html"
   - type: article
     title: "Optimal Assignments of Numbers to Vertices"
     authors:
@@ -150,6 +171,38 @@ references:
     end: 28
     year: 1984
     doi: "10.1016/0012-365x(84)90031-1"
+  - type: article
+    title: "Problems and results in extremal combinatorics---I"
+    authors:
+      - family-names: "Alon"
+        given-names: "Noga"
+    journal: "Discrete Mathematics"
+    volume: 273
+    issue: 1
+    start: 31
+    end: 53
+    year: 2003
+    doi: "10.1016/s0012-365x(03)00227-9"
+  - type: article
+    title: "Altitude of regular graphs with girth at least five"
+    authors:
+      - family-names: "Mynhardt"
+        given-names: "C. M."
+      - family-names: "Burger"
+        given-names: "A. P."
+      - family-names: "Clark"
+        given-names: "T. C."
+      - family-names: "Falvai"
+        given-names: "B."
+      - family-names: "Henderson"
+        given-names: "N. D. R."
+    journal: "Discrete Mathematics"
+    volume: 294
+    issue: 3
+    start: 241
+    end: 257
+    year: 2005
+    doi: "10.1016/j.disc.2005.02.007"
   - type: article
     title: "Nearly-linear monotone paths in edge-ordered graphs"
     authors:
